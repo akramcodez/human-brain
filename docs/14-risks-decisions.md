@@ -27,13 +27,14 @@
 | D6 | 2026-11-23 | Licences checked: BodyParts3D 4.0 archive page shows "CC BY"; HCP1065 page shows CC BY-SA 4.0 | Recorded for the audit trail; re-check before launch | Accepted |
 | D7 | 2026-11-23 | Pathways are scheduled from literature timings, not simulated spiking networks | Honest timing, cheap, scrubbable; neuron-level simulation is shown in Neuron mode | Accepted |
 | D8 | 2026-11-23 | Hodgkin-Huxley (1952) parameters with a 5 mV display shift | Classic, verifiable model; textbook resting value | Accepted |
-| D9 | 2026-11-23 | Code under MIT, assets under their upstream-compatible licences | Keeps code reusable while honouring share-alike on data | Proposed |
+| D9 | 2026-11-23 | Code under MIT, assets under their upstream-compatible licences | Keeps code reusable while honouring share-alike on data | Accepted |
 | D10 | 2026-11-23 | Working title "How Human Brain Works" | Series consistency with the eye site | Proposed |
+| D11 | 2026-11-23 | Host on GitHub Pages through Actions, built with a relative base (`./`) | Zero extra accounts, deploys from `main`; the same `dist` works unchanged on Cloudflare Pages or Wasmer Edge if we move | Accepted |
 
 ## 3. Open questions
 
 1. **Final name and domain.** Keep the series name or pick a brand ("Neuroscope")? Need a domain or a subdomain next to the eye site.
-2. **Hosting:** Cloudflare Pages versus Wasmer Edge (same host as the eye site). Both work; decide in M0.
+2. **Hosting:** decided in M0 (D11). GitHub Pages needs the repo to be public or a paid plan; the deploy job runs only when the repository variable `PAGES_ENABLED` is `true`.
 3. **Exam boards:** which syllabi to tag first (CBSE and NEET, AP Psychology, A level Biology)? Affects exam trap wording.
 4. **Neuron mesh source:** fully hand-modelled versus a NeuroMorpho reconstruction (more real, needs citation and licence check per cell).
 5. **Science reviewer:** who, and by when (needed before M6).

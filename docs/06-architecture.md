@@ -4,7 +4,7 @@
 
 | Layer | Choice | Why |
 | --- | --- | --- |
-| Build | Vite 6, TypeScript (strict) | Fast dev server, simple static output |
+| Build | Vite 8, TypeScript 6 (strict) | Fast dev server, simple static output |
 | 3D | three.js (pinned, WebGL 2) | Same family as the reference, huge ecosystem, mature glTF support |
 | Post-processing | `postprocessing` (pmndrs), `n8ao` | Merged effect passes, good AO |
 | UI | Preact + `@preact/signals` | Tiny (about 4 KB), reactive, no virtual DOM churn on every frame |

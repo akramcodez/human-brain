@@ -19,13 +19,13 @@ Total to launch: about 14 to 17 weeks.
 
 ## M0. Foundations
 
-- [ ] Vite + TypeScript strict + pnpm project; ESLint, Prettier, Vitest, Playwright set up
-- [ ] Folder structure from [Architecture](06-architecture.md#2-folder-structure)
-- [ ] Design tokens CSS and fonts (self-hosted, subset)
-- [ ] App shell: top bar, mode switcher (non-functional), capsule, paper background with grid
-- [ ] GitHub Actions: typecheck, lint, unit tests, build, size check
-- [ ] Preview deploys per PR and production deploy from `main` (see [Deployment](13-deployment.md))
-- [ ] `CREDITS.md` and licence files
+- [x] Vite + TypeScript strict + pnpm project; ESLint, Prettier, Vitest, Playwright set up
+- [x] Folder structure from [Architecture](06-architecture.md#2-folder-structure)
+- [x] Design tokens CSS and fonts (self-hosted, subset)
+- [x] App shell: top bar, mode switcher (non-functional), capsule, paper background with grid
+- [x] GitHub Actions: typecheck, lint, unit tests, build, size check
+- [x] Preview deploys per PR and production deploy from `main` (see [Deployment](13-deployment.md))
+- [x] `CREDITS.md` and licence files
 - **Done when:** the shell is live at a public URL and CI is green.
 
 ## M1. Asset pipeline and look test
