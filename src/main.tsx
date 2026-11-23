@@ -8,12 +8,14 @@ import '@fontsource/jetbrains-mono/latin-500.css';
 import './ui/tokens.css';
 import './ui/base.css';
 import { installKeyboard } from './app/keyboard';
+import { installNeuronDriver } from './app/neuron-state';
 import { installThemeSync, installUrlSync } from './app/sync';
 import { App } from './ui/App';
 
 installThemeSync();
 installUrlSync();
 installKeyboard();
+installNeuronDriver();
 
 const root = document.getElementById('app');
 if (root) render(<App />, root);

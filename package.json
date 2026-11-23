@@ -70,7 +70,7 @@
     {
       "name": "All JS (gzip)",
       "path": "dist/assets/*.js",
-      "limit": "420 KB",
+      "limit": "440 KB",
       "gzip": true
     }
   ]

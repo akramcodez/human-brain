@@ -1,5 +1,16 @@
 import { PATHWAYS } from '../content/pathways';
+import type { Drug } from '../sim/hh';
+import { TRANSMITTER_INFO, type Transmitter } from '../sim/synapse';
+import { sim } from './neuron-state';
 import {
+  NEURON_SCENE_LABELS,
+  NEURON_SPEEDS,
+  continuous,
+  drug,
+  neuronScene,
+  neuronSpeed,
+  transmitter,
+  type NeuronScene,
   SPEEDS,
   pathway,
   pathwaySide,
@@ -120,4 +131,36 @@ export function scrubTo(ms: number): void {
 export function cycleSpeed(): void {
   const i = SPEEDS.indexOf(speed.value);
   speed.value = SPEEDS[(i + 1) % SPEEDS.length]!;
+}
+
+export function setNeuronScene(next: NeuronScene): void {
+  if (neuronScene.value === next) return;
+  neuronScene.value = next;
+  announcement.value = `${NEURON_SCENE_LABELS[next]} view`;
+}
+
+export function fireOnce(): void {
+  sim.fire();
+  announcement.value = 'Stimulus delivered';
+}
+
+export function toggleContinuous(): void {
+  continuous.value = !continuous.value;
+  announcement.value = continuous.value ? 'Continuous stimulus on' : 'Continuous stimulus off';
+}
+
+export function cycleNeuronSpeed(): void {
+  const i = NEURON_SPEEDS.indexOf(neuronSpeed.value);
+  neuronSpeed.value = NEURON_SPEEDS[(i + 1) % NEURON_SPEEDS.length]!;
+}
+
+export function setDrug(next: Drug): void {
+  drug.value = next;
+  if (next === 'ssri') transmitter.value = 'serotonin';
+}
+
+export function setTransmitter(next: Transmitter): void {
+  transmitter.value = next;
+  if (drug.value === 'ssri' && next !== 'serotonin') drug.value = 'none';
+  announcement.value = `${TRANSMITTER_INFO[next].label} synapse`;
 }

@@ -4,6 +4,7 @@ import { installAnatomy } from './anatomy';
 import { Engine } from './engine';
 import { Fibres } from './fibres';
 import { installLabels } from './labels';
+import { installNeuron } from './neuron';
 import { installPathways } from './pathways';
 import { getStage, setStage } from './stage-ref';
 import type { Stage } from './stage-ref';
@@ -32,7 +33,9 @@ export async function mountStage(
     if (getStage() !== stage) return stage;
     const anatomy = installAnatomy(engine, brain, canvas);
     const labels = installLabels(engine, brain, labelHost);
+    const neuron = installNeuron(engine, brain);
     stops.unshift(
+      () => neuron.dispose(),
       () => labels.dispose(),
       () => anatomy.dispose(),
     );

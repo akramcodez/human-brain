@@ -119,7 +119,7 @@ export function installLabels(engine: Engine, brain: Brain, host: HTMLElement) {
   const rebuild = () => {
     for (const item of items) item.el?.remove();
     items = [];
-    if (!showLabels.value || mode.value === 'pathways') return;
+    if (!showLabels.value || mode.value === 'pathways' || mode.value === 'neuron') return;
     const v = view.value;
     const sel = selected.value;
     const keys = new Set<string>();

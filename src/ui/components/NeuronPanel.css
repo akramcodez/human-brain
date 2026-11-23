@@ -1,0 +1,132 @@
+.neuron-panel {
+  position: absolute;
+  top: 96px;
+  right: var(--space-4);
+  z-index: 11;
+  width: 340px;
+  max-height: calc(100% - 200px);
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.neuron-panel p {
+  margin: 0 0 var(--space-2);
+}
+
+.np-phase {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-hand);
+  font-size: 28px;
+  line-height: 1.05;
+}
+
+.np-scope {
+  display: block;
+  width: 100%;
+  height: 120px;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-chip);
+}
+
+.np-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.np-key::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+  background: var(--accent);
+}
+
+.np-key--post::before {
+  background: var(--bad);
+}
+
+.np-readouts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.np-readouts dt {
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.np-readouts dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.np-controls {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.np-row {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+}
+
+.np-row .range,
+.np-row .select {
+  width: 100%;
+  min-width: 0;
+}
+
+.np-row .select {
+  grid-column: 2 / 4;
+}
+
+.np-row output {
+  min-width: 64px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-2);
+  text-align: right;
+}
+
+.np-check {
+  grid-template-columns: auto 1fr;
+}
+
+.np-check input {
+  accent-color: var(--accent);
+}
+
+.np-receptor {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .neuron-panel {
+    top: auto;
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 40vh;
+  }
+
+  .np-scope {
+    height: 90px;
+  }
+}

@@ -1,4 +1,7 @@
 import {
+  NEURON_SCENES,
+  TEMP_RANGE,
+  type NeuronScene,
   HEMISPHERES,
   PLANES,
   SIDES,
@@ -12,6 +15,8 @@ import {
   type SlicePlane,
 } from './state';
 import { PATHWAYS } from '../content/pathways';
+import { DRUGS, type Drug } from '../sim/hh';
+import { TRANSMITTERS, type Transmitter } from '../sim/synapse';
 
 export interface UrlState {
   mode: Mode;
@@ -24,6 +29,11 @@ export interface UrlState {
   sel: string | null;
   pw: string;
   side: PathwaySide;
+  ns: NeuronScene;
+  myelin: boolean;
+  temp: number;
+  drug: Drug;
+  tx: Transmitter;
 }
 
 export const URL_DEFAULTS: UrlState = {
@@ -37,6 +47,11 @@ export const URL_DEFAULTS: UrlState = {
   sel: null,
   pw: 'see',
   side: 'l',
+  ns: 'neuron',
+  myelin: true,
+  temp: 6.3,
+  drug: 'none',
+  tx: 'glutamate',
 };
 
 const ID = /^[a-z0-9_]{1,64}$/;
@@ -57,6 +72,14 @@ export function encodeHash(state: UrlState): string {
   if (state.mode === 'pathways') {
     params.set('pw', state.pw);
     if (PATHWAYS[state.pw]?.sides === 'choice') params.set('side', state.side);
+  }
+  if (state.mode === 'neuron') {
+    params.set('ns', state.ns);
+    if (!state.myelin) params.set('my', '0');
+    if (Math.abs(state.temp - URL_DEFAULTS.temp) > 0.05)
+      params.set('temp', String(Math.round(state.temp * 10) / 10));
+    if (state.drug !== URL_DEFAULTS.drug) params.set('drug', state.drug);
+    if (state.tx !== URL_DEFAULTS.tx) params.set('tx', state.tx);
   }
   if (state.view !== URL_DEFAULTS.view) params.set('v', state.view);
   if (state.view === 'slice') {
@@ -94,5 +117,18 @@ export function decodeHash(hash: string): Partial<UrlState> {
   if (pw && Object.hasOwn(PATHWAYS, pw)) out.pw = pw;
   const side = params.get('side');
   if (isOneOf(SIDES, side)) out.side = side;
+  const ns = params.get('ns');
+  if (isOneOf(NEURON_SCENES, ns)) out.ns = ns;
+  const my = params.get('my');
+  if (my === '0') out.myelin = false;
+  else if (my === '1') out.myelin = true;
+  const temp = params.get('temp');
+  if (temp !== null && temp !== '' && Number.isFinite(Number(temp))) {
+    out.temp = Math.min(TEMP_RANGE[1], Math.max(TEMP_RANGE[0], Number(temp)));
+  }
+  const dr = params.get('drug');
+  if (isOneOf(DRUGS, dr)) out.drug = dr;
+  const tx = params.get('tx');
+  if (isOneOf(TRANSMITTERS, tx)) out.tx = tx;
   return out;
 }

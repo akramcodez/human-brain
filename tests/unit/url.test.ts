@@ -3,7 +3,8 @@ import { URL_DEFAULTS, decodeHash, encodeHash, type UrlState } from '../../src/a
 
 describe('url hash', () => {
   it('round trips every field', () => {
-    const state: UrlState = {
+    const pathways: UrlState = {
+      ...URL_DEFAULTS,
       mode: 'pathways',
       showLabels: false,
       view: 'slice',
@@ -15,7 +16,17 @@ describe('url hash', () => {
       pw: 'move',
       side: 'r',
     };
-    expect(decodeHash(encodeHash(state))).toEqual(state);
+    expect({ ...URL_DEFAULTS, ...decodeHash(encodeHash(pathways)) }).toEqual(pathways);
+    const neuron: UrlState = {
+      ...URL_DEFAULTS,
+      mode: 'neuron',
+      ns: 'synapse',
+      myelin: false,
+      temp: 20,
+      drug: 'ssri',
+      tx: 'serotonin',
+    };
+    expect({ ...URL_DEFAULTS, ...decodeHash(encodeHash(neuron)) }).toEqual(neuron);
   });
 
   it('omits defaults', () => {
@@ -46,6 +57,16 @@ describe('url hash', () => {
       '#m=pathways&pw=speak',
     );
     expect(decodeHash('#pw=toString&side=x')).toEqual({});
+  });
+
+  it('writes neuron fields only in neuron mode', () => {
+    expect(encodeHash({ ...URL_DEFAULTS, ns: 'membrane', drug: 'ttx' })).toBe('#m=anatomy');
+    expect(encodeHash({ ...URL_DEFAULTS, mode: 'neuron' })).toBe('#m=neuron&ns=neuron');
+    expect(
+      encodeHash({ ...URL_DEFAULTS, mode: 'neuron', ns: 'membrane', myelin: false, temp: 18.5 }),
+    ).toBe('#m=neuron&ns=membrane&my=0&temp=18.5');
+    expect(decodeHash('#ns=brain&drug=coffee&tx=water&temp=x')).toEqual({});
+    expect(decodeHash('#temp=99')).toEqual({ temp: 37 });
   });
 
   it('accepts hashes with or without the leading #', () => {

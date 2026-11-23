@@ -1,6 +1,11 @@
 import { batch, effect } from '@preact/signals';
 import { THEME_KEY } from './actions';
 import {
+  drug,
+  myelin,
+  neuronScene,
+  tempC,
+  transmitter,
   explode,
   hemisphere,
   mode,
@@ -31,6 +36,11 @@ function applyHash(): void {
     selected.value = parsed.sel;
     pathway.value = parsed.pw;
     pathwaySide.value = parsed.side;
+    neuronScene.value = parsed.ns;
+    myelin.value = parsed.myelin;
+    tempC.value = parsed.temp;
+    drug.value = parsed.drug;
+    transmitter.value = parsed.tx;
   });
 }
 
@@ -46,11 +56,16 @@ function currentState(): UrlState {
     sel: selected.value,
     pw: pathway.value,
     side: pathwaySide.value,
+    ns: neuronScene.value,
+    myelin: myelin.value,
+    temp: tempC.value,
+    drug: drug.value,
+    tx: transmitter.value,
   };
 }
 
 function landmark(state: UrlState): string {
-  return `${state.mode}|${state.view}|${state.sel ?? ''}|${state.pw}`;
+  return `${state.mode}|${state.view}|${state.sel ?? ''}|${state.pw}|${state.ns}`;
 }
 
 export function installUrlSync(): () => void {

@@ -3,6 +3,8 @@ import { AnatomyControls } from './components/AnatomyControls';
 import { Capsule } from './components/Capsule';
 import { Inspector } from './components/Inspector';
 import { LookPanel } from './components/LookPanel';
+import { NeuronControls } from './components/NeuronControls';
+import { NeuronPanel } from './components/NeuronPanel';
 import { PathwaysControls } from './components/PathwaysControls';
 import { Stage } from './components/Stage';
 import { StageCard } from './components/StageCard';
@@ -14,7 +16,6 @@ import './App.css';
 const MODE_HINTS = {
   anatomy: 'Turn it, peel it, slice it.',
   pathways: 'Watch a signal travel, stage by stage.',
-  neuron: 'Zoom into one cell and fire it.',
   disorders: 'See what changes when part of it fails.',
 } as const;
 
@@ -32,6 +33,8 @@ export function App() {
           <AnatomyControls />
         ) : current === 'pathways' ? (
           <PathwaysControls />
+        ) : current === 'neuron' ? (
+          <NeuronControls />
         ) : (
           <div class="capsule__group">
             <span class="capsule__hint">{MODE_HINTS[current]}</span>
@@ -50,6 +53,7 @@ export function App() {
       {current === 'anatomy' && listOpen.value && <StructureList />}
       {current === 'anatomy' && <Inspector />}
       {current === 'pathways' && <StageCard />}
+      {current === 'neuron' && <NeuronPanel />}
       <Toast />
       <LiveRegion text={announcement.value} />
     </>

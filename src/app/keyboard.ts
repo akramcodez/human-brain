@@ -1,4 +1,6 @@
 import {
+  fireOnce,
+  toggleContinuous,
   cycleSpeed,
   restartPathway,
   togglePlay,
@@ -53,6 +55,16 @@ export function handleKey(event: KeyboardEvent): boolean {
     }
     if (key.toLowerCase() === 's') {
       cycleSpeed();
+      return true;
+    }
+  }
+  if (mode.value === 'neuron') {
+    if (key === ' ') {
+      toggleContinuous();
+      return true;
+    }
+    if (key.toLowerCase() === 'f') {
+      fireOnce();
       return true;
     }
   }

@@ -1,4 +1,6 @@
 import { signal, computed } from '@preact/signals';
+import type { Drug } from '../sim/hh';
+import type { Transmitter } from '../sim/synapse';
 
 export const MODES = ['anatomy', 'pathways', 'neuron', 'disorders'] as const;
 export type Mode = (typeof MODES)[number];
@@ -73,3 +75,26 @@ export const playing = signal(false);
 export const simTime = signal(0);
 export const speed = signal<Speed>(1);
 export const tractLengths = signal<Record<string, number>>({});
+
+export const NEURON_SCENES = ['neuron', 'membrane', 'synapse'] as const;
+export type NeuronScene = (typeof NEURON_SCENES)[number];
+export const NEURON_SCENE_LABELS: Record<NeuronScene, string> = {
+  neuron: 'Cell',
+  membrane: 'Membrane',
+  synapse: 'Synapse',
+};
+export const NEURON_SPEEDS = [0.002, 0.01, 0.05] as const;
+export type NeuronSpeed = (typeof NEURON_SPEEDS)[number];
+export const TEMP_RANGE = [6.3, 37] as const;
+
+export const neuronScene = signal<NeuronScene>('neuron');
+export const stimAmp = signal(10);
+export const stimDur = signal(1);
+export const continuous = signal(false);
+export const myelin = signal(true);
+export const tempC = signal(6.3);
+export const drug = signal<Drug>('none');
+export const transmitter = signal<Transmitter>('glutamate');
+export const releaseP = signal(0.4);
+export const neuronSpeed = signal<NeuronSpeed>(0.01);
+export const showGates = signal(false);
