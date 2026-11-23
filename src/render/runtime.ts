@@ -1,6 +1,7 @@
 import { effect } from '@preact/signals';
 import { partIds, stageStatus, theme } from '../app/state';
 import { installAnatomy } from './anatomy';
+import { installDisorders } from './disorders';
 import { Engine } from './engine';
 import { Fibres } from './fibres';
 import { installLabels } from './labels';
@@ -52,7 +53,11 @@ export async function mountStage(
       return stage;
     }
     const pathways = installPathways(engine, brain, fibres);
-    stops.unshift(() => pathways.dispose());
+    const disorders = installDisorders(engine, brain, fibres);
+    stops.unshift(
+      () => disorders.dispose(),
+      () => pathways.dispose(),
+    );
   } catch (error) {
     console.error(error);
     stageStatus.value = 'error';

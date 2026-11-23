@@ -1,6 +1,9 @@
 import { signal, computed } from '@preact/signals';
 import type { Drug } from '../sim/hh';
 import type { Transmitter } from '../sim/synapse';
+import type { Focus } from '../sim/epilepsy';
+import type { MsTarget } from '../sim/ms';
+import type { Territory } from '../sim/stroke';
 
 export const MODES = ['anatomy', 'pathways', 'neuron', 'disorders'] as const;
 export type Mode = (typeof MODES)[number];
@@ -98,3 +101,41 @@ export const transmitter = signal<Transmitter>('glutamate');
 export const releaseP = signal(0.4);
 export const neuronSpeed = signal<NeuronSpeed>(0.01);
 export const showGates = signal(false);
+
+export const DISORDERS = ['stroke', 'parkinson', 'alzheimer', 'epilepsy', 'ms', 'lesion'] as const;
+export type Disorder = (typeof DISORDERS)[number];
+export const DISORDER_LABELS: Record<Disorder, string> = {
+  stroke: 'Stroke',
+  parkinson: "Parkinson's",
+  alzheimer: "Alzheimer's",
+  epilepsy: 'Epilepsy',
+  ms: 'MS',
+  lesion: 'Lesion tool',
+};
+export const LESION_RADIUS = [3, 20] as const;
+
+/** A lesion sphere in scene millimetres. */
+export interface LesionMm {
+  c: [number, number, number];
+  r: number;
+}
+
+export const disorder = signal<Disorder>('stroke');
+export const territory = signal<Territory>('lmca');
+export const strokeTime = signal(60);
+export const strokeRunning = signal(false);
+export const treatedAt = signal<number | null>(null);
+export const pdLoss = signal(0.7);
+export const levodopa = signal(false);
+export const dbs = signal(false);
+export const braak = signal(3);
+export const focus = signal<Focus>('temporal_l');
+export const generalise = signal(false);
+export const seizureOn = signal(false);
+export const msTarget = signal<MsTarget>('optic');
+export const msSeverity = signal(0.6);
+export const warm = signal(false);
+export const lesions = signal<LesionMm[]>([]);
+export const lesionRadius = signal(8);
+export const lesionTool = signal(false);
+export const povOpen = signal(true);

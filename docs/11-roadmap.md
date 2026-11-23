@@ -89,16 +89,16 @@ This milestone decides whether the project looks premium. Do not rush it.
 
 ## M5. Disorders mode
 
-- [ ] Stroke territories (masks), core and penumbra growth, neuron counter, treat action
-- [ ] Parkinson's balance model, substantia nigra fade, levodopa and DBS
-- [ ] Alzheimer's Braak staging, atrophy, ventricle enlargement, tangles
-- [ ] Epilepsy cortical graph, field worker, EEG output
-- [ ] MS plaques on tracts, slowing and block
-- [ ] Lesion tool and lesion engine with `symptoms.json` rules
-- [ ] POV panel scenes: visual field, motor, speech, memory, neglect, EEG
-- [ ] Safety notes and FAST card
-- [ ] 20-case lesion test set
-- **Done when:** each preset updates 3D, symptoms and POV consistently, the lesion test set passes.
+- [x] Stroke territories (masks), core and penumbra growth, neuron counter, treat action
+- [x] Parkinson's balance model, substantia nigra fade, levodopa and DBS
+- [x] Alzheimer's Braak staging, atrophy, ventricle enlargement, tangles
+- [x] Epilepsy cortical graph, field worker, EEG output (the field runs on about 40 gyrus nodes on the main thread, not in a worker)
+- [x] MS plaques on tracts, slowing and block
+- [x] Lesion tool and lesion engine with `symptoms.json` rules
+- [x] POV panel scenes: visual field, motor, speech, memory, neglect, EEG
+- [x] Safety notes and FAST card
+- [x] 20-case lesion test set
+- **Done when:** each preset updates 3D, symptoms and POV consistently, the lesion test set passes. The lesion set and model tests pass. Known gaps: territory masks have no internal capsule, the parahippocampal gyrus stands in for entorhinal cortex, stroke symptoms use the whole territory before treatment, and blocked MS packets are simply not drawn. The e2e suite and screenshots were not run for this milestone.
 
 ## M6. Polish and launch
 

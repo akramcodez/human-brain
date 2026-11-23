@@ -1,4 +1,8 @@
 import {
+  DISORDERS,
+  LESION_RADIUS,
+  type Disorder,
+  type LesionMm,
   NEURON_SCENES,
   TEMP_RANGE,
   type NeuronScene,
@@ -17,6 +21,9 @@ import {
 import { PATHWAYS } from '../content/pathways';
 import { DRUGS, type Drug } from '../sim/hh';
 import { TRANSMITTERS, type Transmitter } from '../sim/synapse';
+import { FOCI, type Focus } from '../sim/epilepsy';
+import { MS_TRACTS, type MsTarget } from '../sim/ms';
+import { TERRITORIES, TIME_MAX, type Territory } from '../sim/stroke';
 
 export interface UrlState {
   mode: Mode;
@@ -34,6 +41,20 @@ export interface UrlState {
   temp: number;
   drug: Drug;
   tx: Transmitter;
+  d: Disorder;
+  terr: Territory;
+  time: number;
+  treat: number | null;
+  loss: number;
+  ld: boolean;
+  dbs: boolean;
+  braak: number;
+  foc: Focus;
+  gen: boolean;
+  ms: MsTarget;
+  sev: number;
+  warm: boolean;
+  les: LesionMm[];
 }
 
 export const URL_DEFAULTS: UrlState = {
@@ -52,7 +73,24 @@ export const URL_DEFAULTS: UrlState = {
   temp: 6.3,
   drug: 'none',
   tx: 'glutamate',
+  d: 'stroke',
+  terr: 'lmca',
+  time: 60,
+  treat: null,
+  loss: 0.7,
+  ld: false,
+  dbs: false,
+  braak: 3,
+  foc: 'temporal_l',
+  gen: false,
+  ms: 'optic',
+  sev: 0.6,
+  warm: false,
+  les: [],
 };
+
+const MAX_LESIONS = 8;
+const COORD_MM = 150;
 
 const ID = /^[a-z0-9_]{1,64}$/;
 
@@ -60,6 +98,70 @@ function unit(value: string | null): number | undefined {
   if (value === null || value === '') return undefined;
   const n = Number(value);
   return Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : undefined;
+}
+
+function clampNum(value: string | null, lo: number, hi: number): number | undefined {
+  if (value === null || value === '') return undefined;
+  const n = Number(value);
+  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : undefined;
+}
+
+function flag(params: URLSearchParams, key: string): boolean | undefined {
+  const v = params.get(key);
+  return v === '1' ? true : v === '0' ? false : undefined;
+}
+
+const tenth = (n: number) => Math.round(n * 10) / 10;
+
+export function encodeLesions(list: readonly LesionMm[]): string {
+  return list.map((l) => [...l.c.map(tenth), Math.round(l.r)].join(',')).join(';');
+}
+
+export function decodeLesions(text: string): LesionMm[] {
+  const out: LesionMm[] = [];
+  for (const part of text.split(';').slice(0, MAX_LESIONS)) {
+    const n = part.split(',').map(Number);
+    if (n.length !== 4 || !n.every(Number.isFinite)) continue;
+    const [x, y, z, r] = n as [number, number, number, number];
+    if ([x, y, z].some((v) => Math.abs(v) > COORD_MM)) continue;
+    out.push({
+      c: [tenth(x), tenth(y), tenth(z)],
+      r: Math.min(LESION_RADIUS[1], Math.max(LESION_RADIUS[0], Math.round(r))),
+    });
+  }
+  return out;
+}
+
+function encodeDisorder(state: UrlState, params: URLSearchParams): void {
+  const D = URL_DEFAULTS;
+  params.set('d', state.d);
+  switch (state.d) {
+    case 'stroke':
+      params.set('terr', state.terr);
+      params.set('time', String(Math.round(state.time)));
+      if (state.treat !== null) params.set('treat', String(Math.round(state.treat)));
+      break;
+    case 'parkinson':
+      params.set('loss', round(state.loss));
+      if (state.ld) params.set('ld', '1');
+      if (state.dbs) params.set('dbs', '1');
+      break;
+    case 'alzheimer':
+      params.set('braak', String(state.braak));
+      break;
+    case 'epilepsy':
+      if (state.foc !== D.foc) params.set('foc', state.foc);
+      if (state.gen) params.set('gen', '1');
+      break;
+    case 'ms':
+      params.set('ms', state.ms);
+      params.set('sev', round(state.sev));
+      if (state.warm) params.set('warm', '1');
+      break;
+    case 'lesion':
+      if (state.les.length) params.set('les', encodeLesions(state.les));
+      break;
+  }
 }
 
 function round(n: number): string {
@@ -81,6 +183,7 @@ export function encodeHash(state: UrlState): string {
     if (state.drug !== URL_DEFAULTS.drug) params.set('drug', state.drug);
     if (state.tx !== URL_DEFAULTS.tx) params.set('tx', state.tx);
   }
+  if (state.mode === 'disorders') encodeDisorder(state, params);
   if (state.view !== URL_DEFAULTS.view) params.set('v', state.view);
   if (state.view === 'slice') {
     params.set('plane', state.plane);
@@ -130,5 +233,33 @@ export function decodeHash(hash: string): Partial<UrlState> {
   if (isOneOf(DRUGS, dr)) out.drug = dr;
   const tx = params.get('tx');
   if (isOneOf(TRANSMITTERS, tx)) out.tx = tx;
+  const d = params.get('d');
+  if (isOneOf(DISORDERS, d)) out.d = d;
+  const terr = params.get('terr');
+  if (isOneOf(TERRITORIES, terr)) out.terr = terr;
+  const time = clampNum(params.get('time'), 0, TIME_MAX);
+  if (time !== undefined) out.time = Math.round(time);
+  const treat = clampNum(params.get('treat'), 0, TIME_MAX);
+  if (treat !== undefined) out.treat = Math.min(Math.round(treat), out.time ?? URL_DEFAULTS.time);
+  const loss = clampNum(params.get('loss'), 0, 0.9);
+  if (loss !== undefined) out.loss = loss;
+  const ld = flag(params, 'ld');
+  if (ld !== undefined) out.ld = ld;
+  const dbs = flag(params, 'dbs');
+  if (dbs !== undefined) out.dbs = dbs;
+  const braak = clampNum(params.get('braak'), 0, 6);
+  if (braak !== undefined) out.braak = Math.round(braak);
+  const foc = params.get('foc');
+  if (foc && Object.hasOwn(FOCI, foc)) out.foc = foc as Focus;
+  const gen = flag(params, 'gen');
+  if (gen !== undefined) out.gen = gen;
+  const ms = params.get('ms');
+  if (ms && Object.hasOwn(MS_TRACTS, ms)) out.ms = ms as MsTarget;
+  const sev = unit(params.get('sev'));
+  if (sev !== undefined) out.sev = sev;
+  const warm = flag(params, 'warm');
+  if (warm !== undefined) out.warm = warm;
+  const les = params.get('les');
+  if (les) out.les = decodeLesions(les);
   return out;
 }

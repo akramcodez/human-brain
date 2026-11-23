@@ -43,6 +43,8 @@ export interface PartTarget {
   glow: number;
   lobe: number;
   offset: Vector3;
+  /** Uniform scale about the centroid (atrophy, enlargement). */
+  scale: number;
 }
 
 function sideOf(id: string): Side {
@@ -52,7 +54,7 @@ function sideOf(id: string): Side {
 }
 
 function emptyTarget(): PartTarget {
-  return { visible: 1, glass: 0, dim: 0, glow: 0, lobe: 0, offset: new Vector3() };
+  return { visible: 1, glass: 0, dim: 0, glow: 0, lobe: 0, offset: new Vector3(), scale: 1 };
 }
 
 export class Brain {
@@ -167,6 +169,7 @@ export class Brain {
       s.glow += (t.glow - s.glow) * k;
       s.lobe += (t.lobe - s.lobe) * k;
       s.offset.lerp(t.offset, k);
+      s.scale += (t.scale - s.scale) * k;
 
       const mat = part.mesh.material;
       const u = mat.userData.uniforms;
@@ -185,7 +188,11 @@ export class Brain {
       u.uGlow.value = s.glow;
       setGlass(mat, s.glass);
       part.mesh.visible = s.visible > 0.01;
-      part.mesh.position.copy(s.offset);
+      part.mesh.scale.setScalar(s.scale);
+      part.mesh.position
+        .copy(part.centroid)
+        .multiplyScalar(1 - s.scale)
+        .add(s.offset);
       part.mesh.renderOrder = s.glass > 0.01 ? 2 : 0;
     }
 
@@ -198,7 +205,12 @@ export class Brain {
     const beat = Math.pow(Math.max(0, Math.sin(2 * Math.PI * this.pulse)), 6);
     for (const part of this.parts.values()) {
       if (part.system === 'ventricles') {
-        part.mesh.scale.setScalar(1 + 0.015 * beat);
+        const sc = part.state.scale * (1 + 0.015 * beat);
+        part.mesh.scale.setScalar(sc);
+        part.mesh.position
+          .copy(part.centroid)
+          .multiplyScalar(1 - sc)
+          .add(part.state.offset);
         part.mesh.material.userData.uniforms.uGlow.value = part.state.glow + 0.08 * beat;
       }
     }

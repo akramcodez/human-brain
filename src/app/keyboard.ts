@@ -11,7 +11,8 @@ import {
   toggleList,
   toggleTheme,
 } from './actions';
-import { listOpen, mode, selected } from './state';
+import { resetStroke, toggleSeizure, toggleStrokeClock } from './disorder-actions';
+import { disorder, lesionTool, listOpen, mode, selected } from './state';
 
 function isTyping(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -30,6 +31,10 @@ export function handleKey(event: KeyboardEvent): boolean {
     }
     if (selected.value) {
       selectPart(null);
+      return true;
+    }
+    if (lesionTool.value) {
+      lesionTool.value = false;
       return true;
     }
     return false;
@@ -67,6 +72,20 @@ export function handleKey(event: KeyboardEvent): boolean {
       fireOnce();
       return true;
     }
+  }
+  if (mode.value === 'disorders' && key === ' ') {
+    if (disorder.value === 'stroke') {
+      toggleStrokeClock();
+      return true;
+    }
+    if (disorder.value === 'epilepsy') {
+      toggleSeizure();
+      return true;
+    }
+  }
+  if (mode.value === 'disorders' && key.toLowerCase() === 'r' && disorder.value === 'stroke') {
+    resetStroke();
+    return true;
   }
   if (/^[1-4]$/.test(key)) {
     setModeByIndex(Number(key) - 1);

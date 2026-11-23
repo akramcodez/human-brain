@@ -1,6 +1,20 @@
 import { batch, effect } from '@preact/signals';
 import { THEME_KEY } from './actions';
 import {
+  braak,
+  dbs,
+  disorder,
+  focus,
+  generalise,
+  lesions,
+  levodopa,
+  msSeverity,
+  msTarget,
+  pdLoss,
+  strokeTime,
+  territory,
+  treatedAt,
+  warm,
   drug,
   myelin,
   neuronScene,
@@ -41,6 +55,20 @@ function applyHash(): void {
     tempC.value = parsed.temp;
     drug.value = parsed.drug;
     transmitter.value = parsed.tx;
+    disorder.value = parsed.d;
+    territory.value = parsed.terr;
+    strokeTime.value = parsed.time;
+    treatedAt.value = parsed.treat;
+    pdLoss.value = parsed.loss;
+    levodopa.value = parsed.ld;
+    dbs.value = parsed.dbs;
+    braak.value = parsed.braak;
+    focus.value = parsed.foc;
+    generalise.value = parsed.gen;
+    msTarget.value = parsed.ms;
+    msSeverity.value = parsed.sev;
+    warm.value = parsed.warm;
+    lesions.value = parsed.les;
   });
 }
 
@@ -61,11 +89,25 @@ function currentState(): UrlState {
     temp: tempC.value,
     drug: drug.value,
     tx: transmitter.value,
+    d: disorder.value,
+    terr: territory.value,
+    time: Math.round(strokeTime.value),
+    treat: treatedAt.value,
+    loss: pdLoss.value,
+    ld: levodopa.value,
+    dbs: dbs.value,
+    braak: braak.value,
+    foc: focus.value,
+    gen: generalise.value,
+    ms: msTarget.value,
+    sev: msSeverity.value,
+    warm: warm.value,
+    les: lesions.value,
   };
 }
 
 function landmark(state: UrlState): string {
-  return `${state.mode}|${state.view}|${state.sel ?? ''}|${state.pw}|${state.ns}`;
+  return `${state.mode}|${state.view}|${state.sel ?? ''}|${state.pw}|${state.ns}|${state.d}`;
 }
 
 export function installUrlSync(): () => void {

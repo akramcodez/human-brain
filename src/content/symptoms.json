@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "note": "Coordinates are scene millimetres: ax is distance from the midline, y is up, z is towards the back. Fractions are of the structure (or zone) hit.",
+  "rules": [
+    {
+      "id": "weak_r_full",
+      "label": "Weakness of the right face, arm and leg",
+      "body": "The motor fibres from the left hemisphere are packed tightly here, so even a small lesion can weaken the whole right side.",
+      "any": [
+        { "t": "cst_l", "f": 0.25 },
+        { "s": "internal_capsule_l", "z": [12, 60], "ml": 0.2 },
+        { "s": "precentral_gyrus_l", "f": 0.5 }
+      ],
+      "pov": ["weak_r"]
+    },
+    {
+      "id": "weak_r_face_arm",
+      "label": "Weakness of the right face and arm, the leg less so",
+      "body": "The face and hand areas sit on the outer side of the left motor strip. The leg area is near the midline and is spared.",
+      "all": [{ "s": "precentral_gyrus_l", "ax": [18, 90], "f": 0.06 }],
+      "none": [{ "s": "precentral_gyrus_l", "ax": [0, 18], "f": 0.06 }],
+      "suppresses": ["weak_r_full"],
+      "pov": ["weak_r"]
+    },
+    {
+      "id": "weak_r_leg",
+      "label": "Weakness of the right leg",
+      "body": "The leg area of the left motor strip lies near the midline, where the anterior cerebral artery supplies it.",
+      "all": [{ "s": "precentral_gyrus_l", "ax": [0, 18], "f": 0.06 }],
+      "none": [{ "s": "precentral_gyrus_l", "ax": [18, 90], "f": 0.06 }],
+      "suppresses": ["weak_r_full"],
+      "pov": ["weak_r"]
+    },
+    {
+      "id": "weak_l_full",
+      "label": "Weakness of the left face, arm and leg",
+      "body": "The motor fibres from the right hemisphere are packed tightly here, so even a small lesion can weaken the whole left side.",
+      "any": [
+        { "t": "cst_r", "f": 0.25 },
+        { "s": "internal_capsule_r", "z": [12, 60], "ml": 0.2 },
+        { "s": "precentral_gyrus_r", "f": 0.5 }
+      ],
+      "pov": ["weak_l"]
+    },
+    {
+      "id": "weak_l_face_arm",
+      "label": "Weakness of the left face and arm, the leg less so",
+      "body": "The face and hand areas sit on the outer side of the right motor strip. The leg area is near the midline and is spared.",
+      "all": [{ "s": "precentral_gyrus_r", "ax": [18, 90], "f": 0.06 }],
+      "none": [{ "s": "precentral_gyrus_r", "ax": [0, 18], "f": 0.06 }],
+      "suppresses": ["weak_l_full"],
+      "pov": ["weak_l"]
+    },
+    {
+      "id": "weak_l_leg",
+      "label": "Weakness of the left leg",
+      "body": "The leg area of the right motor strip lies near the midline, where the anterior cerebral artery supplies it.",
+      "all": [{ "s": "precentral_gyrus_r", "ax": [0, 18], "f": 0.06 }],
+      "none": [{ "s": "precentral_gyrus_r", "ax": [18, 90], "f": 0.06 }],
+      "suppresses": ["weak_l_full"],
+      "pov": ["weak_l"]
+    },
+    {
+      "id": "numb_r",
+      "label": "Numbness of the right side",
+      "body": "Touch and body position from the right side are processed by the left thalamus and left sensory strip.",
+      "any": [
+        { "s": "postcentral_gyrus_l", "f": 0.08 },
+        { "s": "thalamus_l", "f": 0.15 },
+        { "t": "ml_l", "f": 0.25 }
+      ]
+    },
+    {
+      "id": "numb_l",
+      "label": "Numbness of the left side",
+      "body": "Touch and body position from the left side are processed by the right thalamus and right sensory strip.",
+      "any": [
+        { "s": "postcentral_gyrus_r", "f": 0.08 },
+        { "s": "thalamus_r", "f": 0.15 },
+        { "t": "ml_r", "f": 0.25 }
+      ]
+    },
+    {
+      "id": "field_bitemporal",
+      "label": "Loss of both outer halves of vision (bitemporal hemianopia)",
+      "body": "Fibres from the inner half of each retina cross at the chiasm. They carry the outer half of each eye's view, so both outer fields go dark.",
+      "any": [{ "s": "optic_chiasm", "f": 0.25 }],
+      "pov": ["field_bitemporal"]
+    },
+    {
+      "id": "eye_l_blind",
+      "label": "Blindness in the left eye",
+      "body": "Damage before the chiasm affects one eye only. The other eye still sees the whole field.",
+      "any": [
+        { "s": "optic_nerve_l", "f": 0.04 },
+        { "s": "retina_l", "f": 0.3 }
+      ],
+      "pov": ["eye_l_blind"]
+    },
+    {
+      "id": "eye_r_blind",
+      "label": "Blindness in the right eye",
+      "body": "Damage before the chiasm affects one eye only. The other eye still sees the whole field.",
+      "any": [
+        { "s": "optic_nerve_r", "f": 0.04 },
+        { "s": "retina_r", "f": 0.3 }
+      ],
+      "pov": ["eye_r_blind"]
+    },
+    {
+      "id": "field_r_hemi",
+      "label": "Loss of the right half of vision in both eyes (right homonymous hemianopia)",
+      "body": "After the chiasm, the left visual pathway carries the right half of the world from both eyes.",
+      "any": [
+        { "s": "optic_tract_l", "f": 0.25 },
+        { "s": "lgn_l", "f": 0.3 },
+        { "t": "or_l", "f": 0.25 },
+        { "s": "occipital_lobe_l", "f": 0.04 }
+      ],
+      "pov": ["field_r_hemi"]
+    },
+    {
+      "id": "field_l_hemi",
+      "label": "Loss of the left half of vision in both eyes (left homonymous hemianopia)",
+      "body": "After the chiasm, the right visual pathway carries the left half of the world from both eyes.",
+      "any": [
+        { "s": "optic_tract_r", "f": 0.25 },
+        { "s": "lgn_r", "f": 0.3 },
+        { "t": "or_r", "f": 0.25 },
+        { "s": "occipital_lobe_r", "f": 0.04 }
+      ],
+      "pov": ["field_l_hemi"]
+    },
+    {
+      "id": "broca",
+      "label": "Halting, effortful speech (Broca's aphasia)",
+      "body": "Understanding is mostly kept. Speech comes out in short, slow phrases with small grammar words missing.",
+      "all": [{ "s": "inferior_frontal_gyrus_l", "f": 0.08 }],
+      "none": [{ "s": "wernicke_area_l", "f": 0.08 }],
+      "pov": ["broca"]
+    },
+    {
+      "id": "wernicke",
+      "label": "Fluent speech that makes little sense (Wernicke's aphasia)",
+      "body": "Speech flows easily but words are wrong or invented, and understanding others is hard.",
+      "all": [{ "s": "wernicke_area_l", "f": 0.08 }],
+      "none": [{ "s": "inferior_frontal_gyrus_l", "f": 0.08 }],
+      "pov": ["wernicke"]
+    },
+    {
+      "id": "global_aphasia",
+      "label": "Loss of most language (global aphasia)",
+      "body": "Both the front and back language areas are affected, so speaking and understanding are both very limited.",
+      "all": [
+        { "s": "inferior_frontal_gyrus_l", "f": 0.08 },
+        { "s": "wernicke_area_l", "f": 0.08 }
+      ],
+      "pov": ["global_aphasia"]
+    },
+    {
+      "id": "conduction",
+      "label": "Trouble repeating words (conduction aphasia)",
+      "body": "The arcuate fasciculus links the language areas. Speech and understanding are fair, but repeating a phrase back is hard.",
+      "all": [{ "t": "af_l", "f": 0.3 }],
+      "none": [
+        { "s": "inferior_frontal_gyrus_l", "f": 0.08 },
+        { "s": "wernicke_area_l", "f": 0.08 }
+      ],
+      "pov": ["conduction"]
+    },
+    {
+      "id": "neglect_l",
+      "label": "Ignoring the left side of space (neglect)",
+      "body": "The right parietal lobe attends to both sides of space. When it is damaged, the left side can stop existing for the person, even though the eyes work.",
+      "any": [
+        { "s": "supramarginal_gyrus_r", "f": 0.1 },
+        { "s": "angular_gyrus_r", "f": 0.1 },
+        { "s": "posterior_superior_temporal_gyrus_r", "f": 0.1 }
+      ],
+      "pov": ["neglect_l"]
+    },
+    {
+      "id": "gerstmann",
+      "label": "Trouble with writing, sums and telling left from right",
+      "body": "The left angular gyrus links words, numbers and the body map (Gerstmann syndrome).",
+      "any": [{ "s": "angular_gyrus_l", "f": 0.1 }]
+    },
+    {
+      "id": "ataxia_r",
+      "label": "Clumsy, unsteady right arm and leg (ataxia)",
+      "body": "Each half of the cerebellum coordinates the same side of the body, so damage on the right affects the right.",
+      "any": [{ "s": "cerebellum_r", "f": 0.03 }],
+      "pov": ["ataxia_r"]
+    },
+    {
+      "id": "ataxia_l",
+      "label": "Clumsy, unsteady left arm and leg (ataxia)",
+      "body": "Each half of the cerebellum coordinates the same side of the body, so damage on the left affects the left.",
+      "any": [{ "s": "cerebellum_l", "f": 0.03 }],
+      "pov": ["ataxia_l"]
+    },
+    {
+      "id": "amnesia",
+      "label": "Unable to form new memories (anterograde amnesia)",
+      "body": "With both hippocampi damaged, old memories stay but new events fade within minutes.",
+      "all": [
+        { "s": "hippocampus_l", "f": 0.25 },
+        { "s": "hippocampus_r", "f": 0.25 }
+      ],
+      "suppresses": ["memory_verbal", "memory_spatial"],
+      "pov": ["amnesia"]
+    },
+    {
+      "id": "amnesia_circuit",
+      "label": "Unable to form new memories (circuit damage)",
+      "body": "The fornix and mammillary bodies carry the hippocampus's output. Cutting them can stop new memories forming.",
+      "any": [
+        { "s": "fornix", "f": 0.3 },
+        { "s": "mammillary_bodies", "f": 0.5 }
+      ],
+      "pov": ["amnesia"]
+    },
+    {
+      "id": "memory_verbal",
+      "label": "Weaker memory for words and stories",
+      "body": "One hippocampus can carry most of the load. The left side leans more on verbal memory.",
+      "all": [{ "s": "hippocampus_l", "f": 0.25 }]
+    },
+    {
+      "id": "memory_spatial",
+      "label": "Weaker memory for places and faces",
+      "body": "One hippocampus can carry most of the load. The right side leans more on spatial memory.",
+      "all": [{ "s": "hippocampus_r", "f": 0.25 }]
+    },
+    {
+      "id": "parkinsonism_r",
+      "label": "Slowness and stiffness on the right side (parkinsonism)",
+      "body": "The left substantia nigra supplies dopamine to the left striatum, which helps start movements of the right side.",
+      "any": [
+        { "s": "substantia_nigra_l", "f": 0.3 },
+        { "t": "nigs_l", "f": 0.4 }
+      ],
+      "pov": ["parkinsonism"]
+    },
+    {
+      "id": "parkinsonism_l",
+      "label": "Slowness and stiffness on the left side (parkinsonism)",
+      "body": "The right substantia nigra supplies dopamine to the right striatum, which helps start movements of the left side.",
+      "any": [
+        { "s": "substantia_nigra_r", "f": 0.3 },
+        { "t": "nigs_r", "f": 0.4 }
+      ],
+      "pov": ["parkinsonism"]
+    },
+    {
+      "id": "disconnection",
+      "label": "The two hemispheres stop sharing (disconnection)",
+      "body": "Without the corpus callosum, an object felt by the left hand may not be named, because language sits on the left.",
+      "any": [
+        { "s": "corpus_callosum", "f": 0.03 },
+        { "t": "cc", "f": 0.2 }
+      ]
+    },
+    {
+      "id": "brainstem_pons",
+      "label": "Weakness on both sides, double vision and slurred speech",
+      "body": "The pons carries motor fibres for both sides and the nuclei for eye movement and the face. Large lesions can cause locked-in syndrome.",
+      "any": [{ "s": "pons", "f": 0.06 }],
+      "suppresses": ["weak_r_full", "weak_l_full"]
+    },
+    {
+      "id": "brainstem_midbrain",
+      "label": "Double vision and drooping eyelid",
+      "body": "The midbrain holds the nuclei that move the eyes and lift the eyelids.",
+      "any": [{ "s": "midbrain", "f": 0.15 }]
+    },
+    {
+      "id": "brainstem_medulla",
+      "label": "Trouble swallowing, hoarse voice and dizziness",
+      "body": "The medulla controls swallowing, the voice box and balance signals, and keeps breathing going.",
+      "any": [{ "s": "medulla", "f": 0.15 }]
+    },
+    {
+      "id": "frontal",
+      "label": "Changes in planning, motivation or personality",
+      "body": "The prefrontal cortex holds plans in mind and puts the brakes on impulses. Changes can be subtle at first.",
+      "any": [
+        { "s": "superior_frontal_gyrus_l", "f": 0.1 },
+        { "s": "superior_frontal_gyrus_r", "f": 0.1 },
+        { "s": "middle_frontal_gyrus_l", "f": 0.1 },
+        { "s": "middle_frontal_gyrus_r", "f": 0.1 },
+        { "s": "orbital_gyri_l", "f": 0.1 },
+        { "s": "orbital_gyri_r", "f": 0.1 }
+      ]
+    },
+    {
+      "id": "prosopagnosia",
+      "label": "Trouble recognising faces",
+      "body": "The right fusiform gyrus is tuned to faces. People are recognised by voice or clothing instead.",
+      "any": [{ "s": "fusiform_gyrus_r", "f": 0.2 }]
+    },
+    {
+      "id": "hypothalamic",
+      "label": "Problems with hormones, temperature, thirst and sleep",
+      "body": "The hypothalamus keeps the body's set points and drives the pituitary gland.",
+      "any": [
+        { "s": "hypothalamus", "f": 0.2 },
+        { "s": "pituitary", "f": 0.3 }
+      ]
+    },
+    {
+      "id": "spinal",
+      "label": "Weakness and numbness below the damage",
+      "body": "The spinal cord carries every signal between the brain and the body below the neck.",
+      "any": [{ "s": "spinal_cord", "f": 0.2 }]
+    }
+  ]
+}

@@ -16,7 +16,7 @@ GPU tier detection: `detect-gpu` (benchmark table lookup) at startup, plus a run
 | --- | --- |
 | First meaningful frame (lit brain), mid laptop, fast 4G | under 2.5 s |
 | Largest Contentful Paint (app shell) | under 1.2 s |
-| JS on first load (gzip) | app shell under 60 KB; lazy renderer chunk (three.js, postprocessing, N8AO, BVH) keeps total JS under 440 KB (raised from 400 KB in M3: the nine pathway scripts are about 7 KB of gzipped text content, not code; raised from 420 KB in M4: the neuron models, procedural neuron scene and panel add about 14 KB and replace a neuron GLB download) |
+| JS on first load (gzip) | app shell under 60 KB; lazy renderer chunk (three.js, postprocessing, N8AO, BVH) keeps total JS under 460 KB (raised from 400 KB in M3: the nine pathway scripts are about 7 KB of gzipped text content, not code; raised from 420 KB in M4: the neuron models, procedural neuron scene and panel add about 14 KB and replace a neuron GLB download; raised from 440 KB in M5: six disorder models, the disorder renderer, panel and point-of-view drawings add about 20 KB, with the atlas and symptom rules in a lazy chunk loaded only in Disorders mode) |
 | First-load assets | under 4 MB |
 | Total assets after all modes visited | under 12 MB |
 | Draw calls per frame (Pathways, High) | under 150 |

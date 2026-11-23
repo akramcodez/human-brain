@@ -259,6 +259,20 @@ export class Engine {
     return this.brain.partFromObject(this.firstHit()?.object ?? null);
   }
 
+  /** Surface point under the pointer and the ray direction, for placing things inside the brain. */
+  pickPoint(clientX: number, clientY: number): { point: Vector3; dir: Vector3 } | undefined {
+    if (!this.brain) return undefined;
+    const rect = this.canvas.getBoundingClientRect();
+    const ndc = new Vector2(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1,
+    );
+    this.raycaster.setFromCamera(ndc, this.director.camera);
+    const hit = this.firstHit();
+    if (!hit) return undefined;
+    return { point: hit.point.clone(), dir: this.raycaster.ray.direction.clone() };
+  }
+
   /** True when nothing sits between the camera and the point except the given parts. */
   isVisible(point: Vector3, parts: Part | Part[]): boolean {
     if (!this.brain) return false;

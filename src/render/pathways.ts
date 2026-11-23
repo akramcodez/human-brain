@@ -40,7 +40,7 @@ export function installPathways(engine: Engine, brain: Brain, fibres: Fibres | n
   stops.push(
     effect(() => {
       const on = active();
-      fibres?.setShown(on);
+      if (mode.value !== 'disorders') fibres?.setShown(on);
       if (!on) {
         playing.value = false;
         return;

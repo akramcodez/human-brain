@@ -150,7 +150,7 @@ export function installAnatomy(engine: Engine, brain: Brain, canvas: HTMLCanvasE
     engine.clipPlane = on ? clip : null;
   };
 
-  const active = () => mode.value === 'anatomy' || mode.value === 'disorders';
+  const active = () => mode.value === 'anatomy';
 
   stops.push(
     effect(() => {
