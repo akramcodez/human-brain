@@ -12,6 +12,8 @@ describe('url hash', () => {
       explode: 0.25,
       hemi: 'l',
       sel: 'hippocampus_l',
+      pw: 'move',
+      side: 'r',
     };
     expect(decodeHash(encodeHash(state))).toEqual(state);
   });
@@ -33,6 +35,17 @@ describe('url hash', () => {
 
   it('clamps numbers into range', () => {
     expect(decodeHash('#pos=4&ex=-1')).toEqual({ pos: 1, explode: 0 });
+  });
+
+  it('writes pathway fields only in pathways mode', () => {
+    expect(encodeHash({ ...URL_DEFAULTS, pw: 'hear', side: 'r' })).toBe('#m=anatomy');
+    expect(encodeHash({ ...URL_DEFAULTS, mode: 'pathways', pw: 'hear', side: 'r' })).toBe(
+      '#m=pathways&pw=hear&side=r',
+    );
+    expect(encodeHash({ ...URL_DEFAULTS, mode: 'pathways', pw: 'speak', side: 'r' })).toBe(
+      '#m=pathways&pw=speak',
+    );
+    expect(decodeHash('#pw=toString&side=x')).toEqual({});
   });
 
   it('accepts hashes with or without the leading #', () => {

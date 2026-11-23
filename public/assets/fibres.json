@@ -1,0 +1,550 @@
+{
+ "version": 1,
+ "licence": "Streamlines derived from the HCP1065 tractography atlas (Yeh 2022), CC BY-SA 4.0. Hand-authored tracts are original.",
+ "min": [
+  -0.0627890625,
+  -0.14184086504969748,
+  -0.068875
+ ],
+ "max": [
+  0.0621953125,
+  0.0791171875,
+  0.1000171875
+ ],
+ "lines": 1436,
+ "points": 65652,
+ "tracts": [
+  {
+   "id": "cst_l",
+   "source": "hcp1065",
+   "firstLine": 0,
+   "lines": 44,
+   "lengthMm": 134.6
+  },
+  {
+   "id": "cst_r",
+   "source": "hcp1065",
+   "firstLine": 44,
+   "lines": 44,
+   "lengthMm": 132
+  },
+  {
+   "id": "cbt_l",
+   "source": "hcp1065",
+   "firstLine": 88,
+   "lines": 24,
+   "lengthMm": 123.7
+  },
+  {
+   "id": "cbt_r",
+   "source": "hcp1065",
+   "firstLine": 112,
+   "lines": 24,
+   "lengthMm": 125
+  },
+  {
+   "id": "or_l",
+   "source": "hcp1065",
+   "firstLine": 136,
+   "lines": 40,
+   "lengthMm": 106.6
+  },
+  {
+   "id": "or_r",
+   "source": "hcp1065",
+   "firstLine": 176,
+   "lines": 40,
+   "lengthMm": 101
+  },
+  {
+   "id": "ar_l",
+   "source": "hcp1065",
+   "firstLine": 216,
+   "lines": 28,
+   "lengthMm": 56
+  },
+  {
+   "id": "ar_r",
+   "source": "hcp1065",
+   "firstLine": 244,
+   "lines": 28,
+   "lengthMm": 48
+  },
+  {
+   "id": "ml_l",
+   "source": "hcp1065",
+   "firstLine": 272,
+   "lines": 28,
+   "lengthMm": 137.6
+  },
+  {
+   "id": "ml_r",
+   "source": "hcp1065",
+   "firstLine": 300,
+   "lines": 28,
+   "lengthMm": 137.8
+  },
+  {
+   "id": "tr_s_l",
+   "source": "hcp1065",
+   "firstLine": 328,
+   "lines": 32,
+   "lengthMm": 63.9
+  },
+  {
+   "id": "tr_s_r",
+   "source": "hcp1065",
+   "firstLine": 360,
+   "lines": 32,
+   "lengthMm": 59.9
+  },
+  {
+   "id": "tr_a_l",
+   "source": "hcp1065",
+   "firstLine": 392,
+   "lines": 24,
+   "lengthMm": 75
+  },
+  {
+   "id": "tr_a_r",
+   "source": "hcp1065",
+   "firstLine": 416,
+   "lines": 24,
+   "lengthMm": 74.9
+  },
+  {
+   "id": "f_l",
+   "source": "hcp1065",
+   "firstLine": 440,
+   "lines": 24,
+   "lengthMm": 95.4
+  },
+  {
+   "id": "f_r",
+   "source": "hcp1065",
+   "firstLine": 464,
+   "lines": 24,
+   "lengthMm": 98.6
+  },
+  {
+   "id": "af_l",
+   "source": "hcp1065",
+   "firstLine": 488,
+   "lines": 40,
+   "lengthMm": 134
+  },
+  {
+   "id": "af_r",
+   "source": "hcp1065",
+   "firstLine": 528,
+   "lines": 40,
+   "lengthMm": 135.4
+  },
+  {
+   "id": "ilf_l",
+   "source": "hcp1065",
+   "firstLine": 568,
+   "lines": 36,
+   "lengthMm": 122.3
+  },
+  {
+   "id": "ilf_r",
+   "source": "hcp1065",
+   "firstLine": 604,
+   "lines": 36,
+   "lengthMm": 113.5
+  },
+  {
+   "id": "ifof_l",
+   "source": "hcp1065",
+   "firstLine": 640,
+   "lines": 28,
+   "lengthMm": 182.4
+  },
+  {
+   "id": "ifof_r",
+   "source": "hcp1065",
+   "firstLine": 668,
+   "lines": 28,
+   "lengthMm": 167.6
+  },
+  {
+   "id": "uf_l",
+   "source": "hcp1065",
+   "firstLine": 696,
+   "lines": 20,
+   "lengthMm": 85.6
+  },
+  {
+   "id": "uf_r",
+   "source": "hcp1065",
+   "firstLine": 716,
+   "lines": 20,
+   "lengthMm": 87.5
+  },
+  {
+   "id": "slf2_l",
+   "source": "hcp1065",
+   "firstLine": 736,
+   "lines": 24,
+   "lengthMm": 88.5
+  },
+  {
+   "id": "slf2_r",
+   "source": "hcp1065",
+   "firstLine": 760,
+   "lines": 24,
+   "lengthMm": 110
+  },
+  {
+   "id": "c_fp_l",
+   "source": "hcp1065",
+   "firstLine": 784,
+   "lines": 24,
+   "lengthMm": 113
+  },
+  {
+   "id": "c_fp_r",
+   "source": "hcp1065",
+   "firstLine": 808,
+   "lines": 24,
+   "lengthMm": 96.2
+  },
+  {
+   "id": "c_ph_l",
+   "source": "hcp1065",
+   "firstLine": 832,
+   "lines": 20,
+   "lengthMm": 40.4
+  },
+  {
+   "id": "c_ph_r",
+   "source": "hcp1065",
+   "firstLine": 852,
+   "lines": 20,
+   "lengthMm": 39.4
+  },
+  {
+   "id": "cc",
+   "source": "hcp1065",
+   "firstLine": 872,
+   "lines": 90,
+   "lengthMm": 133.1
+  },
+  {
+   "id": "mcp",
+   "source": "hcp1065",
+   "firstLine": 962,
+   "lines": 36,
+   "lengthMm": 92.8
+  },
+  {
+   "id": "scp",
+   "source": "hcp1065",
+   "firstLine": 998,
+   "lines": 20,
+   "lengthMm": 53.2
+  },
+  {
+   "id": "vis_t_l",
+   "source": "hand",
+   "firstLine": 1018,
+   "lines": 10,
+   "lengthMm": 90.7
+  },
+  {
+   "id": "vis_t_r",
+   "source": "hand",
+   "firstLine": 1028,
+   "lines": 10,
+   "lengthMm": 90.4
+  },
+  {
+   "id": "vis_n_l",
+   "source": "hand",
+   "firstLine": 1038,
+   "lines": 10,
+   "lengthMm": 93.6
+  },
+  {
+   "id": "vis_n_r",
+   "source": "hand",
+   "firstLine": 1048,
+   "lines": 10,
+   "lengthMm": 93.7
+  },
+  {
+   "id": "dors_l",
+   "source": "hand",
+   "firstLine": 1058,
+   "lines": 10,
+   "lengthMm": 60.1
+  },
+  {
+   "id": "dors_r",
+   "source": "hand",
+   "firstLine": 1068,
+   "lines": 10,
+   "lengthMm": 59
+  },
+  {
+   "id": "pmm_l",
+   "source": "hand",
+   "firstLine": 1078,
+   "lines": 10,
+   "lengthMm": 6.1
+  },
+  {
+   "id": "pmm_r",
+   "source": "hand",
+   "firstLine": 1088,
+   "lines": 10,
+   "lengthMm": 6.1
+  },
+  {
+   "id": "lcst_l",
+   "source": "hand",
+   "firstLine": 1098,
+   "lines": 10,
+   "lengthMm": 86.9
+  },
+  {
+   "id": "lcst_r",
+   "source": "hand",
+   "firstLine": 1108,
+   "lines": 10,
+   "lengthMm": 85.5
+  },
+  {
+   "id": "acst_l",
+   "source": "hand",
+   "firstLine": 1118,
+   "lines": 4,
+   "lengthMm": 60.1
+  },
+  {
+   "id": "acst_r",
+   "source": "hand",
+   "firstLine": 1122,
+   "lines": 4,
+   "lengthMm": 60.1
+  },
+  {
+   "id": "dc_l",
+   "source": "hand",
+   "firstLine": 1126,
+   "lines": 10,
+   "lengthMm": 68.9
+  },
+  {
+   "id": "dc_r",
+   "source": "hand",
+   "firstLine": 1136,
+   "lines": 10,
+   "lengthMm": 68.6
+  },
+  {
+   "id": "ia_l",
+   "source": "hand",
+   "firstLine": 1146,
+   "lines": 10,
+   "lengthMm": 16.3
+  },
+  {
+   "id": "ia_r",
+   "source": "hand",
+   "firstLine": 1156,
+   "lines": 10,
+   "lengthMm": 16.6
+  },
+  {
+   "id": "cn8_l",
+   "source": "hand",
+   "firstLine": 1166,
+   "lines": 10,
+   "lengthMm": 39.6
+  },
+  {
+   "id": "cn8_r",
+   "source": "hand",
+   "firstLine": 1176,
+   "lines": 10,
+   "lengthMm": 39.8
+  },
+  {
+   "id": "tb",
+   "source": "hand",
+   "firstLine": 1186,
+   "lines": 10,
+   "lengthMm": 14.1
+  },
+  {
+   "id": "ll_l",
+   "source": "hand",
+   "firstLine": 1196,
+   "lines": 10,
+   "lengthMm": 40.6
+  },
+  {
+   "id": "ll_r",
+   "source": "hand",
+   "firstLine": 1206,
+   "lines": 10,
+   "lengthMm": 40.2
+  },
+  {
+   "id": "tham_l",
+   "source": "hand",
+   "firstLine": 1216,
+   "lines": 10,
+   "lengthMm": 30.3
+  },
+  {
+   "id": "tham_r",
+   "source": "hand",
+   "firstLine": 1226,
+   "lines": 10,
+   "lengthMm": 31.1
+  },
+  {
+   "id": "cxam_l",
+   "source": "hand",
+   "firstLine": 1236,
+   "lines": 10,
+   "lengthMm": 66.3
+  },
+  {
+   "id": "cxam_r",
+   "source": "hand",
+   "firstLine": 1246,
+   "lines": 10,
+   "lengthMm": 66.9
+  },
+  {
+   "id": "amout_l",
+   "source": "hand",
+   "firstLine": 1256,
+   "lines": 10,
+   "lengthMm": 48
+  },
+  {
+   "id": "amout_r",
+   "source": "hand",
+   "firstLine": 1266,
+   "lines": 10,
+   "lengthMm": 48.9
+  },
+  {
+   "id": "mesl_l",
+   "source": "hand",
+   "firstLine": 1276,
+   "lines": 10,
+   "lengthMm": 32.9
+  },
+  {
+   "id": "mesl_r",
+   "source": "hand",
+   "firstLine": 1286,
+   "lines": 10,
+   "lengthMm": 32.8
+  },
+  {
+   "id": "mesc_l",
+   "source": "hand",
+   "firstLine": 1296,
+   "lines": 10,
+   "lengthMm": 99.4
+  },
+  {
+   "id": "mesc_r",
+   "source": "hand",
+   "firstLine": 1306,
+   "lines": 10,
+   "lengthMm": 99.2
+  },
+  {
+   "id": "nigs_l",
+   "source": "hand",
+   "firstLine": 1316,
+   "lines": 10,
+   "lengthMm": 31.5
+  },
+  {
+   "id": "nigs_r",
+   "source": "hand",
+   "firstLine": 1326,
+   "lines": 10,
+   "lengthMm": 32.2
+  },
+  {
+   "id": "pp_l",
+   "source": "hand",
+   "firstLine": 1336,
+   "lines": 10,
+   "lengthMm": 10.3
+  },
+  {
+   "id": "pp_r",
+   "source": "hand",
+   "firstLine": 1346,
+   "lines": 10,
+   "lengthMm": 11.1
+  },
+  {
+   "id": "mtt_l",
+   "source": "hand",
+   "firstLine": 1356,
+   "lines": 10,
+   "lengthMm": 18.3
+  },
+  {
+   "id": "mtt_r",
+   "source": "hand",
+   "firstLine": 1366,
+   "lines": 10,
+   "lengthMm": 17.6
+  },
+  {
+   "id": "atc_l",
+   "source": "hand",
+   "firstLine": 1376,
+   "lines": 10,
+   "lengthMm": 26.5
+  },
+  {
+   "id": "atc_r",
+   "source": "hand",
+   "firstLine": 1386,
+   "lines": 10,
+   "lengthMm": 27
+  },
+  {
+   "id": "ia_aff_l",
+   "source": "hand",
+   "firstLine": 1396,
+   "lines": 10,
+   "lengthMm": 55.9
+  },
+  {
+   "id": "ia_aff_r",
+   "source": "hand",
+   "firstLine": 1406,
+   "lines": 10,
+   "lengthMm": 56.2
+  },
+  {
+   "id": "ia_eff_l",
+   "source": "hand",
+   "firstLine": 1416,
+   "lines": 10,
+   "lengthMm": 54.7
+  },
+  {
+   "id": "ia_eff_r",
+   "source": "hand",
+   "firstLine": 1426,
+   "lines": 10,
+   "lengthMm": 54.4
+  }
+ ]
+}

@@ -1,4 +1,7 @@
 import {
+  cycleSpeed,
+  restartPathway,
+  togglePlay,
   cycleView,
   selectPart,
   setModeByIndex,
@@ -36,6 +39,20 @@ export function handleKey(event: KeyboardEvent): boolean {
     }
     if (key.toLowerCase() === 'v') {
       cycleView();
+      return true;
+    }
+  }
+  if (mode.value === 'pathways') {
+    if (key === ' ') {
+      togglePlay();
+      return true;
+    }
+    if (key.toLowerCase() === 'r') {
+      restartPathway();
+      return true;
+    }
+    if (key.toLowerCase() === 's') {
+      cycleSpeed();
       return true;
     }
   }

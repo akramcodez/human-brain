@@ -1,0 +1,728 @@
+{
+  "see": {
+    "name": "See",
+    "verb": "See a flash",
+    "sides": "choice",
+    "sideLabels": { "l": "Left field", "r": "Right field" },
+    "preset": "bottom",
+    "summary": "Light in one half of the visual field reaches the opposite visual cortex in about 50 ms, then splits into a where stream and a what stream.",
+    "stages": [
+      {
+        "id": "retina",
+        "label": "Retina",
+        "kind": "structure",
+        "targets": ["retina_b"],
+        "durMs": [20, 40],
+        "synapse": false,
+        "body": "Photoreceptors turn light into a slow chemical signal, then bipolar and ganglion cells process it. This is the slowest step of the whole pathway."
+      },
+      {
+        "id": "nerve",
+        "label": "Optic nerve, chiasm, tract",
+        "kind": "tract",
+        "targets": ["vis_n_i", "vis_t_c"],
+        "velocity": [12, 20],
+        "body": "At the chiasm the fibres from the nasal half of each retina cross (about 53%). The result: everything in one visual field ends up in the opposite hemisphere."
+      },
+      {
+        "id": "lgn",
+        "label": "Lateral geniculate nucleus",
+        "kind": "structure",
+        "targets": ["lgn_c"],
+        "durMs": [2, 5],
+        "body": "The thalamic relay for vision. Signals arrive here about 30 to 50 ms after the flash."
+      },
+      {
+        "id": "radiation",
+        "label": "Optic radiation",
+        "kind": "tract",
+        "targets": ["or_c"],
+        "velocity": [8, 14],
+        "body": "A broad fan of fibres loops through the temporal and parietal white matter (Meyer's loop) to reach the back of the brain."
+      },
+      {
+        "id": "v1",
+        "label": "Primary visual cortex",
+        "kind": "structure",
+        "targets": ["occipital_lobe_c"],
+        "durMs": [5, 12],
+        "body": "First cortical responses arrive at about 40 to 70 ms. On the scalp this shows up as the P100 wave at about 100 ms."
+      },
+      {
+        "id": "dorsal",
+        "label": "Dorsal stream (where)",
+        "kind": "tract",
+        "targets": ["dors_c"],
+        "velocity": [3, 6],
+        "after": ["v1"],
+        "body": "Towards the parietal lobe: where things are and how to reach for them."
+      },
+      {
+        "id": "ventral",
+        "label": "Ventral stream (what)",
+        "kind": "tract",
+        "targets": ["ilf_c"],
+        "velocity": [3, 6],
+        "after": ["v1"],
+        "body": "Along the inferior longitudinal fasciculus into the temporal lobe: what things are."
+      },
+      {
+        "id": "parietal",
+        "label": "Parietal cortex",
+        "kind": "structure",
+        "targets": ["superior_parietal_lobule_c"],
+        "durMs": [10, 25],
+        "after": ["dorsal"],
+        "body": "Spatial maps for attention and action."
+      },
+      {
+        "id": "temporal",
+        "label": "Inferior temporal cortex",
+        "kind": "structure",
+        "targets": ["inferior_temporal_gyrus_c", "fusiform_gyrus_c"],
+        "durMs": [15, 35],
+        "after": ["ventral"],
+        "body": "Object and face recognition signals appear here by about 100 to 150 ms."
+      }
+    ]
+  },
+  "move": {
+    "name": "Move",
+    "verb": "Move a hand",
+    "sides": "choice",
+    "sideLabels": { "l": "Left hand", "r": "Right hand" },
+    "preset": "front",
+    "summary": "From motor cortex to a hand muscle in about 20 ms. Most fibres cross at the pyramids, so each hemisphere moves the opposite hand.",
+    "stages": [
+      {
+        "id": "premotor",
+        "label": "Premotor and supplementary motor areas",
+        "kind": "structure",
+        "targets": ["middle_frontal_gyrus_c", "superior_frontal_gyrus_c"],
+        "durMs": [4, 8],
+        "synapse": false,
+        "body": "Planning. For self-paced movements a readiness potential builds up to about 1 s before; here we start the clock at the decision."
+      },
+      {
+        "id": "plan",
+        "label": "To motor cortex",
+        "kind": "tract",
+        "targets": ["pmm_c"],
+        "velocity": [5, 10],
+        "body": "Short association fibres hand the plan to the primary motor cortex."
+      },
+      {
+        "id": "m1",
+        "label": "Primary motor cortex",
+        "kind": "structure",
+        "targets": ["precentral_gyrus_c"],
+        "durMs": [1, 2],
+        "body": "Upper motor neurons, including the giant Betz cells of layer V, fire."
+      },
+      {
+        "id": "cst",
+        "label": "Corticospinal tract",
+        "kind": "tract",
+        "targets": ["cst_c"],
+        "velocity": [50, 70],
+        "body": "Down through the posterior limb of the internal capsule, the cerebral peduncle and the pons. The fastest fibres conduct at about 60 to 70 m/s."
+      },
+      {
+        "id": "pyramids",
+        "label": "Pyramidal decussation",
+        "kind": "structure",
+        "targets": ["medulla"],
+        "durMs": [0.2, 0.4],
+        "synapse": false,
+        "body": "About 90% of the fibres cross here. The other 10% stay on the same side in the anterior corticospinal tract."
+      },
+      {
+        "id": "lcst",
+        "label": "Lateral corticospinal tract",
+        "kind": "tract",
+        "targets": ["lcst_i", "acst_c"],
+        "velocity": [50, 70],
+        "lengthMm": 140,
+        "body": "Down the cord to the cervical enlargement (C5 to T1). Real length about 14 cm; drawn shortened."
+      },
+      {
+        "id": "lmn",
+        "label": "Lower motor neuron",
+        "kind": "structure",
+        "targets": ["spinal_cord"],
+        "durMs": [0.3, 0.6],
+        "body": "A synapse onto the alpha motor neuron in the ventral horn."
+      },
+      {
+        "id": "nerve",
+        "label": "Motor nerve to the hand",
+        "kind": "tract",
+        "targets": ["ia_eff_i"],
+        "velocity": [55, 65],
+        "lengthMm": 650,
+        "body": "Through the brachial plexus and down the arm, about 65 cm. Real length; drawn shortened."
+      },
+      {
+        "id": "muscle",
+        "label": "Hand muscle",
+        "kind": "structure",
+        "targets": [],
+        "durMs": [1, 2],
+        "body": "Neuromuscular junction and muscle action potential. Cortex to hand muscle is about 20 ms, measured with TMS motor evoked potentials."
+      }
+    ]
+  },
+  "feel": {
+    "name": "Feel",
+    "verb": "Feel a touch",
+    "sides": "choice",
+    "sideLabels": { "l": "Left hand", "r": "Right hand" },
+    "preset": "back",
+    "summary": "Touch on a fingertip reaches the opposite somatosensory cortex in about 20 ms. The crossing happens in the medulla.",
+    "stages": [
+      {
+        "id": "receptor",
+        "label": "Skin receptor",
+        "kind": "structure",
+        "targets": [],
+        "durMs": [0.5, 1],
+        "synapse": false,
+        "body": "Mechanoreceptors in the fingertip skin fire."
+      },
+      {
+        "id": "nerve",
+        "label": "Sensory nerve (A-beta)",
+        "kind": "tract",
+        "targets": ["ia_aff_i"],
+        "velocity": [50, 70],
+        "lengthMm": 700,
+        "body": "Large myelinated fibres (35 to 75 m/s) run up the arm to the dorsal root ganglion. Real length about 70 cm; drawn shortened."
+      },
+      {
+        "id": "dc",
+        "label": "Dorsal column",
+        "kind": "tract",
+        "targets": ["dc_i"],
+        "velocity": [40, 60],
+        "lengthMm": 150,
+        "body": "Up the same side of the cord without a synapse."
+      },
+      {
+        "id": "nuclei",
+        "label": "Gracile and cuneate nuclei",
+        "kind": "structure",
+        "targets": ["medulla"],
+        "durMs": [0.3, 0.6],
+        "body": "The first synapse, in the lower medulla."
+      },
+      {
+        "id": "arcuate",
+        "label": "Internal arcuate fibres",
+        "kind": "tract",
+        "targets": ["ia_i"],
+        "velocity": [30, 50],
+        "body": "The crossing: second-order fibres swing to the opposite side."
+      },
+      {
+        "id": "ml",
+        "label": "Medial lemniscus",
+        "kind": "tract",
+        "targets": ["ml_c"],
+        "velocity": [35, 55],
+        "body": "Up through the brainstem to the thalamus."
+      },
+      {
+        "id": "vpl",
+        "label": "Thalamus (VPL)",
+        "kind": "structure",
+        "targets": ["thalamus_c"],
+        "durMs": [0.5, 1],
+        "body": "Ventral posterolateral nucleus, the relay for body touch."
+      },
+      {
+        "id": "radiation",
+        "label": "Thalamic radiation",
+        "kind": "tract",
+        "targets": ["tr_s_c"],
+        "velocity": [20, 40],
+        "body": "Through the internal capsule to the postcentral gyrus."
+      },
+      {
+        "id": "s1",
+        "label": "Primary somatosensory cortex",
+        "kind": "structure",
+        "targets": ["postcentral_gyrus_c"],
+        "durMs": [2, 4],
+        "body": "The N20 evoked potential: first cortical response at about 20 ms after a wrist stimulus."
+      }
+    ]
+  },
+  "hear": {
+    "name": "Hear",
+    "verb": "Hear a click",
+    "sides": "choice",
+    "sideLabels": { "l": "Left ear", "r": "Right ear" },
+    "preset": "front",
+    "summary": "Sound from one ear reaches both auditory cortices within about 20 ms. The first comparison of the two ears happens in the brainstem.",
+    "stages": [
+      {
+        "id": "cochlea",
+        "label": "Cochlea",
+        "kind": "structure",
+        "targets": [],
+        "durMs": [1, 1.5],
+        "synapse": false,
+        "body": "Hair cells turn vibration into nerve impulses."
+      },
+      {
+        "id": "nerve",
+        "label": "Auditory nerve",
+        "kind": "tract",
+        "targets": ["cn8_i"],
+        "velocity": [15, 25],
+        "lengthMm": 25,
+        "body": "Wave I of the auditory brainstem response."
+      },
+      {
+        "id": "brainstem",
+        "label": "Cochlear nucleus and superior olive",
+        "kind": "structure",
+        "targets": ["pons"],
+        "durMs": [0.8, 1.2],
+        "body": "The superior olive compares the two ears, the basis of locating sounds from microsecond timing differences."
+      },
+      {
+        "id": "tb",
+        "label": "Trapezoid body",
+        "kind": "tract",
+        "targets": ["tb"],
+        "velocity": [15, 25],
+        "lengthMm": 15,
+        "body": "Fibres cross the pons, so from here on both sides carry the sound."
+      },
+      {
+        "id": "ll",
+        "label": "Lateral lemniscus",
+        "kind": "tract",
+        "targets": ["ll_b"],
+        "velocity": [15, 25],
+        "lengthMm": 30,
+        "body": "Up both sides of the brainstem."
+      },
+      {
+        "id": "ic",
+        "label": "Inferior colliculus",
+        "kind": "structure",
+        "targets": ["inferior_colliculi"],
+        "durMs": [1, 2],
+        "body": "Wave V of the auditory brainstem response arrives by about 6 ms."
+      },
+      {
+        "id": "mgn",
+        "label": "Medial geniculate nucleus",
+        "kind": "structure",
+        "targets": ["mgn_b"],
+        "durMs": [1.5, 2.5],
+        "body": "The thalamic relay for hearing."
+      },
+      {
+        "id": "ar",
+        "label": "Acoustic radiation",
+        "kind": "tract",
+        "targets": ["ar_b"],
+        "velocity": [8, 14],
+        "body": "To Heschl's gyrus on the upper surface of the temporal lobe."
+      },
+      {
+        "id": "a1",
+        "label": "Primary auditory cortex",
+        "kind": "structure",
+        "targets": ["superior_temporal_gyrus_b"],
+        "durMs": [3, 6],
+        "body": "Middle latency responses at about 15 to 20 ms."
+      }
+    ]
+  },
+  "speak": {
+    "name": "Speak",
+    "verb": "Repeat a word",
+    "sides": "left",
+    "preset": "lateral-l",
+    "summary": "The classic Wernicke-Geschwind route for repeating a heard word, in the left hemisphere.",
+    "note": "This is the classic model and a simplification. The modern view is a dual-stream language network.",
+    "stages": [
+      {
+        "id": "a1",
+        "label": "Auditory cortex",
+        "kind": "structure",
+        "targets": ["superior_temporal_gyrus_i"],
+        "durMs": [15, 25],
+        "synapse": false,
+        "body": "The word arrives as sound, about 20 ms after it reaches the ear."
+      },
+      {
+        "id": "wernicke",
+        "label": "Wernicke's area",
+        "kind": "structure",
+        "targets": ["wernicke_area_i"],
+        "durMs": [100, 200],
+        "body": "Comprehension: the sound is matched to a word and its meaning."
+      },
+      {
+        "id": "af",
+        "label": "Arcuate fasciculus",
+        "kind": "tract",
+        "targets": ["af_i"],
+        "velocity": [5, 10],
+        "body": "The arching bundle that links the temporal and frontal language areas."
+      },
+      {
+        "id": "broca",
+        "label": "Broca's area",
+        "kind": "structure",
+        "targets": ["inferior_frontal_gyrus_i"],
+        "durMs": [100, 200],
+        "body": "The articulation plan."
+      },
+      {
+        "id": "motor",
+        "label": "Motor cortex, face area",
+        "kind": "structure",
+        "targets": ["precentral_gyrus_i"],
+        "durMs": [10, 20],
+        "body": "The lower part of the motor strip controls lips, tongue and larynx."
+      },
+      {
+        "id": "cbt",
+        "label": "Corticobulbar fibres",
+        "kind": "tract",
+        "targets": ["cbt_i"],
+        "velocity": [40, 60],
+        "body": "To cranial nerve nuclei in the pons and medulla, mostly on both sides."
+      },
+      {
+        "id": "nuclei",
+        "label": "Cranial nerves V, VII, X, XII",
+        "kind": "structure",
+        "targets": ["pons", "medulla"],
+        "durMs": [2, 4],
+        "body": "Jaw, face, larynx and tongue muscles move."
+      }
+    ]
+  },
+  "remember": {
+    "name": "Remember",
+    "verb": "Store a memory",
+    "sides": "choice",
+    "sideLabels": { "l": "Left", "r": "Right" },
+    "preset": "lateral-l",
+    "summary": "A new experience loops through the hippocampus and the Papez circuit before it settles into cortex.",
+    "stages": [
+      {
+        "id": "cortex",
+        "label": "Association cortex",
+        "kind": "structure",
+        "targets": ["middle_temporal_gyrus_i"],
+        "durMs": [20, 40],
+        "synapse": false,
+        "body": "The experience is already processed by the senses."
+      },
+      {
+        "id": "ec",
+        "label": "Entorhinal cortex",
+        "kind": "structure",
+        "targets": ["parahippocampal_gyrus_i"],
+        "durMs": [5, 10],
+        "body": "The gateway into the hippocampus."
+      },
+      {
+        "id": "pp",
+        "label": "Perforant path",
+        "kind": "tract",
+        "targets": ["pp_i"],
+        "velocity": [0.5, 1.5],
+        "body": "Thin fibres into the dentate gyrus."
+      },
+      {
+        "id": "hippocampus",
+        "label": "Dentate gyrus, CA3, CA1, subiculum",
+        "kind": "structure",
+        "targets": ["hippocampus_i"],
+        "durMs": [15, 30],
+        "body": "The trisynaptic loop binds the pieces of the experience together."
+      },
+      {
+        "id": "fornix",
+        "label": "Fornix",
+        "kind": "tract",
+        "targets": ["f_i"],
+        "velocity": [3, 8],
+        "body": "The Papez circuit begins: the main output of the hippocampus arches forward."
+      },
+      {
+        "id": "mammillary",
+        "label": "Mammillary bodies",
+        "kind": "structure",
+        "targets": ["mammillary_bodies"],
+        "durMs": [2, 4],
+        "body": "Damaged in Korsakoff syndrome (thiamine deficiency)."
+      },
+      {
+        "id": "mtt",
+        "label": "Mammillothalamic tract",
+        "kind": "tract",
+        "targets": ["mtt_i"],
+        "velocity": [3, 8],
+        "body": "Up to the anterior thalamus."
+      },
+      {
+        "id": "thalamus",
+        "label": "Anterior thalamus",
+        "kind": "structure",
+        "targets": ["thalamus_i"],
+        "durMs": [2, 4],
+        "body": "A relay of the Papez circuit."
+      },
+      {
+        "id": "atc",
+        "label": "To the cingulate",
+        "kind": "tract",
+        "targets": ["atc_i"],
+        "velocity": [3, 8],
+        "body": "Anterior thalamic fibres to the cingulate gyrus."
+      },
+      {
+        "id": "cingulate",
+        "label": "Cingulate gyrus",
+        "kind": "structure",
+        "targets": ["cingulate_gyrus_i"],
+        "durMs": [5, 10],
+        "body": "Emotion and attention colour what is stored."
+      },
+      {
+        "id": "cingulum",
+        "label": "Cingulum",
+        "kind": "tract",
+        "targets": ["c_ph_i"],
+        "velocity": [3, 8],
+        "body": "Back to the parahippocampal gyrus, closing the loop."
+      },
+      {
+        "id": "back",
+        "label": "Back to cortex",
+        "kind": "structure",
+        "targets": ["parahippocampal_gyrus_i", "middle_temporal_gyrus_i"],
+        "durMs": [10, 20],
+        "body": "Over days to years, replay moves the memory into cortex (consolidation)."
+      }
+    ]
+  },
+  "fear": {
+    "name": "Fear",
+    "verb": "Hear a threat",
+    "sides": "choice",
+    "sideLabels": { "l": "Left", "r": "Right" },
+    "preset": "bottom",
+    "summary": "A threatening sound takes two roads to the amygdala: a fast crude one through the thalamus and a slower detailed one through cortex.",
+    "stages": [
+      {
+        "id": "thalamus",
+        "label": "Sensory thalamus",
+        "kind": "structure",
+        "targets": ["mgn_i"],
+        "durMs": [6, 9],
+        "synapse": false,
+        "body": "The sound has come up the auditory brainstem."
+      },
+      {
+        "id": "low",
+        "label": "Low road",
+        "kind": "tract",
+        "targets": ["tham_i"],
+        "velocity": [5, 10],
+        "body": "Straight from thalamus to amygdala: fast (about 12 ms in rats) but crude."
+      },
+      {
+        "id": "amygdala_fast",
+        "label": "Amygdala (fast)",
+        "kind": "structure",
+        "targets": ["amygdala_i"],
+        "durMs": [2, 4],
+        "after": ["low"],
+        "body": "Enough to start a startle before you know what the sound was."
+      },
+      {
+        "id": "high",
+        "label": "High road",
+        "kind": "tract",
+        "targets": ["ar_i"],
+        "velocity": [8, 14],
+        "after": ["thalamus"],
+        "body": "To auditory cortex first, roughly twice as slow."
+      },
+      {
+        "id": "cortex",
+        "label": "Auditory cortex",
+        "kind": "structure",
+        "targets": ["superior_temporal_gyrus_i"],
+        "durMs": [10, 20],
+        "body": "Detailed analysis: what made the sound."
+      },
+      {
+        "id": "cortex_amygdala",
+        "label": "Cortex to amygdala",
+        "kind": "tract",
+        "targets": ["cxam_i"],
+        "velocity": [3, 6],
+        "body": "The detailed version arrives and confirms or cancels the alarm."
+      },
+      {
+        "id": "amygdala_slow",
+        "label": "Amygdala (detailed)",
+        "kind": "structure",
+        "targets": ["amygdala_i"],
+        "durMs": [3, 6],
+        "body": "Central nucleus decides the response."
+      },
+      {
+        "id": "output",
+        "label": "Output",
+        "kind": "tract",
+        "targets": ["amout_i"],
+        "velocity": [2, 5],
+        "after": ["amygdala_fast"],
+        "body": "To the hypothalamus (stress hormones) and the periaqueductal grey (freezing)."
+      },
+      {
+        "id": "body",
+        "label": "Hypothalamus and brainstem",
+        "kind": "structure",
+        "targets": ["hypothalamus", "midbrain"],
+        "durMs": [5, 10],
+        "body": "Heart rate up, startle, freezing, cortisol release."
+      }
+    ]
+  },
+  "reward": {
+    "name": "Reward",
+    "verb": "Get a surprise reward",
+    "sides": "left",
+    "preset": "front",
+    "summary": "Dopamine neurons fire a burst to an unexpected reward and broadcast it along three pathways.",
+    "stages": [
+      {
+        "id": "vta",
+        "label": "Ventral tegmental area",
+        "kind": "structure",
+        "targets": ["vta", "substantia_nigra_b"],
+        "durMs": [50, 100],
+        "synapse": false,
+        "body": "Baseline firing of 2 to 8 Hz jumps to a burst of 15 to 30 Hz: a reward prediction error (Schultz 1997)."
+      },
+      {
+        "id": "mesolimbic",
+        "label": "Mesolimbic pathway",
+        "kind": "tract",
+        "targets": ["mesl_b"],
+        "velocity": [0.5, 1.5],
+        "after": ["vta"],
+        "body": "Thin, unmyelinated fibres to the nucleus accumbens: wanting and learning."
+      },
+      {
+        "id": "nacc",
+        "label": "Nucleus accumbens",
+        "kind": "structure",
+        "targets": ["nucleus_accumbens_b"],
+        "durMs": [50, 100],
+        "body": "Dopamine acts slowly here, changing how strongly cues drive behaviour."
+      },
+      {
+        "id": "mesocortical",
+        "label": "Mesocortical pathway",
+        "kind": "tract",
+        "targets": ["mesc_b"],
+        "velocity": [0.5, 1.5],
+        "after": ["vta"],
+        "body": "To the prefrontal cortex: working memory and planning."
+      },
+      {
+        "id": "pfc",
+        "label": "Prefrontal cortex",
+        "kind": "structure",
+        "targets": ["orbital_gyri_b", "superior_frontal_gyrus_b"],
+        "durMs": [50, 100],
+        "body": "Too little dopamine here is linked to the cognitive symptoms of schizophrenia."
+      },
+      {
+        "id": "nigrostriatal",
+        "label": "Nigrostriatal pathway",
+        "kind": "tract",
+        "targets": ["nigs_b"],
+        "velocity": [0.5, 1.5],
+        "after": ["vta"],
+        "body": "From the substantia nigra to the dorsal striatum. This is the movement pathway lost in Parkinson's disease."
+      },
+      {
+        "id": "striatum",
+        "label": "Dorsal striatum",
+        "kind": "structure",
+        "targets": ["putamen_b", "caudate_b"],
+        "durMs": [50, 100],
+        "body": "Habits and movement selection."
+      }
+    ]
+  },
+  "reflex": {
+    "name": "Reflex",
+    "verb": "Tap the knee",
+    "sides": "choice",
+    "sideLabels": { "l": "Left knee", "r": "Right knee" },
+    "preset": "front",
+    "summary": "One synapse, about 20 ms, and the brain is not needed. It is told afterwards.",
+    "stages": [
+      {
+        "id": "spindle",
+        "label": "Muscle spindle",
+        "kind": "structure",
+        "targets": [],
+        "durMs": [1, 2],
+        "synapse": false,
+        "body": "The tap stretches the quadriceps and its spindles fire."
+      },
+      {
+        "id": "afferent",
+        "label": "Ia afferent",
+        "kind": "tract",
+        "targets": ["ia_aff_i"],
+        "velocity": [80, 120],
+        "lengthMm": 500,
+        "body": "The fastest sensory fibres in the body run to the cord at L2 to L4. Real length about 50 cm; drawn shortened."
+      },
+      {
+        "id": "synapse",
+        "label": "Alpha motor neuron",
+        "kind": "structure",
+        "targets": ["spinal_cord"],
+        "durMs": [0.3, 0.5],
+        "body": "One synapse. That is the whole decision."
+      },
+      {
+        "id": "efferent",
+        "label": "Motor nerve",
+        "kind": "tract",
+        "targets": ["ia_eff_i"],
+        "velocity": [60, 80],
+        "lengthMm": 500,
+        "body": "Back out to the same muscle."
+      },
+      {
+        "id": "kick",
+        "label": "Quadriceps contracts",
+        "kind": "structure",
+        "targets": [],
+        "durMs": [3, 6],
+        "body": "The leg kicks. The brain hears about it later via the dorsal columns."
+      }
+    ]
+  }
+}

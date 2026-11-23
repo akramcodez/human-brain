@@ -2,7 +2,9 @@ import { effect } from '@preact/signals';
 import { partIds, stageStatus, theme } from '../app/state';
 import { installAnatomy } from './anatomy';
 import { Engine } from './engine';
+import { Fibres } from './fibres';
 import { installLabels } from './labels';
+import { installPathways } from './pathways';
 import { getStage, setStage } from './stage-ref';
 import type { Stage } from './stage-ref';
 
@@ -36,6 +38,18 @@ export async function mountStage(
     );
     partIds.value = [...brain.parts.keys()];
     stageStatus.value = 'ready';
+    const fibres = await Fibres.load(new URL('assets/', document.baseURI).href).catch(
+      (error: unknown) => {
+        console.error(error);
+        return null;
+      },
+    );
+    if (getStage() !== stage) {
+      fibres?.dispose();
+      return stage;
+    }
+    const pathways = installPathways(engine, brain, fibres);
+    stops.unshift(() => pathways.dispose());
   } catch (error) {
     console.error(error);
     stageStatus.value = 'error';

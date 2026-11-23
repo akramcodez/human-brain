@@ -3,7 +3,9 @@ import { AnatomyControls } from './components/AnatomyControls';
 import { Capsule } from './components/Capsule';
 import { Inspector } from './components/Inspector';
 import { LookPanel } from './components/LookPanel';
+import { PathwaysControls } from './components/PathwaysControls';
 import { Stage } from './components/Stage';
+import { StageCard } from './components/StageCard';
 import { StructureList } from './components/StructureList';
 import { LiveRegion, Toast } from './components/Toast';
 import { TopBar } from './components/TopBar';
@@ -28,6 +30,8 @@ export function App() {
       <Capsule label={`${MODE_LABELS[current]} controls`}>
         {current === 'anatomy' ? (
           <AnatomyControls />
+        ) : current === 'pathways' ? (
+          <PathwaysControls />
         ) : (
           <div class="capsule__group">
             <span class="capsule__hint">{MODE_HINTS[current]}</span>
@@ -45,6 +49,7 @@ export function App() {
       </Capsule>
       {current === 'anatomy' && listOpen.value && <StructureList />}
       {current === 'anatomy' && <Inspector />}
+      {current === 'pathways' && <StageCard />}
       <Toast />
       <LiveRegion text={announcement.value} />
     </>

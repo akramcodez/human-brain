@@ -61,3 +61,15 @@ export function isOneOf<T extends string>(list: readonly T[], value: unknown): v
   return typeof value === 'string' && (list as readonly string[]).includes(value);
 }
 export const partIds = signal<string[]>([]);
+
+export const SPEEDS = [0.25, 0.5, 1] as const;
+export type Speed = (typeof SPEEDS)[number];
+export const SIDES = ['l', 'r'] as const;
+export type PathwaySide = (typeof SIDES)[number];
+
+export const pathway = signal('see');
+export const pathwaySide = signal<PathwaySide>('l');
+export const playing = signal(false);
+export const simTime = signal(0);
+export const speed = signal<Speed>(1);
+export const tractLengths = signal<Record<string, number>>({});

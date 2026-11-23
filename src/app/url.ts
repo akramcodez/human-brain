@@ -1,14 +1,17 @@
 import {
   HEMISPHERES,
   PLANES,
+  SIDES,
   VIEWS,
   isMode,
   isOneOf,
   type AnatomyView,
   type Hemisphere,
   type Mode,
+  type PathwaySide,
   type SlicePlane,
 } from './state';
+import { PATHWAYS } from '../content/pathways';
 
 export interface UrlState {
   mode: Mode;
@@ -19,6 +22,8 @@ export interface UrlState {
   explode: number;
   hemi: Hemisphere;
   sel: string | null;
+  pw: string;
+  side: PathwaySide;
 }
 
 export const URL_DEFAULTS: UrlState = {
@@ -30,6 +35,8 @@ export const URL_DEFAULTS: UrlState = {
   explode: 0,
   hemi: 'both',
   sel: null,
+  pw: 'see',
+  side: 'l',
 };
 
 const ID = /^[a-z0-9_]{1,64}$/;
@@ -47,6 +54,10 @@ function round(n: number): string {
 export function encodeHash(state: UrlState): string {
   const params = new URLSearchParams();
   params.set('m', state.mode);
+  if (state.mode === 'pathways') {
+    params.set('pw', state.pw);
+    if (PATHWAYS[state.pw]?.sides === 'choice') params.set('side', state.side);
+  }
   if (state.view !== URL_DEFAULTS.view) params.set('v', state.view);
   if (state.view === 'slice') {
     params.set('plane', state.plane);
@@ -79,5 +90,9 @@ export function decodeHash(hash: string): Partial<UrlState> {
   if (isOneOf(HEMISPHERES, hemi)) out.hemi = hemi;
   const sel = params.get('sel');
   if (sel && ID.test(sel)) out.sel = sel;
+  const pw = params.get('pw');
+  if (pw && Object.hasOwn(PATHWAYS, pw)) out.pw = pw;
+  const side = params.get('side');
+  if (isOneOf(SIDES, side)) out.side = side;
   return out;
 }

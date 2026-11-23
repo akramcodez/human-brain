@@ -1,4 +1,12 @@
+import { PATHWAYS } from '../content/pathways';
 import {
+  SPEEDS,
+  pathway,
+  pathwaySide,
+  playing,
+  simTime,
+  speed,
+  type PathwaySide,
   VIEWS,
   VIEW_LABELS,
   listOpen,
@@ -82,4 +90,34 @@ export function selectPart(id: string | null): void {
 
 export function toggleList(open = !listOpen.value): void {
   listOpen.value = open;
+}
+
+export function setPathway(id: string): void {
+  if (!PATHWAYS[id] || pathway.value === id) return;
+  pathway.value = id;
+  announcement.value = `${PATHWAYS[id].name} pathway`;
+}
+
+export function setPathwaySide(side: PathwaySide): void {
+  pathwaySide.value = side;
+}
+
+export function togglePlay(): void {
+  playing.value = !playing.value;
+  announcement.value = playing.value ? 'Playing' : 'Paused';
+}
+
+export function restartPathway(): void {
+  simTime.value = 0;
+  playing.value = true;
+}
+
+export function scrubTo(ms: number): void {
+  playing.value = false;
+  simTime.value = Math.max(0, ms);
+}
+
+export function cycleSpeed(): void {
+  const i = SPEEDS.indexOf(speed.value);
+  speed.value = SPEEDS[(i + 1) % SPEEDS.length]!;
 }

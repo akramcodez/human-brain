@@ -20,7 +20,8 @@
     "test:e2e": "playwright test",
     "size": "size-limit",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build && pnpm size",
-    "assets:brain": "node --experimental-strip-types tools/mesh/build-brain.ts"
+    "assets:brain": "node --experimental-strip-types tools/mesh/build-brain.ts",
+    "assets:fibres": "node --experimental-strip-types tools/fibres/build-fibres.ts"
   },
   "dependencies": {
     "@fontsource/caveat": "^5.3.0",
@@ -69,7 +70,7 @@
     {
       "name": "All JS (gzip)",
       "path": "dist/assets/*.js",
-      "limit": "400 KB",
+      "limit": "420 KB",
       "gzip": true
     }
   ]

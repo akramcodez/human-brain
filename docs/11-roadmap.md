@@ -63,17 +63,17 @@ This milestone decides whether the project looks premium. Do not rush it.
 
 ## M3. Pathways mode
 
-- [ ] Fibre pipeline: fetch HCP1065 tracts, cluster, orient, resample, pack; hand-authored tracts
-- [ ] Fibre loader and ribbon geometry
-- [ ] Signal shader with packets, jitter, structure pings
-- [ ] Idle connectome (faint all-tract view)
-- [ ] `pathways.json` for all 9 pathways with stage timings and crossing rules
-- [ ] Scheduler (compile to timed events), mirroring, playback controls, scrubber, real-time timeline
-- [ ] Per-pathway best-view camera presets and "crosses here" callouts
-- [ ] Side controls (visual field, hand), fear road variants
-- [ ] Study card per stage
-- [ ] URL state for Pathways
-- **Done when:** all 9 pathways play correctly at every speed and side, packet timings pass unit tests, and the "seeing" signature shot is recorded.
+- [x] Fibre pipeline: fetch HCP1065 tracts, cluster, orient, resample, pack; hand-authored tracts. Done in Node (`tools/fibres/build-fibres.ts`): 33 atlas tracts plus 43 hand tracts drawn through the brain.glb part bounds, 390 KB
+- [x] Fibre loader and ribbon geometry
+- [x] Signal shader with packets, jitter, structure pings (pings are part glow driven by the schedule)
+- [x] Idle connectome (faint all-tract view)
+- [x] `pathways.json` for all 9 pathways with stage timings and crossing rules. Crossings are encoded with side tokens (`_i` ipsilateral, `_c` contralateral, `_b` both) instead of `cross` markers; the uncrossed corticospinal fibres are the `acst` tract. Peripheral nerves and the cord use real body lengths for timing while the drawn tracts are shortened
+- [x] Scheduler (compile to timed events), mirroring, playback controls, scrubber, real-time timeline
+- [ ] Per-pathway best-view camera presets and "crosses here" callouts. Presets done; callouts not yet
+- [ ] Side controls (visual field, hand), fear road variants. Side controls done (the visual field choice uses the same left/right switch as the hand); the fear low and high roads play together instead of as toggles
+- [x] Study card per stage
+- [x] URL state for Pathways (`pw`, `side`)
+- **Done when:** all 9 pathways play correctly at every speed and side, packet timings pass unit tests, and the "seeing" signature shot is recorded. Timings pass; the signature shot is not recorded yet.
 
 ## M4. Neuron mode
 

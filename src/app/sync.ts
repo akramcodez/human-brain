@@ -4,6 +4,8 @@ import {
   explode,
   hemisphere,
   mode,
+  pathway,
+  pathwaySide,
   selected,
   showLabels,
   slicePlane,
@@ -27,6 +29,8 @@ function applyHash(): void {
     explode.value = parsed.explode;
     hemisphere.value = parsed.hemi;
     selected.value = parsed.sel;
+    pathway.value = parsed.pw;
+    pathwaySide.value = parsed.side;
   });
 }
 
@@ -40,11 +44,13 @@ function currentState(): UrlState {
     explode: explode.value,
     hemi: hemisphere.value,
     sel: selected.value,
+    pw: pathway.value,
+    side: pathwaySide.value,
   };
 }
 
 function landmark(state: UrlState): string {
-  return `${state.mode}|${state.view}|${state.sel ?? ''}`;
+  return `${state.mode}|${state.view}|${state.sel ?? ''}|${state.pw}`;
 }
 
 export function installUrlSync(): () => void {
