@@ -19,6 +19,7 @@ export const systemPrefersDark = signal(false);
 export const showLabels = signal(true);
 export const toast = signal<{ id: number; text: string } | null>(null);
 export const announcement = signal('');
+export const stageStatus = signal<'loading' | 'ready' | 'error' | 'unsupported'>('loading');
 
 export const theme = computed<Theme>(() => {
   const choice = themeChoice.value;

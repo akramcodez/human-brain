@@ -1,5 +1,7 @@
 import { MODE_LABELS, announcement, mode } from '../app/state';
 import { Capsule } from './components/Capsule';
+import { LookPanel } from './components/LookPanel';
+import { Stage } from './components/Stage';
 import { LiveRegion, Toast } from './components/Toast';
 import { TopBar } from './components/TopBar';
 import './App.css';
@@ -11,16 +13,15 @@ const MODE_HINTS = {
   disorders: 'See what changes when part of it fails.',
 } as const;
 
+const lookTest = new URLSearchParams(window.location.search).has('look');
+
 export function App() {
   const current = mode.value;
   return (
     <>
       <TopBar />
-      <main class="stage" id="stage" aria-label={`${MODE_LABELS[current]} view`}>
-        <div class="stage__placeholder" aria-hidden="true">
-          <div class="stage__ring" />
-        </div>
-      </main>
+      <Stage label={`${MODE_LABELS[current]} view`} />
+      {lookTest && <LookPanel />}
       <Capsule label={`${MODE_LABELS[current]} controls`}>
         <div class="capsule__group">
           <span class="capsule__hint">{MODE_HINTS[current]}</span>

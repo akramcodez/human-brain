@@ -24,7 +24,7 @@
 | D3 | 2026-11-23 | BodyParts3D 4.0 as primary geometry | CC BY per the official archive page, FMA-labelled, real subject | Accepted |
 | D4 | 2026-11-23 | HCP1065 atlas as primary fibre source | Real population tractography, named tracts, open licence (CC BY-SA 4.0) | Accepted |
 | D5 | 2026-11-23 | Two themes: Paper (series identity) and Lab (glow) | Paper matches the eye site; pathways read best on dark | Accepted |
-| D6 | 2026-11-23 | Licences checked: BodyParts3D 4.0 archive page shows "CC BY"; HCP1065 page shows CC BY-SA 4.0 | Recorded for the audit trail; re-check before launch | Accepted |
+| D6 | 2026-11-23 | Licences checked: the BodyParts3D archive page shows "CC BY", but the downloaded OBJ headers state CC BY-SA 2.1 Japan, so the brain mesh is treated as CC BY-SA 2.1 JP; HCP1065 is CC BY-SA 4.0 | Follow the stricter file-level licence; share-alike applies to `brain.glb` and `fibres.bin`, code stays MIT | Accepted |
 | D7 | 2026-11-23 | Pathways are scheduled from literature timings, not simulated spiking networks | Honest timing, cheap, scrubbable; neuron-level simulation is shown in Neuron mode | Accepted |
 | D8 | 2026-11-23 | Hodgkin-Huxley (1952) parameters with a 5 mV display shift | Classic, verifiable model; textbook resting value | Accepted |
 | D9 | 2026-11-23 | Code under MIT, assets under their upstream-compatible licences | Keeps code reusable while honouring share-alike on data | Accepted |

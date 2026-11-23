@@ -32,18 +32,18 @@ Total to launch: about 14 to 17 weeks.
 
 This milestone decides whether the project looks premium. Do not rush it.
 
-- [ ] Download BodyParts3D 4.0, write `fma_map.csv` for all v1 structures
-- [ ] Blender scripts: import, merge, clean, remesh, decimate, register to MNI, bake `curv` and `ao`, name, export
-- [ ] `gltf-transform` optimisation, validator, mesh-to-content cross-check script
-- [ ] Renderer setup: tone mapping, procedural environment, light rig, contact shadow
-- [ ] Tissue material with curvature tint, wrap lighting, clearcoat, fresnel rim
-- [ ] Glass material and the dissolve "peel" transition
-- [ ] Post: SMAA, bloom, N8AO, vignette, grain
-- [ ] Paper and Lab themes
-- [ ] Living detail: breathing, turntable, ventricle pulse
-- [ ] Camera director with spring glides and presets
-- [ ] Look test page: 3 angles, both themes, material toggles; reference screenshots committed
-- [ ] Quality tiers and adaptive quality
+- [x] Download BodyParts3D, write `tools/mesh/fma_map.json` for all v1 structures (89 meshes)
+- [x] Mesh pipeline: import, merge, weld, decimate, centre on AC, curvature attribute, name, export. Done in Node (`tools/mesh/build-brain.ts`) instead of Blender; AO is computed at runtime by N8AO instead of baked
+- [x] `gltf-transform` optimisation (meshopt, quantisation); validator and mesh-to-content cross-check still to add
+- [x] Renderer setup: tone mapping, procedural environment, light rig, contact shadow
+- [x] Tissue material with curvature tint, wrap lighting, clearcoat, fresnel rim
+- [x] Glass material and the dissolve "peel" transition
+- [x] Post: SMAA, bloom, N8AO, vignette, grain
+- [x] Paper and Lab themes
+- [x] Living detail: breathing, turntable, ventricle pulse
+- [x] Camera director with spring glides and presets
+- [x] Look test panel (`?look`): angles, both themes, material toggles. Reference screenshots not committed yet
+- [x] Quality tiers and adaptive quality
 - **Done when:** a 10 s screen recording of the brain turning in both themes is good enough to post. Reviewed side by side with the eye site.
 
 ## M2. Anatomy mode

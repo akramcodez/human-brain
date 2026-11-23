@@ -16,7 +16,7 @@ GPU tier detection: `detect-gpu` (benchmark table lookup) at startup, plus a run
 | --- | --- |
 | First meaningful frame (lit brain), mid laptop, fast 4G | under 2.5 s |
 | Largest Contentful Paint (app shell) | under 1.2 s |
-| JS on first load (gzip) | under 220 KB (three.js tree-shaken core plus app) |
+| JS on first load (gzip) | app shell under 60 KB; lazy renderer chunk (three.js, postprocessing, N8AO, BVH) keeps total JS under 400 KB |
 | First-load assets | under 4 MB |
 | Total assets after all modes visited | under 12 MB |
 | Draw calls per frame (Pathways, High) | under 150 |

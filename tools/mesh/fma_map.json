@@ -1,0 +1,149 @@
+{
+  "superior_frontal_gyrus_l": { "parts": ["FJ1833"], "system": "cortex", "region": "frontal" },
+  "superior_frontal_gyrus_r": { "parts": ["FJ1834"], "system": "cortex", "region": "frontal" },
+  "middle_frontal_gyrus_l": { "parts": ["FJ1787"], "system": "cortex", "region": "frontal" },
+  "middle_frontal_gyrus_r": { "parts": ["FJ1788"], "system": "cortex", "region": "frontal" },
+  "inferior_frontal_gyrus_l": { "parts": ["FJ1744"], "system": "cortex", "region": "frontal" },
+  "inferior_frontal_gyrus_r": { "parts": ["FJ1745"], "system": "cortex", "region": "frontal" },
+  "orbital_gyri_l": { "parts": ["FJ1793"], "system": "cortex", "region": "frontal" },
+  "orbital_gyri_r": { "parts": ["FJ1794"], "system": "cortex", "region": "frontal" },
+  "precentral_gyrus_l": { "parts": ["FJ1800"], "system": "cortex", "region": "frontal" },
+  "precentral_gyrus_r": { "parts": ["FJ1801"], "system": "cortex", "region": "frontal" },
+  "postcentral_gyrus_l": { "parts": ["FJ1797"], "system": "cortex", "region": "parietal" },
+  "postcentral_gyrus_r": { "parts": ["FJ1798"], "system": "cortex", "region": "parietal" },
+  "superior_parietal_lobule_l": { "parts": ["FJ1835"], "system": "cortex", "region": "parietal" },
+  "superior_parietal_lobule_r": { "parts": ["FJ1836"], "system": "cortex", "region": "parietal" },
+  "supramarginal_gyrus_l": { "parts": ["FJ1841"], "system": "cortex", "region": "parietal" },
+  "supramarginal_gyrus_r": { "parts": ["FJ1842"], "system": "cortex", "region": "parietal" },
+  "angular_gyrus_l": { "parts": ["FJ1732"], "system": "cortex", "region": "parietal" },
+  "angular_gyrus_r": { "parts": ["FJ1733"], "system": "cortex", "region": "parietal" },
+  "superior_temporal_gyrus_l": { "parts": ["FJ1837"], "system": "cortex", "region": "temporal" },
+  "superior_temporal_gyrus_r": { "parts": ["FJ1838"], "system": "cortex", "region": "temporal" },
+  "wernicke_area_l": { "parts": ["FJ1839"], "system": "cortex", "region": "temporal" },
+  "posterior_superior_temporal_gyrus_r": {
+    "parts": ["FJ1840"],
+    "system": "cortex",
+    "region": "temporal"
+  },
+  "middle_temporal_gyrus_l": { "parts": ["FJ1789"], "system": "cortex", "region": "temporal" },
+  "middle_temporal_gyrus_r": { "parts": ["FJ1790"], "system": "cortex", "region": "temporal" },
+  "inferior_temporal_gyrus_l": { "parts": ["FJ1746"], "system": "cortex", "region": "temporal" },
+  "inferior_temporal_gyrus_r": { "parts": ["FJ1747"], "system": "cortex", "region": "temporal" },
+  "fusiform_gyrus_l": { "parts": ["FJ1783"], "system": "cortex", "region": "temporal" },
+  "fusiform_gyrus_r": { "parts": ["FJ1784"], "system": "cortex", "region": "temporal" },
+  "occipital_lobe_l": { "parts": ["FJ1791"], "system": "cortex", "region": "occipital" },
+  "occipital_lobe_r": { "parts": ["FJ1792"], "system": "cortex", "region": "occipital" },
+  "insula_l": { "parts": ["FJ1748"], "system": "cortex", "region": "insula" },
+  "insula_r": { "parts": ["FJ1749"], "system": "cortex", "region": "insula" },
+  "cingulate_gyrus_l": { "parts": ["FJ1739"], "system": "cortex", "region": "limbic" },
+  "cingulate_gyrus_r": { "parts": ["FJ1740"], "system": "cortex", "region": "limbic" },
+  "parahippocampal_gyrus_l": { "parts": ["FJ1785"], "system": "cortex", "region": "limbic" },
+  "parahippocampal_gyrus_r": { "parts": ["FJ1786"], "system": "cortex", "region": "limbic" },
+
+  "white_matter_l": { "parts": ["FJ1758"], "system": "white_matter", "region": "deep" },
+  "white_matter_r": { "parts": ["FJ1806"], "system": "white_matter", "region": "deep" },
+  "internal_capsule_l": { "parts": ["FJ1750"], "system": "white_matter", "region": "deep" },
+  "internal_capsule_r": { "parts": ["FJ1751"], "system": "white_matter", "region": "deep" },
+  "corpus_callosum": { "parts": ["FJ1742"], "system": "white_matter", "region": "deep" },
+  "anterior_commissure": { "parts": ["FJ1734"], "system": "white_matter", "region": "deep" },
+
+  "caudate_l": { "parts": ["FJ1754"], "system": "basal_ganglia", "region": "deep" },
+  "caudate_r": { "parts": ["FJ1802"], "system": "basal_ganglia", "region": "deep" },
+  "putamen_l": { "parts": ["FJ1776"], "system": "basal_ganglia", "region": "deep" },
+  "putamen_r": { "parts": ["FJ1823"], "system": "basal_ganglia", "region": "deep" },
+  "globus_pallidus_l": { "parts": ["FJ1757"], "system": "basal_ganglia", "region": "deep" },
+  "globus_pallidus_r": { "parts": ["FJ1805"], "system": "basal_ganglia", "region": "deep" },
+
+  "thalamus_l": { "parts": ["FJ1782"], "system": "diencephalon", "region": "deep" },
+  "thalamus_r": { "parts": ["FJ1827"], "system": "diencephalon", "region": "deep" },
+  "lgn_l": { "parts": ["FJ1766"], "system": "diencephalon", "region": "deep" },
+  "lgn_r": { "parts": ["FJ1813"], "system": "diencephalon", "region": "deep" },
+  "mgn_l": { "parts": ["FJ1816M"], "system": "diencephalon", "region": "deep" },
+  "mgn_r": { "parts": ["FJ1816"], "system": "diencephalon", "region": "deep" },
+  "hypothalamus": {
+    "parts": ["FJ1760", "FJ1808", "FJ1780", "FJ1828"],
+    "system": "diencephalon",
+    "region": "deep"
+  },
+  "pituitary": { "parts": ["FJ1796"], "system": "diencephalon", "region": "deep" },
+  "pineal": { "parts": ["FJ1795"], "system": "diencephalon", "region": "deep" },
+
+  "hippocampus_l": { "parts": ["FJ1759"], "system": "limbic", "region": "deep" },
+  "hippocampus_r": { "parts": ["FJ1807"], "system": "limbic", "region": "deep" },
+  "amygdala_l": { "parts": ["FJ1753"], "system": "limbic", "region": "deep" },
+  "amygdala_r": { "parts": ["FJ1829"], "system": "limbic", "region": "deep" },
+  "fornix": { "parts": ["FJ1756", "FJ1804", "FJ1741"], "system": "limbic", "region": "deep" },
+  "mammillary_bodies": { "parts": ["FJ1768", "FJ1815"], "system": "limbic", "region": "deep" },
+  "septum_pellucidum": { "parts": ["FJ1832"], "system": "limbic", "region": "deep" },
+
+  "lateral_ventricle_l": { "parts": ["FJ1767"], "system": "ventricles", "region": "deep" },
+  "lateral_ventricle_r": { "parts": ["FJ1814"], "system": "ventricles", "region": "deep" },
+  "third_ventricle": { "parts": ["FJ1730", "FJ1752"], "system": "ventricles", "region": "deep" },
+  "cerebral_aqueduct": { "parts": ["FJ1738"], "system": "ventricles", "region": "deep" },
+  "fourth_ventricle": { "parts": ["FJ1731"], "system": "ventricles", "region": "deep" },
+
+  "midbrain": {
+    "parts": ["FJ1770", "FJ1817", "FJ1774", "FJ1821"],
+    "system": "brainstem",
+    "region": "brainstem"
+  },
+  "superior_colliculi": {
+    "parts": ["FJ1779", "FJ1826"],
+    "system": "brainstem",
+    "region": "brainstem"
+  },
+  "inferior_colliculi": {
+    "parts": ["FJ1762", "FJ1810"],
+    "system": "brainstem",
+    "region": "brainstem"
+  },
+  "pons": { "parts": ["FJ1775", "FJ1822"], "system": "brainstem", "region": "brainstem" },
+  "medulla": { "parts": ["FJ1769", "FJ1831"], "system": "brainstem", "region": "brainstem" },
+
+  "cerebellum_l": { "parts": ["FJ1781"], "system": "cerebellum", "region": "cerebellum" },
+  "cerebellum_r": { "parts": ["FJ1830"], "system": "cerebellum", "region": "cerebellum" },
+
+  "retina_l": { "parts": ["FJ1316"], "system": "visual", "region": "deep" },
+  "retina_r": { "parts": ["FJ1367"], "system": "visual", "region": "deep" },
+  "optic_nerve_l": { "parts": ["FJ1772"], "system": "visual", "region": "deep" },
+  "optic_nerve_r": { "parts": ["FJ1819"], "system": "visual", "region": "deep" },
+  "optic_chiasm": { "parts": ["FJ1771", "FJ1818"], "system": "visual", "region": "deep" },
+  "optic_tract_l": { "parts": ["FJ1773"], "system": "visual", "region": "deep" },
+  "optic_tract_r": { "parts": ["FJ1820"], "system": "visual", "region": "deep" },
+
+  "substantia_nigra_l": {
+    "ellipsoid": { "mni": [-10, -18, -16], "radii": [4, 7, 2.5] },
+    "system": "dopamine",
+    "region": "brainstem"
+  },
+  "substantia_nigra_r": {
+    "ellipsoid": { "mni": [10, -18, -16], "radii": [4, 7, 2.5] },
+    "system": "dopamine",
+    "region": "brainstem"
+  },
+  "vta": {
+    "ellipsoid": { "mni": [0, -16, -15], "radii": [5, 4, 3] },
+    "system": "dopamine",
+    "region": "brainstem"
+  },
+  "nucleus_accumbens_l": {
+    "ellipsoid": { "mni": [-10, 12, -8], "radii": [5, 5, 4] },
+    "system": "basal_ganglia",
+    "region": "deep"
+  },
+  "nucleus_accumbens_r": {
+    "ellipsoid": { "mni": [10, 12, -8], "radii": [5, 5, 4] },
+    "system": "basal_ganglia",
+    "region": "deep"
+  },
+  "spinal_cord": {
+    "cylinder": {
+      "mniTop": [0, -42, -58],
+      "mniBottom": [0, -46, -110],
+      "radiusTop": 6,
+      "radiusBottom": 5
+    },
+    "system": "brainstem",
+    "region": "brainstem"
+  }
+}
