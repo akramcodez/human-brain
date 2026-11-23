@@ -1,0 +1,130 @@
+# 11. Roadmap
+
+Milestones are ordered so that something beautiful and shareable exists as early as possible, and every milestone ends with a deployable build. Estimates assume one experienced developer working full time; they are planning numbers, not promises.
+
+## Overview
+
+| # | Milestone | Outcome | Estimate |
+| --- | --- | --- | --- |
+| M0 | Foundations | Repo, tooling, CI, deploy of an empty shell | 3 days |
+| M1 | Asset pipeline and look test | A gorgeous, lit, rotating real brain in both themes | 2 to 3 weeks |
+| M2 | Anatomy mode | Select, inspect, lobes, deep, split, slice | 2 to 3 weeks |
+| M3 | Pathways mode | Fibres, signal shader, scheduler, 9 pathways | 3 weeks |
+| M4 | Neuron mode | HH model, axon, membrane, synapse | 3 weeks |
+| M5 | Disorders mode | 5 presets, lesion tool, POV panel | 3 weeks |
+| M6 | Polish and launch | Signature moments, a11y, perf, science review, launch | 2 weeks |
+| M7 | Activity mode and extras (post-launch) | Tasks, sleep, quizzes, translations | ongoing |
+
+Total to launch: about 14 to 17 weeks.
+
+## M0. Foundations
+
+- [ ] Vite + TypeScript strict + pnpm project; ESLint, Prettier, Vitest, Playwright set up
+- [ ] Folder structure from [Architecture](06-architecture.md#2-folder-structure)
+- [ ] Design tokens CSS and fonts (self-hosted, subset)
+- [ ] App shell: top bar, mode switcher (non-functional), capsule, paper background with grid
+- [ ] GitHub Actions: typecheck, lint, unit tests, build, size check
+- [ ] Preview deploys per PR and production deploy from `main` (see [Deployment](13-deployment.md))
+- [ ] `CREDITS.md` and licence files
+- **Done when:** the shell is live at a public URL and CI is green.
+
+## M1. Asset pipeline and look test
+
+This milestone decides whether the project looks premium. Do not rush it.
+
+- [ ] Download BodyParts3D 4.0, write `fma_map.csv` for all v1 structures
+- [ ] Blender scripts: import, merge, clean, remesh, decimate, register to MNI, bake `curv` and `ao`, name, export
+- [ ] `gltf-transform` optimisation, validator, mesh-to-content cross-check script
+- [ ] Renderer setup: tone mapping, procedural environment, light rig, contact shadow
+- [ ] Tissue material with curvature tint, wrap lighting, clearcoat, fresnel rim
+- [ ] Glass material and the dissolve "peel" transition
+- [ ] Post: SMAA, bloom, N8AO, vignette, grain
+- [ ] Paper and Lab themes
+- [ ] Living detail: breathing, turntable, ventricle pulse
+- [ ] Camera director with spring glides and presets
+- [ ] Look test page: 3 angles, both themes, material toggles; reference screenshots committed
+- [ ] Quality tiers and adaptive quality
+- **Done when:** a 10 s screen recording of the brain turning in both themes is good enough to post. Reviewed side by side with the eye site.
+
+## M2. Anatomy mode
+
+- [ ] Structure registry, `structures.json` for all 45+ structures with real content
+- [ ] GPU picking, hover outline, selection, dimming
+- [ ] Inspector card and study card components
+- [ ] Views: Whole, Lobes (lobe tint, sulci lines), Deep (glass cortex), Split (hemisphere tween), Slice
+- [ ] Tissue volume bake and 3D-texture cut caps; stencil fallback
+- [ ] Slice plane gizmo, orientation presets
+- [ ] Explode slider
+- [ ] Callouts with collision avoidance and occlusion fade
+- [ ] Structure list mirror and live region (accessibility)
+- [ ] URL state for Anatomy
+- [ ] Search (fuzzy, structures only for now)
+- **Done when:** every structure is selectable with correct content, slices are hole-free, acceptance criteria in the [spec](03-product-spec.md#35-acceptance) pass.
+
+## M3. Pathways mode
+
+- [ ] Fibre pipeline: fetch HCP1065 tracts, cluster, orient, resample, pack; hand-authored tracts
+- [ ] Fibre loader and ribbon geometry
+- [ ] Signal shader with packets, jitter, structure pings
+- [ ] Idle connectome (faint all-tract view)
+- [ ] `pathways.json` for all 9 pathways with stage timings and crossing rules
+- [ ] Scheduler (compile to timed events), mirroring, playback controls, scrubber, real-time timeline
+- [ ] Per-pathway best-view camera presets and "crosses here" callouts
+- [ ] Side controls (visual field, hand), fear road variants
+- [ ] Study card per stage
+- [ ] URL state for Pathways
+- **Done when:** all 9 pathways play correctly at every speed and side, packet timings pass unit tests, and the "seeing" signature shot is recorded.
+
+## M4. Neuron mode
+
+- [ ] HH worker with Rush-Larsen integration and the validation tests from [Simulation models](08-simulation-models.md#25-validation-targets-unit-tests)
+- [ ] Cable model (implicit solver), myelinated and unmyelinated
+- [ ] Neuron GLB (Geometry Nodes), compartment attribute mapping
+- [ ] Oscilloscope panel with phase labels and gate traces
+- [ ] Membrane scene: channels with open states, ion particles, pump
+- [ ] Synapse scene: calcium, vesicles, release, cleft, receptors, postsynaptic cell
+- [ ] Drug presets and temperature
+- [ ] Zoom-in transition from the motor cortex
+- **Done when:** model validation tests pass, conduction velocity readouts are in range for myelin on and off, and the spike signature shot is recorded.
+
+## M5. Disorders mode
+
+- [ ] Stroke territories (masks), core and penumbra growth, neuron counter, treat action
+- [ ] Parkinson's balance model, substantia nigra fade, levodopa and DBS
+- [ ] Alzheimer's Braak staging, atrophy, ventricle enlargement, tangles
+- [ ] Epilepsy cortical graph, field worker, EEG output
+- [ ] MS plaques on tracts, slowing and block
+- [ ] Lesion tool and lesion engine with `symptoms.json` rules
+- [ ] POV panel scenes: visual field, motor, speech, memory, neglect, EEG
+- [ ] Safety notes and FAST card
+- [ ] 20-case lesion test set
+- **Done when:** each preset updates 3D, symptoms and POV consistently, the lesion test set passes.
+
+## M6. Polish and launch
+
+- [ ] Signature moments pass (see [Visual design](05-visual-design.md#12-signature-moments))
+- [ ] Onboarding hints, help overlay, presenter mode, share links
+- [ ] Mobile layout pass on real devices
+- [ ] Accessibility audit (axe, VoiceOver, NVDA, keyboard)
+- [ ] Performance pass on all three device tiers
+- [ ] Science review of every card, number and rule (external reviewer)
+- [ ] Credits panel, Open Graph image, meta tags
+- [ ] Service worker for offline after first load
+- [ ] Launch video (30 s) and screenshots
+- **Done when:** all quality bar items in [Vision](01-vision.md#quality-bar) hold.
+
+## M7. After launch
+
+- Activity mode (task maps, sleep stages, brain waves)
+- Quiz mode ("click the structure", "which lesion causes this?") with exam board tags
+- Translations (Hindi, Spanish, others) via `strings/*.json`
+- Cranial nerve explorer
+- Development and ageing slider (infant to old age volume changes)
+- WebGPU renderer (TSL ports of the shaders)
+- WebXR view for headsets
+
+## Working agreement
+
+- Small PRs, one feature each, with a short screen recording for anything visual.
+- Visual changes update reference screenshots in the same PR.
+- Every number added to content cites a source id.
