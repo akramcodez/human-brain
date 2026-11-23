@@ -1,7 +1,10 @@
-import { MODE_LABELS, announcement, mode } from '../app/state';
+import { MODE_LABELS, announcement, listOpen, mode } from '../app/state';
+import { AnatomyControls } from './components/AnatomyControls';
 import { Capsule } from './components/Capsule';
+import { Inspector } from './components/Inspector';
 import { LookPanel } from './components/LookPanel';
 import { Stage } from './components/Stage';
+import { StructureList } from './components/StructureList';
 import { LiveRegion, Toast } from './components/Toast';
 import { TopBar } from './components/TopBar';
 import './App.css';
@@ -23,9 +26,13 @@ export function App() {
       <Stage label={`${MODE_LABELS[current]} view`} />
       {lookTest && <LookPanel />}
       <Capsule label={`${MODE_LABELS[current]} controls`}>
-        <div class="capsule__group">
-          <span class="capsule__hint">{MODE_HINTS[current]}</span>
-        </div>
+        {current === 'anatomy' ? (
+          <AnatomyControls />
+        ) : (
+          <div class="capsule__group">
+            <span class="capsule__hint">{MODE_HINTS[current]}</span>
+          </div>
+        )}
         <div class="capsule__group" aria-hidden="true">
           <kbd>1</kbd>
           <kbd>4</kbd>
@@ -36,6 +43,8 @@ export function App() {
           <span class="capsule__hint">theme</span>
         </div>
       </Capsule>
+      {current === 'anatomy' && listOpen.value && <StructureList />}
+      {current === 'anatomy' && <Inspector />}
       <Toast />
       <LiveRegion text={announcement.value} />
     </>

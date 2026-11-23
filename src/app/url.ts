@@ -1,15 +1,60 @@
-import { isMode, type Mode } from './state';
+import {
+  HEMISPHERES,
+  PLANES,
+  VIEWS,
+  isMode,
+  isOneOf,
+  type AnatomyView,
+  type Hemisphere,
+  type Mode,
+  type SlicePlane,
+} from './state';
 
 export interface UrlState {
   mode: Mode;
   showLabels: boolean;
+  view: AnatomyView;
+  plane: SlicePlane;
+  pos: number;
+  explode: number;
+  hemi: Hemisphere;
+  sel: string | null;
 }
 
-export const URL_DEFAULTS: UrlState = { mode: 'anatomy', showLabels: true };
+export const URL_DEFAULTS: UrlState = {
+  mode: 'anatomy',
+  showLabels: true,
+  view: 'whole',
+  plane: 'coronal',
+  pos: 0.5,
+  explode: 0,
+  hemi: 'both',
+  sel: null,
+};
+
+const ID = /^[a-z0-9_]{1,64}$/;
+
+function unit(value: string | null): number | undefined {
+  if (value === null || value === '') return undefined;
+  const n = Number(value);
+  return Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : undefined;
+}
+
+function round(n: number): string {
+  return String(Math.round(n * 100) / 100);
+}
 
 export function encodeHash(state: UrlState): string {
   const params = new URLSearchParams();
   params.set('m', state.mode);
+  if (state.view !== URL_DEFAULTS.view) params.set('v', state.view);
+  if (state.view === 'slice') {
+    params.set('plane', state.plane);
+    params.set('pos', round(state.pos));
+  }
+  if (state.explode > 0.005) params.set('ex', round(state.explode));
+  if (state.hemi !== 'both') params.set('hemi', state.hemi);
+  if (state.sel) params.set('sel', state.sel);
   if (!state.showLabels) params.set('lb', '0');
   return `#${params.toString()}`;
 }
@@ -22,5 +67,17 @@ export function decodeHash(hash: string): Partial<UrlState> {
   const lb = params.get('lb');
   if (lb === '0') out.showLabels = false;
   else if (lb === '1') out.showLabels = true;
+  const v = params.get('v');
+  if (isOneOf(VIEWS, v)) out.view = v;
+  const plane = params.get('plane');
+  if (isOneOf(PLANES, plane)) out.plane = plane;
+  const pos = unit(params.get('pos'));
+  if (pos !== undefined) out.pos = pos;
+  const ex = unit(params.get('ex'));
+  if (ex !== undefined) out.explode = ex;
+  const hemi = params.get('hemi');
+  if (isOneOf(HEMISPHERES, hemi)) out.hemi = hemi;
+  const sel = params.get('sel');
+  if (sel && ID.test(sel)) out.sel = sel;
   return out;
 }

@@ -13,10 +13,12 @@ function webglAvailable(): boolean {
 
 export function Stage({ label }: { label: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const labelsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const labelHost = labelsRef.current;
+    if (!canvas || !labelHost) return;
     if (!webglAvailable()) {
       stageStatus.value = 'unsupported';
       return;
@@ -24,7 +26,7 @@ export function Stage({ label }: { label: string }) {
     let disposed = false;
     let dispose: (() => void) | undefined;
     void import('../../render/runtime')
-      .then(({ mountStage }) => mountStage(canvas))
+      .then(({ mountStage }) => mountStage(canvas, labelHost))
       .then((stage) => {
         if (disposed) stage.dispose();
         else dispose = () => stage.dispose();
@@ -48,6 +50,7 @@ export function Stage({ label }: { label: string }) {
         tabIndex={0}
         aria-label="3D brain. Drag to turn, scroll or pinch to zoom, arrow keys to rotate."
       />
+      <div ref={labelsRef} class="stage__labels" aria-hidden="true" />
       {status === 'loading' && (
         <div class="stage__overlay" aria-hidden="true">
           <div class="stage__ring" />

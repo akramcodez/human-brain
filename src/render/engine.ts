@@ -14,7 +14,7 @@ import {
   Vector2,
   WebGLRenderer,
 } from 'three';
-import type { Object3D, Texture, Vector3 } from 'three';
+import type { Intersection, Object3D, Plane, Texture, Vector3 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   BloomEffect,
@@ -110,6 +110,7 @@ export class Engine {
   private resizeObserver: ResizeObserver;
   private reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   onFrame: ((dt: number) => void) | null = null;
+  clipPlane: Plane | null = null;
 
   constructor(canvas: HTMLCanvasElement, quality: Quality = detectQuality()) {
     this.canvas = canvas;
@@ -255,23 +256,29 @@ export class Engine {
       -((clientY - rect.top) / rect.height) * 2 + 1,
     );
     this.raycaster.setFromCamera(ndc, this.director.camera);
-    this.raycaster.firstHitOnly = true;
-    const hit = this.raycaster.intersectObjects(this.brain.pickable, false)[0];
-    return this.brain.partFromObject(hit?.object ?? null);
+    return this.brain.partFromObject(this.firstHit()?.object ?? null);
   }
 
-  /** True when nothing sits between the camera and the point except the given part. */
-  isVisible(point: Vector3, part: Part): boolean {
+  /** True when nothing sits between the camera and the point except the given parts. */
+  isVisible(point: Vector3, parts: Part | Part[]): boolean {
     if (!this.brain) return false;
+    const owners = Array.isArray(parts) ? parts : [parts];
     const cam = this.director.camera.position;
     const dir = point.clone().sub(cam);
     const dist = dir.length();
     this.raycaster.set(cam, dir.normalize());
     this.raycaster.far = dist - 0.002;
-    this.raycaster.firstHitOnly = true;
-    const hit = this.raycaster.intersectObjects(this.brain.pickable, false)[0];
+    const hit = this.firstHit();
     this.raycaster.far = Infinity;
-    return !hit || hit.object === part.mesh;
+    return !hit || owners.some((p) => p.mesh === hit.object);
+  }
+
+  private firstHit(): Intersection | undefined {
+    if (!this.brain) return undefined;
+    const plane = this.clipPlane;
+    this.raycaster.firstHitOnly = !plane;
+    const hits = this.raycaster.intersectObjects(this.brain.pickable, false);
+    return plane ? hits.find((h) => plane.distanceToPoint(h.point) >= 0) : hits[0];
   }
 
   start(): void {

@@ -1,4 +1,10 @@
 import {
+  VIEWS,
+  VIEW_LABELS,
+  listOpen,
+  selected,
+  view,
+  type AnatomyView,
   MODES,
   MODE_LABELS,
   announcement,
@@ -57,4 +63,23 @@ export async function shareLink(): Promise<void> {
   } catch {
     showToast('Could not copy the link');
   }
+}
+
+export function setView(next: AnatomyView): void {
+  if (view.value === next) return;
+  view.value = next;
+  announcement.value = `${VIEW_LABELS[next]} view`;
+}
+
+export function cycleView(): void {
+  const i = VIEWS.indexOf(view.value);
+  setView(VIEWS[(i + 1) % VIEWS.length]!);
+}
+
+export function selectPart(id: string | null): void {
+  selected.value = id;
+}
+
+export function toggleList(open = !listOpen.value): void {
+  listOpen.value = open;
 }

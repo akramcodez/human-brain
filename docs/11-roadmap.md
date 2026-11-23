@@ -48,17 +48,17 @@ This milestone decides whether the project looks premium. Do not rush it.
 
 ## M2. Anatomy mode
 
-- [ ] Structure registry, `structures.json` for all 45+ structures with real content
-- [ ] GPU picking, hover outline, selection, dimming
-- [ ] Inspector card and study card components
-- [ ] Views: Whole, Lobes (lobe tint, sulci lines), Deep (glass cortex), Split (hemisphere tween), Slice
-- [ ] Tissue volume bake and 3D-texture cut caps; stencil fallback
-- [ ] Slice plane gizmo, orientation presets
-- [ ] Explode slider
-- [ ] Callouts with collision avoidance and occlusion fade
-- [ ] Structure list mirror and live region (accessibility)
-- [ ] URL state for Anatomy
-- [ ] Search (fuzzy, structures only for now)
+- [x] Structure registry, `structures.json` for all 54 content entries covering all 89 meshes, with sources
+- [x] Picking, hover outline, selection, dimming. Done with BVH raycasts (clip-plane aware) instead of GPU picking
+- [x] Inspector card with About and Study tabs
+- [x] Views: Whole, Lobes (lobe tint), Deep (glass cortex), Split (hemisphere offset), Slice
+- [ ] Tissue volume bake and 3D-texture cut caps. The back-face cap fallback is in use; the volume bake is not done
+- [x] Slice plane outline, axial, coronal and sagittal presets with a position slider
+- [x] Explode slider
+- [x] Callouts with collision avoidance and occlusion fade
+- [x] Structure list mirror and live region (accessibility)
+- [x] URL state for Anatomy
+- [x] Search (substring over names, tags and aliases; not fuzzy yet)
 - **Done when:** every structure is selectable with correct content, slices are hole-free, acceptance criteria in the [spec](03-product-spec.md#35-acceptance) pass.
 
 ## M3. Pathways mode

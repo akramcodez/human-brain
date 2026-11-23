@@ -1,10 +1,15 @@
 import { effect } from '@preact/signals';
-import { stageStatus, theme } from '../app/state';
+import { partIds, stageStatus, theme } from '../app/state';
+import { installAnatomy } from './anatomy';
 import { Engine } from './engine';
+import { installLabels } from './labels';
 import { getStage, setStage } from './stage-ref';
 import type { Stage } from './stage-ref';
 
-export async function mountStage(canvas: HTMLCanvasElement): Promise<Stage> {
+export async function mountStage(
+  canvas: HTMLCanvasElement,
+  labelHost: HTMLElement,
+): Promise<Stage> {
   const engine = new Engine(canvas);
   const stops: Array<() => void> = [];
   stops.push(effect(() => engine.setTheme(theme.value)));
@@ -21,7 +26,15 @@ export async function mountStage(canvas: HTMLCanvasElement): Promise<Stage> {
   setStage(stage);
 
   try {
-    await engine.loadBrain(new URL('assets/brain.glb', document.baseURI).href);
+    const brain = await engine.loadBrain(new URL('assets/brain.glb', document.baseURI).href);
+    if (getStage() !== stage) return stage;
+    const anatomy = installAnatomy(engine, brain, canvas);
+    const labels = installLabels(engine, brain, labelHost);
+    stops.unshift(
+      () => labels.dispose(),
+      () => anatomy.dispose(),
+    );
+    partIds.value = [...brain.parts.keys()];
     stageStatus.value = 'ready';
   } catch (error) {
     console.error(error);

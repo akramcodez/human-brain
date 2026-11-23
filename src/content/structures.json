@@ -1,0 +1,469 @@
+{
+  "superior_frontal_gyrus": {
+    "name": "Superior frontal gyrus",
+    "label": "Sup. frontal",
+    "tag": "Planner on top",
+    "body": "The highest ridge of the frontal lobe, running front to back beside the midline. Its front part belongs to the prefrontal cortex, which holds plans in mind and keeps impulses in check. Further back it includes the supplementary motor area, which helps prepare and sequence movements before they start.",
+    "metric": { "label": "Cortex thickness", "value": "about 1.5 to 4.5 mm", "source": "S7" },
+    "connects": ["middle_frontal_gyrus", "precentral_gyrus", "cingulate_gyrus"],
+    "pathways": ["move"]
+  },
+  "middle_frontal_gyrus": {
+    "name": "Middle frontal gyrus",
+    "label": "Mid. frontal",
+    "tag": "Working memory desk",
+    "body": "The middle ridge of the frontal lobe. Much of it is dorsolateral prefrontal cortex, the area most linked to working memory: keeping a phone number or a plan active for a few seconds while you use it. It is one of the last brain regions to mature, into the mid twenties.",
+    "connects": ["superior_frontal_gyrus", "inferior_frontal_gyrus", "angular_gyrus"]
+  },
+  "inferior_frontal_gyrus": {
+    "name": "Inferior frontal gyrus",
+    "label": "Inf. frontal",
+    "aliases": ["Broca's area", "broca"],
+    "tag": "Speech maker (left)",
+    "body": "The lowest ridge of the frontal lobe. On the left side, its back part is Broca's area, which plans the movements of speech and helps build grammar. Paul Broca described it in 1861 after studying a patient who could understand but say only one word, \"tan\". The right side helps with tone of voice and stopping actions.",
+    "connects": ["wernicke_area", "precentral_gyrus", "insula"],
+    "examTrap": "Broca's aphasia: speech is slow and effortful but understanding is fairly good. Wernicke's is the reverse.",
+    "pathways": ["speak"]
+  },
+  "orbital_gyri": {
+    "name": "Orbitofrontal cortex",
+    "label": "Orbitofrontal",
+    "aliases": ["orbital gyri", "OFC"],
+    "tag": "Value judge",
+    "body": "The underside of the frontal lobe, resting above the eye sockets. It weighs up rewards and costs, updates choices when outcomes change, and links smell and taste with value. Damage here can leave intelligence intact but make social behaviour and decisions impulsive, as in the famous case of Phineas Gage (1848).",
+    "connects": ["amygdala", "nucleus_accumbens", "insula"],
+    "pathways": ["reward", "fear"]
+  },
+  "precentral_gyrus": {
+    "name": "Primary motor cortex",
+    "label": "Motor cortex",
+    "aliases": ["precentral gyrus", "M1"],
+    "tag": "Movement commands",
+    "body": "The ridge just in front of the central sulcus. It sends the final cortical commands for voluntary movement down the corticospinal tract. The body is mapped along it, upside down: feet near the top and midline, then hand and a large face and tongue area lower down. Each side mostly controls the opposite side of the body.",
+    "metric": {
+      "label": "Fibres crossing at the pyramids",
+      "value": "about 85 to 90%",
+      "source": "S6"
+    },
+    "connects": ["postcentral_gyrus", "internal_capsule", "putamen", "thalamus"],
+    "examTrap": "Motor pathways cross: the left motor cortex moves the right side of the body.",
+    "pathways": ["move"]
+  },
+  "postcentral_gyrus": {
+    "name": "Primary somatosensory cortex",
+    "label": "Touch cortex",
+    "aliases": ["postcentral gyrus", "S1"],
+    "tag": "Touch map",
+    "body": "The ridge just behind the central sulcus. It receives touch, pressure, vibration, pain, temperature and body position from the opposite side of the body, relayed through the thalamus. Like the motor cortex it holds a body map, with huge areas for the lips, tongue and fingertips, which are the most sensitive parts of the skin.",
+    "metric": { "label": "Cortex thickness", "value": "about 1.5 to 4.5 mm", "source": "S7" },
+    "connects": ["precentral_gyrus", "thalamus", "superior_parietal_lobule"],
+    "pathways": ["feel"]
+  },
+  "superior_parietal_lobule": {
+    "name": "Superior parietal lobule",
+    "label": "Sup. parietal",
+    "tag": "Where things are",
+    "body": "The upper part of the parietal lobe behind the touch cortex. It combines vision, touch and body position to build a map of where your body is and where objects are around you, guiding reaching and grasping. It is part of the dorsal visual stream, sometimes called the \"where\" or \"how\" pathway.",
+    "connects": ["postcentral_gyrus", "occipital_lobe", "middle_frontal_gyrus"]
+  },
+  "supramarginal_gyrus": {
+    "name": "Supramarginal gyrus",
+    "label": "Supramarginal",
+    "tag": "Sound and touch blender",
+    "body": "A curved ridge of the lower parietal lobe that wraps around the end of the lateral sulcus. On the left it helps with the sounds of words (phonological processing) and planning skilled actions; damage can cause apraxia, trouble performing learned movements on request. It also helps tell your own feelings apart from other people's.",
+    "connects": ["angular_gyrus", "superior_temporal_gyrus", "postcentral_gyrus"],
+    "pathways": ["speak"]
+  },
+  "angular_gyrus": {
+    "name": "Angular gyrus",
+    "label": "Angular",
+    "tag": "Meaning hub",
+    "body": "A ridge where the parietal, temporal and occipital lobes meet. It links written words with their sounds and meanings, and helps with reading, arithmetic and understanding metaphors. Damage on the left can cause problems with reading, writing, finger naming and telling left from right (Gerstmann syndrome).",
+    "connects": ["supramarginal_gyrus", "wernicke_area", "occipital_lobe"],
+    "pathways": ["speak"]
+  },
+  "superior_temporal_gyrus": {
+    "name": "Superior temporal gyrus",
+    "label": "Sup. temporal",
+    "aliases": ["auditory cortex", "Heschl's gyrus"],
+    "tag": "Hearing",
+    "body": "The top ridge of the temporal lobe, just below the lateral sulcus. Tucked on its upper surface is the primary auditory cortex (Heschl's gyrus), where sounds are mapped by pitch, low to high, like a piano keyboard. Each side receives sound from both ears, so damage on one side rarely causes deafness.",
+    "connects": ["mgn", "wernicke_area", "supramarginal_gyrus"],
+    "pathways": ["hear"]
+  },
+  "wernicke_area": {
+    "name": "Wernicke's area",
+    "label": "Wernicke's",
+    "aliases": ["posterior superior temporal gyrus"],
+    "tag": "Language understanding",
+    "body": "The back of the left superior temporal gyrus. It helps turn heard words into meaning. Carl Wernicke described it in 1874: patients with damage here speak fluently, but their words make little sense and they struggle to understand others. In most people, including most left-handers, language relies mainly on the left hemisphere.",
+    "connects": ["inferior_frontal_gyrus", "superior_temporal_gyrus", "angular_gyrus"],
+    "examTrap": "Wernicke's aphasia is fluent but meaningless speech with poor understanding.",
+    "pathways": ["speak", "hear"]
+  },
+  "middle_temporal_gyrus": {
+    "name": "Middle temporal gyrus",
+    "label": "Mid. temporal",
+    "tag": "Word meanings",
+    "body": "The middle ridge of the temporal lobe. It helps retrieve the meaning of words and recognise objects, and its back part contains an area specialised for seeing motion (area MT, or V5). Damage to the motion area can make moving things look like a series of still frames.",
+    "connects": ["superior_temporal_gyrus", "inferior_temporal_gyrus", "occipital_lobe"]
+  },
+  "inferior_temporal_gyrus": {
+    "name": "Inferior temporal gyrus",
+    "label": "Inf. temporal",
+    "tag": "What is it?",
+    "body": "The lowest ridge on the side of the temporal lobe. It is the end of the ventral visual stream, the \"what\" pathway, where neurons respond to whole objects regardless of their size, position or lighting. It lets you recognise a cup as a cup from almost any angle.",
+    "connects": ["fusiform_gyrus", "middle_temporal_gyrus", "occipital_lobe"],
+    "pathways": ["see"]
+  },
+  "fusiform_gyrus": {
+    "name": "Fusiform gyrus",
+    "label": "Fusiform",
+    "aliases": ["fusiform face area", "FFA"],
+    "tag": "Face reader",
+    "body": "A long ridge on the underside of the temporal and occipital lobes. Part of it, the fusiform face area, responds strongly to faces; nearby patches handle written words and places. Damage can cause prosopagnosia, face blindness, where people recognise friends only by voice, clothes or walk.",
+    "connects": ["inferior_temporal_gyrus", "occipital_lobe", "parahippocampal_gyrus"],
+    "pathways": ["see"]
+  },
+  "occipital_lobe": {
+    "name": "Occipital lobe",
+    "label": "Occipital lobe",
+    "aliases": ["visual cortex", "V1", "primary visual cortex"],
+    "tag": "Vision",
+    "body": "The back of the brain, devoted to sight. The primary visual cortex (V1) lines the calcarine sulcus on its inner surface and holds a map of the visual field, with a large area for the centre of gaze. Signals then spread forward in two streams: \"what\" into the temporal lobe and \"where\" into the parietal lobe.",
+    "connects": ["lgn", "fusiform_gyrus", "superior_parietal_lobule"],
+    "examTrap": "The left occipital lobe sees the right half of the visual field of both eyes.",
+    "pathways": ["see"]
+  },
+  "insula": {
+    "name": "Insula",
+    "label": "Insula",
+    "tag": "Hidden island",
+    "body": "A lobe of cortex folded deep inside the lateral sulcus, hidden under the frontal, parietal and temporal lobes. It senses the state of the body: heartbeat, breathing, hunger, pain. It holds primary taste cortex and is active during disgust and empathy. Use Peel or Slice to see it.",
+    "connects": ["inferior_frontal_gyrus", "amygdala", "orbital_gyri"]
+  },
+  "cingulate_gyrus": {
+    "name": "Cingulate gyrus",
+    "label": "Cingulate",
+    "tag": "Conflict monitor",
+    "body": "A belt of cortex wrapped around the corpus callosum on the inner face of each hemisphere. Its front part notices errors and conflicts, weighs effort, and adds the unpleasant feeling to pain. Its back part joins in memory and self-reflection. Open Split view to see it.",
+    "connects": ["corpus_callosum", "parahippocampal_gyrus", "thalamus"],
+    "pathways": ["remember"]
+  },
+  "parahippocampal_gyrus": {
+    "name": "Parahippocampal gyrus",
+    "label": "Parahippocampal",
+    "aliases": ["entorhinal cortex"],
+    "tag": "Gateway to memory",
+    "body": "A ridge on the inner underside of the temporal lobe beside the hippocampus. Its front part holds the entorhinal cortex, the main door into the hippocampus, home of grid cells that map space (2014 Nobel Prize). Further back it helps recognise places and scenes. It is among the first areas affected in Alzheimer's disease.",
+    "connects": ["hippocampus", "cingulate_gyrus", "fusiform_gyrus"],
+    "pathways": ["remember"]
+  },
+  "white_matter": {
+    "name": "Cerebral white matter",
+    "label": "White matter",
+    "tag": "Wiring",
+    "body": "The pale core of each hemisphere, made of bundles of myelinated axons that link cortex to cortex and cortex to deeper structures. Myelin is fatty insulation that makes signals travel much faster. Added end to end, the myelinated fibres in a brain would stretch well over a hundred thousand kilometres.",
+    "metric": {
+      "label": "Myelinated fibre length",
+      "value": "about 150,000 to 180,000 km",
+      "source": "S4"
+    },
+    "connects": ["corpus_callosum", "internal_capsule"],
+    "examTrap": "In the brain and spinal cord, myelin is made by oligodendrocytes; Schwann cells make it in peripheral nerves."
+  },
+  "internal_capsule": {
+    "name": "Internal capsule",
+    "label": "Internal capsule",
+    "tag": "Fibre highway",
+    "body": "A thin, bent sheet of white matter squeezed between the thalamus, caudate and putamen. Almost all fibres travelling between the cortex and the brainstem or spinal cord pass through it. Because it is so compact, a small stroke here can paralyse the whole opposite side of the body.",
+    "connects": ["precentral_gyrus", "thalamus", "putamen", "caudate"],
+    "pathways": ["move", "feel"]
+  },
+  "corpus_callosum": {
+    "name": "Corpus callosum",
+    "label": "Corpus callosum",
+    "tag": "Bridge between halves",
+    "body": "The largest bundle of fibres in the brain, an arch that joins the left and right hemispheres so they can share information. Cutting it, once a treatment for severe epilepsy, produced \"split-brain\" patients whose two hemispheres could act on different information.",
+    "metric": { "label": "Axons", "value": "about 200 million", "source": "S5" },
+    "connects": ["cingulate_gyrus", "white_matter", "lateral_ventricle"]
+  },
+  "anterior_commissure": {
+    "name": "Anterior commissure",
+    "label": "Ant. commissure",
+    "tag": "Small crossing",
+    "body": "A small bundle of fibres crossing the midline in front of the third ventricle. It links parts of the two temporal lobes and the smell pathways. Brain atlases use it as a landmark: this model's coordinates are centred on it.",
+    "connects": ["corpus_callosum", "amygdala", "third_ventricle"]
+  },
+  "caudate": {
+    "name": "Caudate nucleus",
+    "label": "Caudate",
+    "tag": "Goal keeper",
+    "body": "A C-shaped nucleus with a big head and a thin tail that curves along the lateral ventricle. With the putamen it forms the striatum, the input stage of the basal ganglia. It helps choose actions that lead to goals and learn from feedback. It shrinks early in Huntington's disease.",
+    "connects": ["putamen", "thalamus", "substantia_nigra", "lateral_ventricle"],
+    "examTrap": "Caudate plus putamen make the striatum; the globus pallidus is the output side."
+  },
+  "putamen": {
+    "name": "Putamen",
+    "label": "Putamen",
+    "tag": "Movement loop",
+    "body": "A rounded nucleus on the outer side of the basal ganglia. It receives input from the motor cortex and dopamine from the substantia nigra, and helps start smooth, well-learned movements. Losing dopamine here produces the slowness and stiffness of Parkinson's disease.",
+    "connects": ["caudate", "globus_pallidus", "substantia_nigra", "precentral_gyrus"],
+    "pathways": ["move"]
+  },
+  "globus_pallidus": {
+    "name": "Globus pallidus",
+    "label": "Globus pallidus",
+    "tag": "Brake and release",
+    "body": "A pale nucleus tucked inside the putamen. It is a main output of the basal ganglia, sending a steady inhibitory signal to the thalamus that is released to let chosen movements through. Its inner part is a target for deep brain stimulation in Parkinson's disease and dystonia.",
+    "connects": ["putamen", "thalamus", "substantia_nigra"],
+    "pathways": ["move"]
+  },
+  "nucleus_accumbens": {
+    "name": "Nucleus accumbens",
+    "label": "Accumbens",
+    "tag": "Reward centre",
+    "body": "A small nucleus where the caudate and putamen meet at the front. It receives dopamine from the ventral tegmental area and links rewards with action and motivation. Dopamine signals here track reward prediction errors: getting more than expected boosts firing. Shape shown is simplified.",
+    "connects": ["vta", "orbital_gyri", "amygdala", "hippocampus"],
+    "pathways": ["reward"]
+  },
+  "thalamus": {
+    "name": "Thalamus",
+    "label": "Thalamus",
+    "tag": "Relay and gate",
+    "body": "A pair of egg-shaped masses at the centre of the brain. Almost every sense passes through a thalamic nucleus on its way to the cortex, where the signal can be boosted or filtered. It also links the cortex with the basal ganglia and cerebellum, and helps control sleep and alertness.",
+    "connects": ["lgn", "mgn", "postcentral_gyrus", "internal_capsule"],
+    "examTrap": "Smell is the only sense that does not relay through the thalamus first.",
+    "pathways": ["see", "hear", "feel", "move"]
+  },
+  "lgn": {
+    "name": "Lateral geniculate nucleus",
+    "label": "LGN",
+    "aliases": ["lateral geniculate body"],
+    "tag": "Visual relay",
+    "body": "A small knee-shaped nucleus at the back of the thalamus. It receives the optic tract and passes visual signals to the primary visual cortex. It has six layers, each fed by one eye only, so the two eyes' signals stay separate until the cortex.",
+    "connects": ["optic_tract", "occipital_lobe", "thalamus"],
+    "pathways": ["see"]
+  },
+  "mgn": {
+    "name": "Medial geniculate nucleus",
+    "label": "MGN",
+    "aliases": ["medial geniculate body"],
+    "tag": "Sound relay",
+    "body": "A small nucleus at the back of the thalamus, just inside the LGN. It receives sound signals from the inferior colliculus and sends them to the auditory cortex in the superior temporal gyrus.",
+    "connects": ["inferior_colliculi", "superior_temporal_gyrus", "thalamus"],
+    "pathways": ["hear"]
+  },
+  "hypothalamus": {
+    "name": "Hypothalamus",
+    "label": "Hypothalamus",
+    "tag": "Body thermostat",
+    "body": "A region about the size of an almond below the thalamus. It keeps the body steady: temperature, hunger, thirst, sleep and the daily body clock. It controls the pituitary gland and so much of the hormone system, and drives the body's stress response.",
+    "connects": ["pituitary", "mammillary_bodies", "amygdala", "third_ventricle"],
+    "pathways": ["fear"]
+  },
+  "pituitary": {
+    "name": "Pituitary gland",
+    "label": "Pituitary",
+    "tag": "Master gland",
+    "body": "A pea-sized gland hanging on a stalk below the hypothalamus. It releases hormones that control growth, the thyroid, the adrenal glands, reproduction and water balance. A pituitary tumour can press on the optic chiasm just above it.",
+    "connects": ["hypothalamus", "optic_chiasm"],
+    "examTrap": "A pituitary tumour pressing on the chiasm causes loss of both outer visual fields (bitemporal hemianopia)."
+  },
+  "pineal": {
+    "name": "Pineal gland",
+    "label": "Pineal",
+    "tag": "Night hormone",
+    "body": "A small gland behind the third ventricle that releases melatonin at night, signalling darkness to the body. It is driven by the body clock in the hypothalamus, which in turn is set by light reaching the eyes.",
+    "connects": ["third_ventricle", "superior_colliculi", "hypothalamus"]
+  },
+  "hippocampus": {
+    "name": "Hippocampus",
+    "label": "Hippocampus",
+    "tag": "Memory maker",
+    "body": "A curled ridge of grey matter in the floor of the lateral ventricle's temporal horn, shaped a little like a seahorse. It turns new experiences into lasting memories and maps places. The patient H.M., whose hippocampi were removed in 1953, could no longer form new memories of events.",
+    "connects": ["parahippocampal_gyrus", "fornix", "amygdala", "mammillary_bodies"],
+    "examTrap": "It forms new memories; long-term storage is spread across the cortex.",
+    "pathways": ["remember"]
+  },
+  "amygdala": {
+    "name": "Amygdala",
+    "label": "Amygdala",
+    "tag": "Threat detector",
+    "body": "An almond-shaped cluster of nuclei in front of the hippocampus. It flags threats and emotionally important events, triggers fear responses through the hypothalamus and brainstem, and makes emotional memories stronger. A fast route from the thalamus reaches it before the cortex has fully identified the danger.",
+    "connects": ["hippocampus", "hypothalamus", "orbital_gyri", "thalamus"],
+    "pathways": ["fear"]
+  },
+  "fornix": {
+    "name": "Fornix",
+    "label": "Fornix",
+    "tag": "Memory cable",
+    "body": "An arching bundle of fibres that carries output from the hippocampus forward under the corpus callosum to the mammillary bodies and septum. It is part of the Papez circuit, a loop involved in memory. Damage to it can impair forming new memories.",
+    "connects": ["hippocampus", "mammillary_bodies", "septum_pellucidum"],
+    "pathways": ["remember"]
+  },
+  "mammillary_bodies": {
+    "name": "Mammillary bodies",
+    "label": "Mammillary",
+    "tag": "Memory relay",
+    "body": "Two small round bumps on the underside of the hypothalamus. They receive the fornix and pass signals on to the thalamus, as part of the memory loop called the Papez circuit. They are damaged in Korsakoff syndrome, caused by severe thiamine deficiency.",
+    "connects": ["fornix", "hypothalamus", "thalamus"],
+    "pathways": ["remember"]
+  },
+  "septum_pellucidum": {
+    "name": "Septum pellucidum",
+    "label": "Septum",
+    "tag": "Thin wall",
+    "body": "A thin, nearly see-through sheet of tissue that separates the front parts of the two lateral ventricles, stretched between the corpus callosum and the fornix.",
+    "connects": ["lateral_ventricle", "fornix", "corpus_callosum"]
+  },
+  "lateral_ventricle": {
+    "name": "Lateral ventricle",
+    "label": "Lateral ventricle",
+    "aliases": ["ventricles", "ventricular system", "CSF"],
+    "tag": "Fluid chamber",
+    "body": "A C-shaped cavity inside each hemisphere, filled with cerebrospinal fluid made by the choroid plexus. The fluid cushions the brain, keeps its chemistry steady and clears waste. It flows into the third ventricle, down the cerebral aqueduct to the fourth ventricle, and out around the brain and spinal cord.",
+    "metric": {
+      "label": "CSF volume",
+      "value": "about 150 mL, about 500 mL made per day",
+      "source": "S8"
+    },
+    "connects": ["third_ventricle", "caudate", "corpus_callosum"]
+  },
+  "third_ventricle": {
+    "name": "Third ventricle",
+    "label": "3rd ventricle",
+    "tag": "Midline slit",
+    "body": "A narrow slit-shaped cavity on the midline between the two halves of the thalamus. It receives cerebrospinal fluid from both lateral ventricles and drains through the cerebral aqueduct into the fourth ventricle.",
+    "connects": ["lateral_ventricle", "cerebral_aqueduct", "thalamus", "hypothalamus"]
+  },
+  "cerebral_aqueduct": {
+    "name": "Cerebral aqueduct",
+    "label": "Aqueduct",
+    "tag": "Narrow canal",
+    "body": "A thin canal through the midbrain linking the third and fourth ventricles. Because it is so narrow, a blockage here backs up fluid and swells the ventricles above it, a type of hydrocephalus.",
+    "connects": ["third_ventricle", "fourth_ventricle", "midbrain"]
+  },
+  "fourth_ventricle": {
+    "name": "Fourth ventricle",
+    "label": "4th ventricle",
+    "tag": "Tent of fluid",
+    "body": "A tent-shaped cavity between the pons and medulla in front and the cerebellum behind. Cerebrospinal fluid leaves it through small openings to bathe the outside of the brain and spinal cord.",
+    "connects": ["cerebral_aqueduct", "pons", "medulla", "cerebellum"]
+  },
+  "midbrain": {
+    "name": "Midbrain",
+    "label": "Midbrain",
+    "tag": "Reflex centre",
+    "body": "The top part of the brainstem. It controls eye movements and pupil size, and holds reflex centres for turning toward sights and sounds (the colliculi). It also contains the substantia nigra and the ventral tegmental area, the main sources of dopamine.",
+    "connects": ["pons", "thalamus", "substantia_nigra", "superior_colliculi"]
+  },
+  "superior_colliculi": {
+    "name": "Superior colliculus",
+    "label": "Sup. colliculus",
+    "tag": "Look over there",
+    "body": "A pair of bumps on the back of the midbrain. They receive input from the eyes and quickly turn the eyes and head toward something that moves or flashes, even before you are aware of it.",
+    "connects": ["optic_tract", "midbrain", "inferior_colliculi"],
+    "pathways": ["see"]
+  },
+  "inferior_colliculi": {
+    "name": "Inferior colliculus",
+    "label": "Inf. colliculus",
+    "tag": "Sound hub",
+    "body": "A pair of bumps on the back of the midbrain, below the superior colliculi. Almost all ascending sound signals pass through them, where timing and loudness differences between the two ears are combined to locate sounds, before going on to the MGN.",
+    "connects": ["mgn", "superior_colliculi", "midbrain"],
+    "pathways": ["hear"]
+  },
+  "pons": {
+    "name": "Pons",
+    "label": "Pons",
+    "tag": "Bridge",
+    "body": "The bulging middle part of the brainstem. Its name means bridge: huge numbers of fibres pass through it from the cortex to the cerebellum. It also helps control breathing rhythm, sleep (including dreaming sleep) and facial movements, and contains several cranial nerve nuclei.",
+    "connects": ["midbrain", "medulla", "cerebellum"],
+    "pathways": ["move"]
+  },
+  "medulla": {
+    "name": "Medulla oblongata",
+    "label": "Medulla",
+    "tag": "Life support",
+    "body": "The lowest part of the brainstem, joining the spinal cord. It controls heart rate, blood pressure, breathing and reflexes such as swallowing, coughing and vomiting. At the pyramids on its front, most motor fibres cross to the other side.",
+    "metric": { "label": "Motor fibres crossing here", "value": "about 85 to 90%", "source": "S6" },
+    "connects": ["pons", "spinal_cord", "fourth_ventricle"],
+    "examTrap": "Damage to the medulla is life-threatening because it runs breathing and heart rate.",
+    "pathways": ["move", "feel"]
+  },
+  "cerebellum": {
+    "name": "Cerebellum",
+    "label": "Cerebellum",
+    "tag": "Coordination",
+    "body": "The \"little brain\" tucked under the back of the cerebrum. It compares intended movements with what actually happens and corrects them, making movement smooth, timed and balanced, and it is key to learning motor skills. It holds about four in five of all the brain's neurons in only about a tenth of its volume.",
+    "metric": { "label": "Neurons", "value": "about 69 billion (about 80%)", "source": "S1" },
+    "connects": ["pons", "fourth_ventricle", "thalamus"],
+    "examTrap": "The cerebellum affects the same side of the body: left cerebellar damage causes left-sided clumsiness.",
+    "pathways": ["move"]
+  },
+  "spinal_cord": {
+    "name": "Spinal cord",
+    "label": "Spinal cord",
+    "tag": "Main cable",
+    "body": "The cable of nerve tissue running down from the medulla inside the spine. It carries commands down to muscles and sensations up to the brain, and handles fast reflexes by itself, such as the knee jerk. Only the top segment is shown here.",
+    "connects": ["medulla"],
+    "examTrap": "The knee jerk is a monosynaptic spinal reflex; the brain is not needed.",
+    "pathways": ["move", "feel", "reflex"]
+  },
+  "substantia_nigra": {
+    "name": "Substantia nigra",
+    "label": "Substantia nigra",
+    "tag": "Dopamine for movement",
+    "body": "A dark band in the midbrain, coloured by the pigment neuromelanin. Its dopamine neurons feed the striatum and keep movement flowing. Parkinson's disease destroys these cells; by the time symptoms appear, most of the dopamine in the striatum is already gone. Shape shown is simplified.",
+    "metric": {
+      "label": "Striatal dopamine lost before symptoms",
+      "value": "about 60 to 80%",
+      "source": "S12"
+    },
+    "connects": ["putamen", "caudate", "globus_pallidus", "midbrain"],
+    "pathways": ["move"]
+  },
+  "vta": {
+    "name": "Ventral tegmental area",
+    "label": "VTA",
+    "tag": "Dopamine for reward",
+    "body": "A cluster of dopamine neurons on the midline of the midbrain, beside the substantia nigra. They project to the nucleus accumbens and prefrontal cortex and fire when things turn out better than expected, teaching the brain what is worth pursuing. Shape shown is simplified.",
+    "connects": ["nucleus_accumbens", "orbital_gyri", "midbrain"],
+    "pathways": ["reward"]
+  },
+  "retina": {
+    "name": "Retina",
+    "label": "Retina",
+    "tag": "Light sensor",
+    "body": "The light-sensitive layer at the back of each eye. Its rods and cones turn light into electrical signals, which are processed by layers of retinal neurons before leaving through the optic nerve. Embryologically the retina is part of the brain. Shown here as a simple cup.",
+    "connects": ["optic_nerve"],
+    "pathways": ["see"]
+  },
+  "optic_nerve": {
+    "name": "Optic nerve",
+    "label": "Optic nerve",
+    "tag": "Eye cable",
+    "body": "The bundle of axons that carries signals from the retina of one eye back to the optic chiasm. Where it leaves the eye there are no light receptors, which creates the blind spot.",
+    "metric": { "label": "Axons per eye", "value": "about 1 million", "source": "S6" },
+    "connects": ["retina", "optic_chiasm"],
+    "pathways": ["see"]
+  },
+  "optic_chiasm": {
+    "name": "Optic chiasm",
+    "label": "Optic chiasm",
+    "tag": "Half crossing",
+    "body": "The X-shaped junction where the two optic nerves meet just above the pituitary. Fibres from the nasal half of each retina cross to the other side, so each hemisphere receives everything from the opposite half of the visual field.",
+    "connects": ["optic_nerve", "optic_tract", "pituitary"],
+    "examTrap": "Only nasal fibres cross. A chiasm lesion causes loss of both outer visual fields, not blindness in one eye.",
+    "pathways": ["see"]
+  },
+  "optic_tract": {
+    "name": "Optic tract",
+    "label": "Optic tract",
+    "tag": "To the relay",
+    "body": "The continuation of the visual fibres from the chiasm around the brainstem to the lateral geniculate nucleus. Each tract carries the opposite half of the visual field from both eyes. Some fibres branch off to the superior colliculus and the pupil reflex centres.",
+    "connects": ["optic_chiasm", "lgn", "superior_colliculi"],
+    "pathways": ["see"]
+  }
+}

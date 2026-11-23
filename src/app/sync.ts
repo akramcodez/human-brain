@@ -1,26 +1,65 @@
-import { effect } from '@preact/signals';
+import { batch, effect } from '@preact/signals';
 import { THEME_KEY } from './actions';
-import { mode, showLabels, systemPrefersDark, theme, themeChoice } from './state';
+import {
+  explode,
+  hemisphere,
+  mode,
+  selected,
+  showLabels,
+  slicePlane,
+  slicePos,
+  systemPrefersDark,
+  theme,
+  themeChoice,
+  view,
+} from './state';
 import { readStore } from './storage';
-import { URL_DEFAULTS, decodeHash, encodeHash } from './url';
+import { URL_DEFAULTS, decodeHash, encodeHash, type UrlState } from './url';
 
 function applyHash(): void {
   const parsed = { ...URL_DEFAULTS, ...decodeHash(window.location.hash) };
-  mode.value = parsed.mode;
-  showLabels.value = parsed.showLabels;
+  batch(() => {
+    mode.value = parsed.mode;
+    showLabels.value = parsed.showLabels;
+    view.value = parsed.view;
+    slicePlane.value = parsed.plane;
+    slicePos.value = parsed.pos;
+    explode.value = parsed.explode;
+    hemisphere.value = parsed.hemi;
+    selected.value = parsed.sel;
+  });
+}
+
+function currentState(): UrlState {
+  return {
+    mode: mode.value,
+    showLabels: showLabels.value,
+    view: view.value,
+    plane: slicePlane.value,
+    pos: slicePos.value,
+    explode: explode.value,
+    hemi: hemisphere.value,
+    sel: selected.value,
+  };
+}
+
+function landmark(state: UrlState): string {
+  return `${state.mode}|${state.view}|${state.sel ?? ''}`;
 }
 
 export function installUrlSync(): () => void {
   applyHash();
-  let lastMode = mode.value;
+  let lastLandmark = landmark(currentState());
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   const stop = effect(() => {
-    const hash = encodeHash({ mode: mode.value, showLabels: showLabels.value });
+    const state = currentState();
+    const hash = encodeHash(state);
     if (hash === window.location.hash) return;
     clearTimeout(timer);
-    if (mode.value !== lastMode) {
-      lastMode = mode.value;
+    const mark = landmark(state);
+    if (mark !== lastLandmark) {
+      lastLandmark = mark;
       history.pushState(null, '', hash);
     } else {
       timer = setTimeout(() => history.replaceState(null, '', hash), 300);
@@ -29,7 +68,7 @@ export function installUrlSync(): () => void {
 
   const onPop = () => {
     applyHash();
-    lastMode = mode.value;
+    lastLandmark = landmark(currentState());
   };
   window.addEventListener('popstate', onPop);
   window.addEventListener('hashchange', onPop);

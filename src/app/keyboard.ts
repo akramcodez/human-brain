@@ -1,4 +1,12 @@
-import { setModeByIndex, toggleLabels, toggleTheme } from './actions';
+import {
+  cycleView,
+  selectPart,
+  setModeByIndex,
+  toggleLabels,
+  toggleList,
+  toggleTheme,
+} from './actions';
+import { listOpen, mode, selected } from './state';
 
 function isTyping(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -10,6 +18,27 @@ export function handleKey(event: KeyboardEvent): boolean {
   if (isTyping(event.target)) return false;
 
   const key = event.key;
+  if (key === 'Escape') {
+    if (listOpen.value) {
+      toggleList(false);
+      return true;
+    }
+    if (selected.value) {
+      selectPart(null);
+      return true;
+    }
+    return false;
+  }
+  if (mode.value === 'anatomy') {
+    if (key === '/') {
+      toggleList(true);
+      return true;
+    }
+    if (key.toLowerCase() === 'v') {
+      cycleView();
+      return true;
+    }
+  }
   if (/^[1-4]$/.test(key)) {
     setModeByIndex(Number(key) - 1);
     return true;

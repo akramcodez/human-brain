@@ -52,3 +52,41 @@
     transform: rotate(360deg);
   }
 }
+
+.stage__labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stage-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-line);
+  background: var(--glass-solid);
+  box-shadow: var(--shadow);
+  font-family: var(--font-note);
+  font-size: 16px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--ink);
+  cursor: pointer;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out);
+  will-change: transform;
+}
+
+.stage-label.is-static {
+  cursor: default;
+  background: var(--glass);
+  font-size: 18px;
+}
+
+.stage-label.is-selected {
+  background: var(--ink);
+  color: var(--bg);
+}
