@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { handleKey } from '../../src/app/keyboard';
-import { mode, showLabels, theme, themeChoice } from '../../src/app/state';
+import { helpOpen, mode, presenting, showLabels, theme, themeChoice } from '../../src/app/state';
 
 function key(k: string, init: KeyboardEventInit = {}, target?: EventTarget) {
   const event = new KeyboardEvent('keydown', { key: k, ...init });
@@ -13,6 +13,8 @@ describe('keyboard shortcuts', () => {
     mode.value = 'anatomy';
     showLabels.value = true;
     themeChoice.value = 'paper';
+    helpOpen.value = false;
+    presenting.value = false;
   });
 
   it('number keys switch modes', () => {
@@ -33,5 +35,21 @@ describe('keyboard shortcuts', () => {
     expect(key('2', { metaKey: true })).toBe(false);
     expect(key('2', {}, document.createElement('input'))).toBe(false);
     expect(mode.value).toBe('anatomy');
+  });
+
+  it('P toggles presenter mode', () => {
+    expect(key('p')).toBe(true);
+    expect(presenting.value).toBe(true);
+    key('P');
+    expect(presenting.value).toBe(false);
+  });
+
+  it('? opens help and other shortcuts wait until it closes', () => {
+    expect(key('?')).toBe(true);
+    expect(helpOpen.value).toBe(true);
+    expect(key('2')).toBe(false);
+    expect(mode.value).toBe('anatomy');
+    key('?');
+    expect(helpOpen.value).toBe(false);
   });
 });

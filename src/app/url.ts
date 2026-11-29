@@ -55,6 +55,7 @@ export interface UrlState {
   sev: number;
   warm: boolean;
   les: LesionMm[];
+  present: boolean;
 }
 
 export const URL_DEFAULTS: UrlState = {
@@ -87,6 +88,7 @@ export const URL_DEFAULTS: UrlState = {
   sev: 0.6,
   warm: false,
   les: [],
+  present: false,
 };
 
 const MAX_LESIONS = 8;
@@ -193,6 +195,7 @@ export function encodeHash(state: UrlState): string {
   if (state.hemi !== 'both') params.set('hemi', state.hemi);
   if (state.sel) params.set('sel', state.sel);
   if (!state.showLabels) params.set('lb', '0');
+  if (state.present) params.set('present', '1');
   return `#${params.toString()}`;
 }
 
@@ -261,5 +264,7 @@ export function decodeHash(hash: string): Partial<UrlState> {
   if (warm !== undefined) out.warm = warm;
   const les = params.get('les');
   if (les) out.les = decodeLesions(les);
+  const present = flag(params, 'present');
+  if (present !== undefined) out.present = present;
   return out;
 }

@@ -55,11 +55,11 @@ Zoom limits per mode. Rotation has inertia (damping 0.08). Polar angle is limite
 - Only labels for the current view are shown (about 8 to 14 at a time), chosen by a priority list per view, never all 60.
 - Projection: anchors are projected each frame; a label hides when its anchor is behind the visible surface (checked with a depth sample or a ray to the anchor, throttled to 10 Hz) and fades over 160 ms.
 - Collision: labels are placed in two columns (left and right of the brain) and sorted by screen y, with simple vertical relaxation to keep 26 px between labels. Leader lines never cross the centre of the brain silhouette when avoidable.
-- Safe zones: labels never sit under the study card, inspector, capsule or top bar.
+- Safe zones: labels stay inside the stage and never sit under the plate marks.
 
 ## 5. Cards
 
-- **Study card** is open by default on desktop (collapsed to a tab on mobile), updates on mode, view, pathway stage and selection with a 120 ms crossfade, and has a copy button that copies a plain-text revision note (title, key fact, exam trap) to the clipboard.
+- **Study card** is open by default on desktop (collapsed to a tab on mobile), updates on mode, view, pathway stage and selection with a 120 ms crossfade, and has a copy button that copies a plain-text revision note (title, key fact, common mistake) to the clipboard.
 - **Inspector** opens on selection. Its "See it work" buttons switch to Pathways with that pathway loaded and the selected structure highlighted at its stage.
 - **POV panel** opens automatically the first time a Disorders preset is chosen, then remembers the user's choice.
 - All cards are draggable on desktop (snap back to their dock on double-click of the header) and closeable with `Esc`.
@@ -80,10 +80,10 @@ Zoom limits per mode. Rotation has inertia (damping 0.08). Polar angle is limite
 
 - Breakpoint 760 px.
 - Top bar: title shrinks to an icon, mode switcher becomes a horizontally scrollable pill showing icons with short labels.
-- Capsule: bottom, horizontally scrollable, 52 px tall, safe-area aware (`env(safe-area-inset-bottom)`).
+- Controls: a bar along the bottom, horizontally scrollable, safe-area aware (`env(safe-area-inset-bottom)`).
 - Study card: bottom sheet with three snap points (peek 64 px, half, full).
 - Inspector: replaces the study card sheet while a selection exists.
-- POV: full-width sheet toggled from the capsule.
+- POV: full-width sheet toggled from the controls bar.
 - Labels: fewer (max 6), larger touch targets.
 - Quality defaults to Low or Medium based on GPU tier.
 - Pinch-zoom of the page is disabled only over the canvas (`touch-action: none` on the canvas), never globally.

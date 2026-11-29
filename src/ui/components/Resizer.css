@@ -1,0 +1,57 @@
+.resizer {
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  z-index: 1;
+  width: 12px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.resizer--rail {
+  right: -7px;
+}
+
+.resizer--sheet {
+  left: -7px;
+}
+
+.resizer::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 32px;
+  border-radius: 2px;
+  background: var(--ink-3);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    height var(--dur-fast) var(--ease-out);
+}
+
+.resizer:hover::after,
+.resizer:focus-visible::after,
+.resizer.is-active::after {
+  opacity: 0.8;
+  height: 48px;
+}
+
+.is-resizing,
+.is-resizing * {
+  cursor: col-resize !important;
+  user-select: none;
+}
+
+:root[data-present] .resizer {
+  display: none;
+}
+
+@media (max-width: 760px), (max-width: 900px) and (min-height: 600px) {
+  .resizer {
+    display: none;
+  }
+}

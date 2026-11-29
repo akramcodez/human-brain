@@ -1,0 +1,48 @@
+.presenter-ring {
+  position: fixed;
+  top: -22px;
+  left: -22px;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  pointer-events: none;
+}
+
+:root[data-present] {
+  --rail-w: 340px;
+  --sheet-w: 450px;
+}
+
+:root[data-present] :is(.rail__scroll, .sheet__scroll, .stage__marks, .plate-caption) > *,
+:root[data-present] .toast {
+  zoom: 1.25;
+}
+
+:root[data-present] .stage-label {
+  font-size: 15px;
+}
+
+:root[data-present] .stage-label.is-static {
+  font-size: 21px;
+}
+
+:root[data-present]
+  :is(.inspector, .stage-card, .neuron-panel):not(:hover, :focus-within)
+  > :not(header, h2, .stage-card__kicker) {
+  display: none;
+}
+
+@media (max-width: 760px), (max-width: 900px) and (min-height: 600px) {
+  :root[data-present] {
+    --rail-w: 0px;
+    --sheet-w: 0px;
+  }
+
+  :root[data-present] :is(.rail__scroll, .sheet__scroll, .stage__marks, .plate-caption) > *,
+  :root[data-present] .toast {
+    zoom: 1;
+  }
+}

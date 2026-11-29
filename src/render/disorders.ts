@@ -500,7 +500,7 @@ export function installDisorders(engine: Engine, brain: Brain, fibres: Fibres | 
     {
       update(dt) {
         const on = mode.peek() === 'disorders';
-        const k = 1 - Math.pow(2, -dt / 0.15);
+        const k = 1 - Math.pow(2, -dt / (on ? 0.15 : 0.06));
         opacity += ((on ? 1 : 0) - opacity) * k;
         strokeMat.uniforms.uOpacity!.value = opacity;
         tangleMat.uniforms.uOpacity!.value = opacity;

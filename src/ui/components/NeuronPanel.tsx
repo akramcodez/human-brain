@@ -17,6 +17,7 @@ import { DRUGS, PHASE_LABELS, type Drug } from '../../sim/hh';
 import { POST, TRANSMITTERS, TRANSMITTER_INFO, type Transmitter } from '../../sim/synapse';
 import type { Trace } from '../../sim/neuron-sim';
 import './NeuronPanel.css';
+import { Select } from './Select';
 
 const DRUG_LABELS: Record<Drug, string> = {
   none: 'No drug',
@@ -124,7 +125,7 @@ export function NeuronPanel() {
   const info = TRANSMITTER_INFO[tx];
   const hot = tempC.value > 20;
   return (
-    <aside class="neuron-panel glass" aria-label="Neuron model">
+    <section class="neuron-panel" aria-label="Neuron model">
       <p class="stage-card__kicker">Hodgkin-Huxley model</p>
       <h2 class="np-phase" aria-live="polite">
         {PHASE_LABELS[r.phase]}
@@ -241,36 +242,26 @@ export function NeuronPanel() {
           />
           <span>Show gates (m, h, n)</span>
         </label>
-        <label class="np-row">
+        <div class="np-row">
           <span>Drug</span>
-          <select
-            class="select"
+          <Select
+            label="Drug"
             value={drug.value}
-            onChange={(e) => setDrug(e.currentTarget.value as Drug)}
-          >
-            {DRUGS.map((d) => (
-              <option key={d} value={d}>
-                {DRUG_LABELS[d]}
-              </option>
-            ))}
-          </select>
-        </label>
+            options={DRUGS.map((d) => ({ value: d, label: DRUG_LABELS[d] }))}
+            onChange={(d: Drug) => setDrug(d)}
+          />
+        </div>
         {scene === 'synapse' && (
           <>
-            <label class="np-row">
+            <div class="np-row">
               <span>Transmitter</span>
-              <select
-                class="select"
+              <Select
+                label="Transmitter"
                 value={tx}
-                onChange={(e) => setTransmitter(e.currentTarget.value as Transmitter)}
-              >
-                {TRANSMITTERS.map((t) => (
-                  <option key={t} value={t}>
-                    {TRANSMITTER_INFO[t].label}
-                  </option>
-                ))}
-              </select>
-            </label>
+                options={TRANSMITTERS.map((t) => ({ value: t, label: TRANSMITTER_INFO[t].label }))}
+                onChange={(t: Transmitter) => setTransmitter(t)}
+              />
+            </div>
             <label class="np-row">
               <span>Release p</span>
               <input
@@ -293,6 +284,6 @@ export function NeuronPanel() {
           </>
         )}
       </div>
-    </aside>
+    </section>
   );
 }

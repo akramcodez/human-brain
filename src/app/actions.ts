@@ -27,7 +27,10 @@ import {
   MODES,
   MODE_LABELS,
   announcement,
+  helpOpen,
+  THEME_NAMES,
   mode,
+  presenting,
   showLabels,
   theme,
   themeChoice,
@@ -58,7 +61,7 @@ export function toggleTheme(): void {
   const next = theme.value === 'paper' ? 'lab' : 'paper';
   themeChoice.value = next;
   writeStore(THEME_KEY, next);
-  announcement.value = next === 'paper' ? 'Paper theme' : 'Lab theme';
+  announcement.value = `${THEME_NAMES[next]} theme`;
 }
 
 let toastId = 0;
@@ -82,6 +85,15 @@ export async function shareLink(): Promise<void> {
   } catch {
     showToast('Could not copy the link');
   }
+}
+
+export function togglePresenter(): void {
+  presenting.value = !presenting.value;
+  announcement.value = presenting.value ? 'Presenter mode on' : 'Presenter mode off';
+}
+
+export function toggleHelp(open = !helpOpen.value): void {
+  helpOpen.value = open;
 }
 
 export function setView(next: AnatomyView): void {

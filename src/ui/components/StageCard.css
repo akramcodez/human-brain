@@ -1,40 +1,23 @@
 .stage-card {
-  position: absolute;
-  top: 96px;
-  right: var(--space-4);
-  z-index: 11;
-  width: 320px;
-  max-height: calc(100% - 200px);
-  overflow-y: auto;
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-card);
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .stage-card p {
   margin: 0 0 var(--space-2);
 }
 
-.stage-card__kicker {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-
 .stage-card__title {
   margin: 0 0 var(--space-1);
-  font-family: var(--font-hand);
-  font-size: 28px;
-  line-height: 1.05;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
 }
 
 .stage-card__time {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
-  color: var(--accent);
+  color: var(--ink-2);
 }
 
 .stage-card__time span,
@@ -43,15 +26,15 @@
 }
 
 .stage-card__note {
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-chip);
-  background: color-mix(in srgb, var(--marker) 45%, transparent);
+  padding: 2px 0 2px var(--space-3);
+  border-left: 1px solid var(--rule-strong);
   font-size: 13px;
 }
 
 .stage-card__steps {
-  margin: var(--space-3) 0 0;
-  padding: 0;
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
   list-style: none;
   font-size: 12px;
 }
@@ -71,24 +54,15 @@
 
 .stage-card__steps li.is-live {
   opacity: 1;
-  color: var(--accent);
+  color: var(--ink);
   font-weight: 600;
 }
 
 .stage-card__ms {
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 760px) {
-  .stage-card {
-    top: auto;
-    left: var(--space-3);
-    right: var(--space-3);
-    bottom: calc(96px + env(safe-area-inset-bottom));
-    width: auto;
-    max-height: 32vh;
-  }
-
+@media (max-width: 760px), (max-width: 900px) and (min-height: 600px) {
   .stage-card__steps {
     display: none;
   }

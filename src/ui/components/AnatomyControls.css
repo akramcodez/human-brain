@@ -1,11 +1,11 @@
 .seg {
-  height: 36px;
-  padding: 0 12px;
-  border: 1px solid transparent;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
   border-radius: var(--radius-pill);
   background: none;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 450;
   color: var(--ink-2);
   cursor: pointer;
   transition:
@@ -18,11 +18,35 @@
 }
 
 .seg[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
 .range {
-  width: 110px;
-  accent-color: var(--accent);
+  flex: 1 1 110px;
+  min-width: 90px;
+  height: 2px;
+  margin: 10px 0;
+  border-radius: 1px;
+  background: var(--rule-strong);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  -webkit-appearance: none;
+}
+
+.range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
 }

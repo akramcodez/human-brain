@@ -1,5 +1,90 @@
-@media (max-width: 760px) {
-  .capsule__group[aria-hidden='true'] {
+.sheet {
+  position: absolute;
+  top: calc(var(--edge) + env(safe-area-inset-top));
+  right: calc(var(--edge) + env(safe-area-inset-right));
+  bottom: var(--edge);
+  z-index: 10;
+  width: calc(var(--sheet-w) - var(--edge) - env(safe-area-inset-right));
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.sheet__scroll {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-5);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.sheet__handle {
+  display: none;
+}
+
+.sheet__scroll > * {
+  flex: none;
+}
+
+.sheet__scroll > .structure-list {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.stage-card__kicker {
+  margin: 0 0 var(--space-2);
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--ink-3);
+}
+
+@media (max-width: 760px), (max-width: 900px) and (min-height: 600px) {
+  .sheet {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: var(--controls-h);
+    width: auto;
+    --sheet-max: calc((100vh - var(--top-h) - var(--controls-h)) * 0.45);
+    max-height: var(--sheet-max);
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .sheet__handle {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-3);
+    cursor: pointer;
+  }
+
+  .sheet__handle svg {
+    width: 18px;
+    height: 18px;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .sheet.is-collapsed .sheet__handle svg {
+    transform: rotate(180deg);
+  }
+
+  .sheet__scroll {
+    max-height: calc(var(--sheet-max) - 22px);
+    padding: 0 calc(var(--space-4) + env(safe-area-inset-right)) var(--space-4)
+      calc(var(--space-4) + env(safe-area-inset-left));
+  }
+
+  .sheet.is-collapsed .sheet__scroll {
+    display: none;
+  }
+
+  .sheet.is-idle {
     display: none;
   }
 }

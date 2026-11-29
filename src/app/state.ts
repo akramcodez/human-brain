@@ -17,6 +17,7 @@ export const MODE_LABELS: Record<Mode, string> = {
 
 export type ThemeChoice = 'auto' | 'paper' | 'lab';
 export type Theme = 'paper' | 'lab';
+export const THEME_NAMES: Record<Theme, string> = { paper: 'Atlas', lab: 'Night' };
 
 export const mode = signal<Mode>('anatomy');
 export const themeChoice = signal<ThemeChoice>('auto');
@@ -139,3 +140,7 @@ export const lesions = signal<LesionMm[]>([]);
 export const lesionRadius = signal(8);
 export const lesionTool = signal(false);
 export const povOpen = signal(true);
+
+export const helpOpen = signal(false);
+export const presenting = signal(false);
+export const updateReady = signal(false);

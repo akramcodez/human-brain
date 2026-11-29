@@ -14,7 +14,7 @@
 | Tests | Vitest (unit), Playwright (e2e and screenshots) | |
 | Lint and format | ESLint (typescript-eslint), Prettier | |
 | Package manager | pnpm | |
-| Hosting | Any static host (Cloudflare Pages, Netlify, Vercel, or Wasmer Edge like the eye site) | See [Deployment](13-deployment.md) |
+| Hosting | Any static host (GitHub Pages, Cloudflare Pages, Netlify or Vercel) | See [Deployment](13-deployment.md) |
 
 **Why not React Three Fiber?** It is excellent, but the render loop here is custom (time-scaled simulation, signal packets, camera director), and the UI is a thin layer of panels. Plain three.js plus Preact keeps the hot path explicit and the bundle small. Revisit only if the UI grows large (decision log in [Risks and decisions](14-risks-decisions.md)).
 
@@ -95,7 +95,7 @@ human-brain/
       eeg.ts
     ui/
       tokens.css
-      components/        # Pill, Capsule, Slider, Chip, Card, ...
+      components/        # Rail, Sheet, PlateMarks, Slider, Chip, ...
       panels/            # StudyCard, Inspector, POV, Oscilloscope, Help, Search
       a11y/              # structure list mirror, live region
     content/
@@ -133,7 +133,7 @@ human-brain/
                    v                                                v
          render layer (three.js)                          UI layer (Preact)
          - reads signals once per frame                   - components subscribe
-         - owns tweens, camera, uniforms                  - cards, capsule, POV
+         - owns tweens, camera, uniforms                  - rail, sheet, POV
                    ^
                    |
           sim workers (HH, epilepsy field, ...)
@@ -156,7 +156,7 @@ type Mode = 'anatomy' | 'pathways' | 'neuron' | 'disorders' | 'activity';
 
 interface AppState {
   mode: Mode;
-  theme: 'paper' | 'lab' | 'auto';
+  theme: 'paper' | 'lab' | 'auto'; // shown as Atlas and Night
   quality: 'auto' | 'high' | 'low';
   showLabels: boolean;
   selection: StructureId | null;
@@ -354,7 +354,7 @@ Pathway scheduling is cheap and runs on the main thread.
 
 ## 12. Loading strategy
 
-1. HTML and critical CSS inline, app shell visible immediately (title, mode switcher skeleton, paper background).
+1. HTML and critical CSS inline, app shell visible immediately (wordmark, rail skeleton, plain background).
 2. `main.ts` (target under 120 KB gzip including three.js core parts used) loads, checks WebGL 2.
 3. Load `brain.glb` with a progress ring around the logo (stream progress from `fetch`).
 4. First frame: brain visible, Anatomy mode usable.

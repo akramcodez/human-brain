@@ -58,6 +58,8 @@ const POSES: Record<NeuronScene, CameraPose> = {
   synapse: { yaw: -0.25, pitch: 0.12, distance: 0.38, target: [0, 0.02, 0.015] },
 };
 
+const SUBJECT_ASPECT: Record<NeuronScene, number> = { neuron: 1.6, membrane: 1.6, synapse: 1.6 };
+
 const CENTER = new Vector3(0, 0, 0.015);
 const TEX = 256;
 const AXON_R = 0.0017;
@@ -420,7 +422,10 @@ export function installNeuron(engine: Engine, brain: Brain) {
     effect(() => {
       if (mode.value !== 'neuron') {
         wantShown = 0;
-        if (entered) for (const p of parts) p.target.glow = 0;
+        if (entered) {
+          for (const p of parts) p.target.glow = 0;
+          engine.director.setSubjectAspect();
+        }
         entered = false;
         return;
       }
@@ -439,6 +444,7 @@ export function installNeuron(engine: Engine, brain: Brain) {
         const reveal = () => {
           for (const p of parts) p.target.visible = 0;
           wantShown = 1;
+          engine.director.setSubjectAspect(SUBJECT_ASPECT[neuronScene.peek()]);
           engine.director.glideTo(POSES[neuronScene.peek()]);
         };
         if (gyrus && !engine.director.reducedMotion) {
@@ -457,7 +463,10 @@ export function installNeuron(engine: Engine, brain: Brain) {
     effect(() => {
       const scene = neuronScene.value;
       if (mode.value === 'neuron' && wantShown)
-        untracked(() => engine.director.glideTo(POSES[scene]));
+        untracked(() => {
+          engine.director.setSubjectAspect(SUBJECT_ASPECT[scene]);
+          engine.director.glideTo(POSES[scene]);
+        });
     }),
   );
 
@@ -465,12 +474,25 @@ export function installNeuron(engine: Engine, brain: Brain) {
   const removeLayer = engine.addLayer(
     {
       update(dt, time) {
-        const k = 1 - Math.pow(2, -dt / (engine.director.reducedMotion ? 0.0001 : 0.15));
-        shown += (wantShown - shown) * k;
-        if (Math.abs(shown - wantShown) < 0.002) shown = wantShown;
-        root.visible = shown > 0.002;
+        const reduced = engine.director.reducedMotion;
+        const k = 1 - Math.pow(2, -dt / (reduced ? 0.0001 : 0.15));
+        if (wantShown) {
+          // The brain and the cell are both opaque, so the cell waits for the brain to dissolve.
+          let brainShown = 0;
+          for (const p of parts) brainShown = Math.max(brainShown, p.state.visible);
+          if (brainShown < 0.08 || reduced) shown += (1 - shown) * k;
+        } else if (shown > 0) {
+          shown -= dt / (reduced ? 0.0001 : 0.28);
+          if (shown < 0.02) shown = 0;
+          for (const p of parts) {
+            p.state.visible = 0;
+            p.mesh.visible = false;
+          }
+        }
+        if (shown > 0.998) shown = 1;
+        root.visible = shown > 0;
         if (!root.visible) return;
-        root.scale.setScalar(0.6 + 0.4 * shown);
+        root.scale.setScalar(0.3 + 0.7 * shown);
         const scene = neuronScene.peek();
         for (const name of Object.keys(groups) as NeuronScene[]) {
           const target = name === scene ? 1 : 0;

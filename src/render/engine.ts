@@ -17,7 +17,6 @@ import {
 import type { Intersection, Object3D, Plane, Texture, Vector3 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
-  BloomEffect,
   EffectComposer,
   EffectPass,
   NoiseEffect,
@@ -26,15 +25,17 @@ import {
   SMAAEffect,
   ToneMappingEffect,
   ToneMappingMode,
-  VignetteEffect,
   BlendFunction,
 } from 'postprocessing';
 import { N8AOPostPass } from 'n8ao';
 import type { Theme } from '../app/state';
 import { Brain } from './brain';
 import type { Part } from './brain';
+import type { SectionCaps } from './caps';
 import { Director } from './director';
 import { ACCENT } from './palette';
+import { QUALITY_KEY } from '../app/quality';
+import { readStore } from '../app/storage';
 
 export type Quality = 'low' | 'medium' | 'high';
 
@@ -49,18 +50,20 @@ const LIGHTS: Record<
   { env: number; key: number; rim: number; rimColor: string; fill: number; hemi: number }
 > = {
   paper: { env: 0.6, key: 2.2, rim: 1.6, rimColor: '#cfe3ff', fill: 0.5, hemi: 0.35 },
-  lab: { env: 0.25, key: 1.2, rim: 2.4, rimColor: '#8fb0ff', fill: 0.35, hemi: 0.2 },
+  lab: { env: 0.3, key: 1.3, rim: 1.3, rimColor: '#8fb0ff', fill: 0.4, hemi: 0.22 },
 };
 
-const POST: Record<Theme, { bloom: number; ao: number; vignette: number; grain: number }> = {
-  paper: { bloom: 0.25, ao: 0.6, vignette: 0.15, grain: 0.02 },
-  lab: { bloom: 0.9, ao: 0.4, vignette: 0.35, grain: 0.03 },
+const POST: Record<Theme, { ao: number; grain: number }> = {
+  paper: { ao: 0.6, grain: 0 },
+  lab: { ao: 0.4, grain: 0 },
 };
 
 export function detectQuality(): Quality {
   const params = new URLSearchParams(window.location.search);
   const forced = params.get('q');
   if (forced === 'low' || forced === 'medium' || forced === 'high') return forced;
+  const stored = readStore(QUALITY_KEY);
+  if (stored === 'low' || stored === 'high') return stored;
   const cores = navigator.hardwareConcurrency || 4;
   const mobile = window.matchMedia('(pointer: coarse)').matches;
   if (mobile) return cores >= 8 ? 'medium' : 'low';
@@ -91,8 +94,6 @@ export class Engine {
   theme: Theme = 'paper';
   private composer: EffectComposer;
   private aoPass: N8AOPostPass | null = null;
-  private bloom: BloomEffect;
-  private vignette: VignetteEffect;
   private noise: NoiseEffect;
   private outline: OutlineEffect;
   private hemi = new HemisphereLight('#fff6ec', '#c9b9a8', 0.35);
@@ -107,14 +108,19 @@ export class Engine {
   private last = 0;
   private elapsed = 0;
   private slowFrames = 0;
+  private explicitQuality: boolean;
   private resizeObserver: ResizeObserver;
   private reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   onFrame: ((dt: number) => void) | null = null;
   clipPlane: Plane | null = null;
+  caps: SectionCaps | null = null;
 
   constructor(canvas: HTMLCanvasElement, quality: Quality = detectQuality()) {
     this.canvas = canvas;
     this.quality = quality;
+    const stored = readStore(QUALITY_KEY);
+    this.explicitQuality =
+      new URLSearchParams(window.location.search).has('q') || stored === 'low' || stored === 'high';
     this.renderer = new WebGLRenderer({
       canvas,
       alpha: true,
@@ -145,8 +151,8 @@ export class Engine {
         map: shadowTexture(),
         transparent: true,
         depthWrite: false,
-        color: '#2b2118',
-        opacity: 0.35,
+        color: '#000000',
+        opacity: 0.16,
       }),
     );
     this.shadow.rotation.x = -Math.PI / 2;
@@ -158,7 +164,10 @@ export class Engine {
     this.director = new Director(canvas, Math.max(1, w) / Math.max(1, h));
     this.director.reducedMotion = this.reducedMotionQuery.matches;
 
-    this.composer = new EffectComposer(this.renderer, { frameBufferType: HalfFloatType });
+    this.composer = new EffectComposer(this.renderer, {
+      frameBufferType: HalfFloatType,
+      stencilBuffer: true,
+    });
     this.composer.addPass(new RenderPass(this.scene, this.director.camera));
     if (quality !== 'low') {
       this.aoPass = new N8AOPostPass(this.scene, this.director.camera, w, h);
@@ -170,12 +179,6 @@ export class Engine {
       this.aoPass.setQualityMode(quality === 'high' ? 'Medium' : 'Low');
       this.composer.addPass(this.aoPass);
     }
-    this.bloom = new BloomEffect({
-      luminanceThreshold: 0.8,
-      luminanceSmoothing: 0.2,
-      mipmapBlur: true,
-      intensity: 0.25,
-    });
     this.outline = new OutlineEffect(this.scene, this.director.camera, {
       blendFunction: BlendFunction.SCREEN,
       edgeStrength: 3,
@@ -184,18 +187,18 @@ export class Engine {
       xRay: false,
       multisampling: 0,
     });
-    this.vignette = new VignetteEffect({ darkness: 0.15, offset: 0.35 });
     this.noise = new NoiseEffect({ blendFunction: BlendFunction.OVERLAY, premultiply: false });
     this.noise.blendMode.opacity.value = 0.02;
-    const tone = new ToneMappingEffect({ mode: ToneMappingMode.AGX });
+    const tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
     const effects =
-      quality === 'low'
-        ? [this.outline, tone, this.vignette]
-        : [this.bloom, this.outline, tone, new SMAAEffect(), this.vignette, this.noise];
+      quality === 'low' ? [this.outline, tone] : [this.outline, tone, new SMAAEffect(), this.noise];
     this.composer.addPass(new EffectPass(this.director.camera, ...effects));
 
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(canvas.parentElement ?? canvas);
+    for (const panel of document.querySelectorAll('.rail, .sheet')) {
+      this.resizeObserver.observe(panel);
+    }
     this.reducedMotionQuery.addEventListener('change', this.onReducedMotion);
     document.addEventListener('visibilitychange', this.onVisibility);
     this.resize();
@@ -231,10 +234,8 @@ export class Engine {
     this.rim.color.set(l.rimColor);
     this.fill.intensity = l.fill;
     this.hemi.intensity = l.hemi;
-    this.shadow.material.opacity = theme === 'lab' ? 0.55 : 0.35;
-    this.shadow.material.color.set(theme === 'lab' ? '#000000' : '#2b2118');
-    this.bloom.intensity = p.bloom;
-    this.vignette.darkness = p.vignette;
+    this.shadow.material.opacity = theme === 'lab' ? 0.4 : 0.16;
+    this.shadow.material.color.set('#000000');
     this.noise.blendMode.opacity.value = p.grain;
     if (this.aoPass) this.aoPass.configuration.intensity = p.ao * 3.5;
     const accent = new Color(ACCENT[theme]).getHex();
@@ -287,12 +288,17 @@ export class Engine {
     return !hit || owners.some((p) => p.mesh === hit.object);
   }
 
-  private firstHit(): Intersection | undefined {
+  private firstHit(): Pick<Intersection, 'object' | 'point' | 'distance'> | undefined {
     if (!this.brain) return undefined;
     const plane = this.clipPlane;
     this.raycaster.firstHitOnly = !plane;
     const hits = this.raycaster.intersectObjects(this.brain.pickable, false);
-    return plane ? hits.find((h) => plane.distanceToPoint(h.point) >= 0) : hits[0];
+    const surface = plane ? hits.find((h) => plane.distanceToPoint(h.point) >= 0) : hits[0];
+    const cap = this.caps?.hit(this.raycaster.ray, this.raycaster.far);
+    if (cap && (!surface || cap.distance <= surface.distance)) {
+      return { object: cap.part.mesh, point: cap.point, distance: cap.distance };
+    }
+    return surface;
   }
 
   start(): void {
@@ -300,7 +306,8 @@ export class Engine {
     this.last = performance.now();
     const tick = (now: number) => {
       this.frameId = requestAnimationFrame(tick);
-      const dt = Math.min(0.05, (now - this.last) / 1000);
+      const raw = (now - this.last) / 1000;
+      const dt = Math.min(0.05, raw);
       this.last = now;
       this.elapsed += dt;
       this.director.update(dt);
@@ -308,7 +315,7 @@ export class Engine {
       for (const layer of this.layers) layer.update(dt, this.elapsed);
       this.onFrame?.(dt);
       this.composer.render(dt);
-      this.adapt(dt);
+      this.adapt(raw);
     };
     this.frameId = requestAnimationFrame(tick);
   }
@@ -336,9 +343,10 @@ export class Engine {
   }
 
   private adapt(dt: number): void {
-    if (this.quality === 'low') return;
+    if (this.quality === 'low' || this.explicitQuality) return;
+    if (dt > 0.25 || document.hidden || !document.hasFocus()) return;
     this.slowFrames = dt > 1 / 35 ? this.slowFrames + 1 : Math.max(0, this.slowFrames - 2);
-    if (this.slowFrames > 90) {
+    if (this.slowFrames > 120) {
       this.slowFrames = 0;
       this.quality = this.quality === 'high' ? 'medium' : 'low';
       this.applyPixelRatio();
@@ -356,7 +364,18 @@ export class Engine {
     const h = Math.max(1, host.clientHeight);
     this.renderer.setSize(w, h, false);
     this.composer.setSize(w, h, false);
-    this.director.setAspect(w / h);
+    const css = getComputedStyle(document.documentElement);
+    const left = Math.min(w / 2, parseFloat(css.getPropertyValue('--rail-w')) || 0);
+    const right = Math.min(w / 2, parseFloat(css.getPropertyValue('--sheet-w')) || 0);
+    let bottom = 0;
+    const sheet = document.querySelector('.sheet');
+    if (!right && sheet) {
+      const box = sheet.getBoundingClientRect();
+      if (box.height > 0) {
+        bottom = Math.min(h * 0.6, Math.max(0, host.getBoundingClientRect().bottom - box.top));
+      }
+    }
+    this.director.setViewport(w, h, { left, right, top: 0, bottom });
   }
 
   private onReducedMotion = (e: MediaQueryListEvent) => {

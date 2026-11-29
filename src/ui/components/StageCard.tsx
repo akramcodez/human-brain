@@ -10,7 +10,7 @@ export function StageCard() {
   const stage = event ? def.stages.find((st) => st.id === event.stage) : undefined;
   const now = simTime.value;
   return (
-    <aside class="stage-card glass" aria-live="polite" aria-label={`${def.name} pathway`}>
+    <section class="stage-card" aria-live="polite" aria-label={`${def.name} pathway`}>
       <p class="stage-card__kicker">{def.name}</p>
       {stage && event && now > 0 ? (
         <>
@@ -40,6 +40,6 @@ export function StageCard() {
           </li>
         ))}
       </ol>
-    </aside>
+    </section>
   );
 }

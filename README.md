@@ -1,44 +1,60 @@
-# How Human Brain Works
+# Neuroscope
 
-An interactive 3D brain you can take apart, light up and break on purpose, so you understand how it actually works.
+A 3D atlas of the human brain. Take it apart, slice it, watch signals travel through it and see what happens when part of it fails.
 
-Working title. It is the sister project of [How Human Eye Works](https://human-eye.wasmer.app/) and follows the same idea: a beautiful, physically grounded 3D model in the middle of the screen, a small number of modes along the top, live controls along the bottom, and a study card that explains what you are looking at with real numbers.
+The interface stays out of the way: a quiet rail of modes and controls on the left, the brain in the middle with an orientation compass and a true scale bar, and the reading text on the right. Every label, number and timing is drawn from published sources.
 
-> Status: planning. There is no application code yet. Everything needed to build it is in [`docs/`](docs/README.md).
-
-## What you will be able to do
+## Modes
 
 | Mode | What it shows |
 | --- | --- |
-| **Anatomy** | A realistic 3D brain. Peel the cortex, split the hemispheres, slice it anywhere and see real grey and white matter at the cut. Click any structure to learn what it does. |
-| **Pathways** | The connections. Pick an action ("see", "move your hand", "hear", "remember", "feel fear", "want a reward", "knee-jerk reflex") and watch the signal travel along real fibre tracts with real timing. |
-| **Neuron** | Zoom into one neuron. Drive it with a stimulus and watch a live Hodgkin-Huxley simulation: ion channels open, the spike races down a myelinated axon, a synapse releases transmitter. |
-| **Disorders** | Stroke, Parkinson's, Alzheimer's, epilepsy and multiple sclerosis, each tied to the anatomy and pathways above. Place a lesion anywhere and the **Through their brain** panel shows the result: a visual field cut, a weak hand, broken speech. |
-| **Activity** (stretch) | The brain at work: tasks light up the regions they use, and sleep stages show their EEG rhythms. |
+| **Anatomy** | A realistic brain built from BodyParts3D meshes. Show the lobes, look through the cortex at the deep structures, part the hemispheres, or cut a section in any plane and see solid tissue at the cut. Click any structure, or browse the index, to read what it does and what it connects to. |
+| **Pathways** | Pick an action, such as seeing a flash or moving a hand, and watch the signal travel along real fibre tracts with real timing, step by step. |
+| **Neuron** | One pyramidal neuron driven by a live Hodgkin-Huxley simulation. Set the stimulus, pulse and temperature, toggle the myelin sheath, add a drug, and zoom from the cell to the membrane and the synapse. |
+| **Disorders** | Stroke, Parkinson's, Alzheimer's, epilepsy, multiple sclerosis and free lesions, each tied to the anatomy and pathways and to what changes for the person. |
+
+Keys `1` to `4` switch modes, `/` opens the index, and `?` lists every shortcut. The Atlas and Night themes, labels, presenter mode and a shareable link are in the rail.
+
+## Run it
+
+Requires Node 22 or later.
+
+```bash
+corepack pnpm install
+```
+
+```bash
+corepack pnpm dev
+```
+
+```bash
+corepack pnpm check
+```
+
+`check` runs types, lint, format, unit tests, the production build and the size budget. End to end tests run with `corepack pnpm test:e2e`.
+
+## Stack
+
+Vite, strict TypeScript, Preact with signals, three.js with three-mesh-bvh and postprocessing, and a service worker for offline use. Static hosting, no server.
 
 ## Documentation
 
-Start with [`docs/README.md`](docs/README.md). The short version:
+Design and science notes live in [`docs/`](docs/README.md):
 
-1. [Vision](docs/01-vision.md): who it is for and what "great" means
-2. [Reference study](docs/02-reference-study.md): a teardown of the eye site and what to copy
-3. [Product spec](docs/03-product-spec.md): every mode, control and acceptance criterion
-4. [Science content](docs/04-science-content.md): anatomy, pathways, numbers and sources
-5. [Visual design](docs/05-visual-design.md): art direction, shaders, lighting, motion, UI
-6. [Architecture](docs/06-architecture.md): stack, modules, state, data formats
-7. [3D asset pipeline](docs/07-3d-asset-pipeline.md): where the brain and its fibres come from, and licences
-8. [Simulation models](docs/08-simulation-models.md): the maths that makes it "work"
-9. [Interaction and UX](docs/09-interaction-ux.md)
-10. [Performance and accessibility](docs/10-performance-accessibility.md)
-11. [Roadmap](docs/11-roadmap.md): milestones and task breakdown
-12. [Testing and QA](docs/12-testing-qa.md)
-13. [Deployment](docs/13-deployment.md)
-14. [Risks and decisions](docs/14-risks-decisions.md)
+1. [Vision](docs/01-vision.md)
+2. [Product spec](docs/03-product-spec.md)
+3. [Science content](docs/04-science-content.md): anatomy, pathways, numbers and sources
+4. [Visual design](docs/05-visual-design.md)
+5. [Architecture](docs/06-architecture.md)
+6. [3D asset pipeline](docs/07-3d-asset-pipeline.md)
+7. [Simulation models](docs/08-simulation-models.md)
+8. [Interaction and UX](docs/09-interaction-ux.md)
+9. [Performance and accessibility](docs/10-performance-accessibility.md)
+10. [Roadmap](docs/11-roadmap.md)
+11. [Testing and QA](docs/12-testing-qa.md)
+12. [Deployment](docs/13-deployment.md)
+13. [Risks and decisions](docs/14-risks-decisions.md)
 
-## Planned stack
+## Licence
 
-Vite, TypeScript, three.js (WebGL 2), Preact with signals for the interface, Web Workers for the simulations, glTF with Meshopt and KTX2 compression for assets. Static hosting. See [Architecture](docs/06-architecture.md).
-
-## Licensing note
-
-The brain geometry and fibre data come from open scientific datasets, some under CC BY-SA 4.0. Those terms apply to the processed asset files. See [3D asset pipeline](docs/07-3d-asset-pipeline.md#licences) before shipping anything.
+Code is MIT, see [LICENSE](LICENSE). The brain geometry (BodyParts3D, CC BY-SA 2.1 JP) and fibre tracts (HCP1065, CC BY-SA 4.0) keep their own licences, which apply to the processed asset files. See [CREDITS.md](CREDITS.md).

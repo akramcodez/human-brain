@@ -5,44 +5,45 @@ Every mode, control, panel and acceptance criterion. Science details live in [Sc
 ## 1. Screen layout
 
 ```
-+--------------------------------------------------------------------------+
-|  How Human Brain Works        [ Anatomy | Pathways | Neuron | Disorders ] |  top bar
-|                                                          (theme) (help)  |
-|                                                                          |
-|   +-----------+                                         +-------------+  |
-|   | Study     |                                         | Inspector   |  |
-|   | card      |          3D VIEWPORT                    | card        |  |
-|   | (left)    |          (full bleed behind UI)         | (right,     |  |
-|   |           |                                         |  on select) |  |
-|   +-----------+                                         +-------------+  |
-|                                                          +-----------+   |
-|                                                          | POV panel |   |
-|                                                          +-----------+   |
-|          [ control capsule for the current mode ............ ]           |  bottom
-+--------------------------------------------------------------------------+
++------------------+-------------------------------------------+---------------+
+| Neuroscope       |                                           | Specimen      |
+| a 3D atlas ...   |                                           | sheet         |
+|                  |                                           | (docked,      |
+| 01 Anatomy  -    |              3D VIEWPORT                  |  on select    |
+| 02 Pathways      |        (no chrome over the model)         |  or per mode) |
+| 03 Neuron        |                                           |               |
+| 04 Disorders     |                                           |               |
+|                  |                                           |               |
+| CONTROLS         |  Plate 1. Anatomy, coronal     S   10 mm  |               |
+| (current mode)   |  section                      A+P  |---|  |               |
+|                  |                                I          |               |
+| tools            |                                           |               |
++------------------+-------------------------------------------+---------------+
+  rail                stage with plate marks                     sheet
 ```
 
-- The canvas fills the window. All UI floats on top as glass panels.
-- On screens narrower than 760 px: the study card becomes a bottom sheet (collapsed to a handle), the inspector becomes a sheet that slides up on selection, the POV panel becomes a toggleable full-width sheet, and the capsule scrolls horizontally. See [Interaction and UX](09-interaction-ux.md#mobile).
+- The window is split like an anatomical plate: a rail on the left, the stage in the middle, and a docked sheet on the right that opens when there is something to explain. The canvas only fills the stage, so no panel ever covers the model.
+- The stage carries plate marks: a serif figure caption (mode, view and plane), an orientation marker (superior, inferior, anterior, posterior, left, right) that turns with the camera, and a scale bar computed from the camera distance.
+- On screens narrower than 760 px: the rail becomes a top header with a scrolling mode list, the controls move to a bar along the bottom, and the sheet becomes a bottom sheet. See [Interaction and UX](09-interaction-ux.md#mobile).
 
 ## 2. Global controls
 
 | Control | Where | Behaviour |
 | --- | --- | --- |
-| Mode switcher | Top centre pill | Switches mode with a camera glide and a crossfade of visible parts (600 ms). Keyboard `1` to `5`. |
-| Theme toggle | Top right | Paper (light) and Lab (dark). Default follows the OS. |
-| Labels toggle | Capsule, all modes | Shows or hides callout labels. Key `L`. |
-| Reset view | Capsule, all modes | Glides to the mode's default camera. Key `R` or double-click empty space. |
-| Help | Top right | Opens a short overlay with gestures and shortcuts. Key `?`. |
-| Share | Top right | Copies a deep link of the current state (URL hash). |
+| Mode list | Left rail, numbered | Switches mode with a camera glide and a crossfade of visible parts (600 ms). Keyboard `1` to `5`. |
+| Theme toggle | Rail tools | Atlas (light) and Night (dark). Default follows the OS. |
+| Labels toggle | Rail tools | Shows or hides callout labels. Key `L`. |
+| Reset view | Rail controls, all modes | Glides to the mode's default camera. Key `R` or double-click empty space. |
+| Help | Rail tools | Opens a short overlay with gestures and shortcuts. Key `?`. |
+| Share | Rail tools | Copies a deep link of the current state (URL hash). |
 | Quality | Inside help overlay | Auto (default), High, Low. |
-| Search | Key `/` or top right icon | Fuzzy search over structures, pathways and disorders, jumps there. |
+| Search | Key `/` or the structure list | Fuzzy search over structures, pathways and disorders, jumps there. |
 
 ## 3. Mode: Anatomy
 
 **Goal:** know where every major structure is, what it looks like and what it does.
 
-### 3.1 Views (segmented control in capsule)
+### 3.1 Views (segmented control in the rail)
 
 | View | What is visible |
 | --- | --- |
@@ -69,7 +70,7 @@ Every mode, control, panel and acceptance criterion. Science details live in [Sc
 
 ### 3.4 Study card (Anatomy)
 
-Changes with view and selection. Example for the hippocampus: a mini diagram of the trisynaptic loop, the fact "Patient H.M. lost the ability to form new declarative memories after both hippocampi were removed in 1953", and an exam trap "The hippocampus forms new memories; long-term storage is distributed across the cortex."
+Changes with view and selection. Example for the hippocampus: a mini diagram of the trisynaptic loop, the fact "Patient H.M. lost the ability to form new declarative memories after both hippocampi were removed in 1953", and a common mistake "The hippocampus forms new memories; long-term storage is distributed across the cortex."
 
 ### 3.5 Acceptance
 
@@ -81,7 +82,7 @@ Changes with view and selection. Example for the hippocampus: a mini diagram of 
 
 **Goal:** see how a signal flows through the brain for a real function, with realistic order and relative timing.
 
-### 4.1 Pathway picker (capsule)
+### 4.1 Pathway picker (rail)
 
 | Pathway | Route (simplified) |
 | --- | --- |
@@ -157,7 +158,7 @@ Changes with view and selection. Example for the hippocampus: a mini diagram of 
 
 **Goal:** connect a real condition to the anatomy and pathways it damages, and feel its effect.
 
-### 6.1 Presets (capsule)
+### 6.1 Presets (rail)
 
 | Preset | What happens in 3D | What the POV panel shows |
 | --- | --- | --- |
@@ -193,7 +194,7 @@ Changes with view and selection. Example for the hippocampus: a mini diagram of 
 
 ## 8. "Through their brain" POV panel
 
-A 2D canvas, 320 x 220 px on desktop, opened from the capsule. It is shared by Pathways and Disorders.
+A 2D canvas, 320 x 220 px on desktop, opened from the rail. It is shared by Pathways and Disorders.
 
 | Scene | Driven by | Rendering |
 | --- | --- | --- |

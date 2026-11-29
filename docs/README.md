@@ -1,11 +1,10 @@
 # Planning docs
 
-These documents are the full plan for **How Human Brain Works**. They are written so that someone who has never seen the reference site can build the app from them alone.
+These documents are the full plan for **Neuroscope**. They are written so that someone new to the project can build the app from them alone.
 
 | # | Doc | Read it when |
 | --- | --- | --- |
 | 01 | [Vision](01-vision.md) | You want the why, the audience and the quality bar |
-| 02 | [Reference study](02-reference-study.md) | You want to know exactly what makes the eye site feel premium |
 | 03 | [Product spec](03-product-spec.md) | You are building a feature and need its exact behaviour |
 | 04 | [Science content](04-science-content.md) | You are writing labels, cards, pathways or numbers |
 | 05 | [Visual design](05-visual-design.md) | You are touching colour, type, materials, shaders, light or motion |
@@ -38,5 +37,5 @@ These documents are the full plan for **How Human Brain Works**. They are writte
 | Pathway | An ordered list of structures and tracts that a signal travels through for one function, for example "vision". |
 | Mode | One of the top-level views: Anatomy, Pathways, Neuron, Disorders, Activity. |
 | Lesion | A user-placed or preset damaged volume used by the Disorders mode. |
-| Study card | The panel that explains the current view with a diagram, formula or fact and an exam trap. |
+| Study card | The panel that explains the current view with a diagram, formula or fact and a common mistake. |
 | POV panel | "Through their brain": a 2D simulation of what a person experiences given the current state. |

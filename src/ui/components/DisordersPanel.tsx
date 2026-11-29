@@ -46,6 +46,7 @@ import {
   type Territory,
 } from '../../sim/stroke';
 import { drawPov, type Ink } from '../pov';
+import { Select } from './Select';
 import { resetStroke, toggleSeizure } from '../../app/disorder-actions';
 import './NeuronPanel.css';
 import './DisordersPanel.css';
@@ -114,23 +115,18 @@ function StrokeSection() {
   const core = MAX_CORE * coreFraction(effectiveMinutes(t, treated));
   return (
     <>
-      <label class="np-row">
+      <div class="np-row">
         <span>Artery</span>
-        <select
-          class="select"
+        <Select
+          label="Artery"
           value={terr}
-          onChange={(e) => {
-            territory.value = e.currentTarget.value as Territory;
+          options={TERRITORIES.map((x) => ({ value: x, label: TERRITORY_LABELS[x] }))}
+          onChange={(x: Territory) => {
+            territory.value = x;
             resetStroke();
           }}
-        >
-          {TERRITORIES.map((x) => (
-            <option key={x} value={x}>
-              {TERRITORY_LABELS[x]}
-            </option>
-          ))}
-        </select>
-      </label>
+        />
+      </div>
       <label class="np-row">
         <span>Time</span>
         <input
@@ -265,20 +261,18 @@ function EpilepsySection() {
   const n = recruitedIds.value.length;
   return (
     <>
-      <label class="np-row">
+      <div class="np-row">
         <span>Focus</span>
-        <select
-          class="select"
+        <Select
+          label="Focus"
           value={focus.value}
-          onChange={(e) => (focus.value = e.currentTarget.value as Focus)}
-        >
-          {(Object.keys(FOCUS_LABELS) as Focus[]).map((f) => (
-            <option key={f} value={f}>
-              {FOCUS_LABELS[f]}
-            </option>
-          ))}
-        </select>
-      </label>
+          options={(Object.keys(FOCUS_LABELS) as Focus[]).map((f) => ({
+            value: f,
+            label: FOCUS_LABELS[f],
+          }))}
+          onChange={(f: Focus) => (focus.value = f)}
+        />
+      </div>
       <label class="np-row np-check">
         <input
           type="checkbox"
@@ -302,20 +296,18 @@ function MsSection() {
   const c = conduction(sev, warm.value);
   return (
     <>
-      <label class="np-row">
+      <div class="np-row">
         <span>Plaque in</span>
-        <select
-          class="select"
+        <Select
+          label="Plaque in"
           value={msTarget.value}
-          onChange={(e) => (msTarget.value = e.currentTarget.value as MsTarget)}
-        >
-          {(Object.keys(MS_TRACTS) as MsTarget[]).map((k) => (
-            <option key={k} value={k}>
-              {MS_TRACTS[k].label}
-            </option>
-          ))}
-        </select>
-      </label>
+          options={(Object.keys(MS_TRACTS) as MsTarget[]).map((k) => ({
+            value: k,
+            label: MS_TRACTS[k].label,
+          }))}
+          onChange={(k: MsTarget) => (msTarget.value = k)}
+        />
+      </div>
       <label class="np-row">
         <span>Damage</span>
         <input
@@ -435,7 +427,7 @@ export function DisordersPanel() {
   const scene = scenes[Math.min(tab, scenes.length - 1)];
   const status = dataStatus.value;
   return (
-    <aside class="neuron-panel disorders-panel glass" aria-label="Disorder model">
+    <section class="neuron-panel disorders-panel" aria-label="Disorder model">
       <p class="stage-card__kicker">{KICKERS[which]}</p>
       <div class="np-controls">
         <Section />
@@ -504,6 +496,6 @@ export function DisordersPanel() {
         Educational simulation. Not medical advice. If you think someone is having a stroke, call
         emergency services.
       </p>
-    </aside>
+    </section>
   );
 }

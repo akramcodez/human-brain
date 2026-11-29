@@ -73,4 +73,11 @@ describe('url hash', () => {
     expect(decodeHash('m=neuron')).toEqual({ mode: 'neuron' });
     expect(decodeHash('')).toEqual({});
   });
+
+  it('keeps presenter mode in shared links', () => {
+    const state: UrlState = { ...URL_DEFAULTS, present: true };
+    expect(encodeHash(state)).toContain('present=1');
+    expect(decodeHash(encodeHash(state)).present).toBe(true);
+    expect(encodeHash(URL_DEFAULTS)).not.toContain('present');
+  });
 });

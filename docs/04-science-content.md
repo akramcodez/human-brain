@@ -236,7 +236,7 @@ Muscle spindle stretch, Ia afferent (fastest sensory fibres, 70 to 120 m/s), one
 - Autoimmune demyelination in the central nervous system. Saltatory conduction fails, so signals slow or block.
 - Optic neuritis is a common first sign. Symptoms worsen with heat (Uhthoff's phenomenon), which the temperature slider in Neuron mode can demonstrate.
 
-## Exam traps (seed list)
+## Common mistakes (seed list)
 
 | Topic | Trap |
 | --- | --- |

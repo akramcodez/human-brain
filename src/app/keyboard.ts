@@ -9,10 +9,12 @@ import {
   setModeByIndex,
   toggleLabels,
   toggleList,
+  toggleHelp,
+  togglePresenter,
   toggleTheme,
 } from './actions';
 import { resetStroke, toggleSeizure, toggleStrokeClock } from './disorder-actions';
-import { disorder, lesionTool, listOpen, mode, selected } from './state';
+import { disorder, helpOpen, lesionTool, listOpen, mode, selected } from './state';
 
 function isTyping(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -24,6 +26,11 @@ export function handleKey(event: KeyboardEvent): boolean {
   if (isTyping(event.target)) return false;
 
   const key = event.key;
+  if (key === '?') {
+    toggleHelp();
+    return true;
+  }
+  if (helpOpen.value) return false;
   if (key === 'Escape') {
     if (listOpen.value) {
       toggleList(false);
@@ -97,6 +104,9 @@ export function handleKey(event: KeyboardEvent): boolean {
       return true;
     case 't':
       toggleTheme();
+      return true;
+    case 'p':
+      togglePresenter();
       return true;
     default:
       return false;

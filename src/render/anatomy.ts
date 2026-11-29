@@ -24,6 +24,7 @@ import {
 } from '../app/state';
 import { displayName } from '../content/structures';
 import type { Brain, Part } from './brain';
+import { SectionCaps } from './caps';
 import { PRESETS } from './director';
 import type { Engine } from './engine';
 import { setClipping } from './materials';
@@ -143,11 +144,25 @@ export function installAnatomy(engine: Engine, brain: Brain, canvas: HTMLCanvasE
   stops.push(removeOutline);
 
   let clipped = false;
+  let removeCaps: (() => void) | null = null;
   const setClipped = (on: boolean) => {
     if (on === clipped) return;
     clipped = on;
     for (const p of parts) setClipping(p.mesh.material, on ? [clip] : null);
     engine.clipPlane = on ? clip : null;
+    removeCaps?.();
+    removeCaps = null;
+    engine.caps = null;
+    if (!on) return;
+    const caps = new SectionCaps(brain, clip);
+    engine.caps = caps;
+    removeCaps = engine.addLayer(
+      {
+        update: () => caps.update(),
+        dispose: () => caps.dispose(),
+      },
+      caps.group,
+    );
   };
 
   const active = () => mode.value === 'anatomy';
@@ -196,6 +211,7 @@ export function installAnatomy(engine: Engine, brain: Brain, canvas: HTMLCanvasE
       if (!on) return;
       const frame = sliceFrame(brain, slicePlane.value, slicePos.value, leftSign);
       clip.setFromNormalAndCoplanarPoint(frame.normal, frame.point);
+      engine.caps?.place();
       outline.geometry.dispose();
       outline.geometry = outlineGeometry(brain, frame);
     }),
@@ -207,16 +223,23 @@ export function installAnatomy(engine: Engine, brain: Brain, canvas: HTMLCanvasE
       if (!active()) return;
       const v = view.value;
       const plane = slicePlane.value;
-      if (untracked(() => selected.value) && firstView) {
-        firstView = false;
-        return;
-      }
+      const keepFraming = untracked(() => selected.value) !== null && firstView;
       firstView = false;
       const d = engine.director;
       if (v === 'slice') {
-        if (plane === 'axial') d.preset('top');
-        else if (plane === 'coronal') d.preset('front');
-        else d.preset(leftSign < 0 ? 'lateral-l' : 'lateral-r');
+        const name =
+          plane === 'axial'
+            ? 'top'
+            : plane === 'coronal'
+              ? 'front'
+              : leftSign < 0
+                ? 'lateral-l'
+                : 'lateral-r';
+        const { yaw, pitch } = PRESETS[name];
+        if (keepFraming) d.glideTo({ yaw, pitch });
+        else d.preset(name);
+      } else if (keepFraming) {
+        return;
       } else if (v === 'split') {
         d.glideTo({ yaw: 0, pitch: 0.55, distance: 0.48, target: [...PRESETS.front.target] });
       } else {

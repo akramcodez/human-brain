@@ -1,5 +1,5 @@
 import { effect } from '@preact/signals';
-import { partIds, stageStatus, theme } from '../app/state';
+import { mode, partIds, presenting, stageStatus, theme, view } from '../app/state';
 import { installAnatomy } from './anatomy';
 import { installDisorders } from './disorders';
 import { Engine } from './engine';
@@ -7,16 +7,24 @@ import { Fibres } from './fibres';
 import { installLabels } from './labels';
 import { installNeuron } from './neuron';
 import { installPathways } from './pathways';
+import { installPlateMarks } from './platemarks';
 import { getStage, setStage } from './stage-ref';
 import type { Stage } from './stage-ref';
 
 export async function mountStage(
   canvas: HTMLCanvasElement,
   labelHost: HTMLElement,
+  marksHost: HTMLElement,
 ): Promise<Stage> {
   const engine = new Engine(canvas);
   const stops: Array<() => void> = [];
   stops.push(effect(() => engine.setTheme(theme.value)));
+  stops.push(
+    effect(() => {
+      const slicing = mode.value === 'anatomy' && view.value === 'slice';
+      engine.director.turntable = !presenting.value && !slicing;
+    }),
+  );
   engine.start();
 
   const stage: Stage = {
@@ -35,7 +43,9 @@ export async function mountStage(
     const anatomy = installAnatomy(engine, brain, canvas);
     const labels = installLabels(engine, brain, labelHost);
     const neuron = installNeuron(engine, brain);
+    const marks = installPlateMarks(engine, brain, marksHost);
     stops.unshift(
+      () => marks.dispose(),
       () => neuron.dispose(),
       () => labels.dispose(),
       () => anatomy.dispose(),

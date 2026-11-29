@@ -1,5 +1,5 @@
 {
-  "name": "human-brain",
+  "name": "neuroscope",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -25,10 +25,9 @@
     "assets:volume": "node --experimental-strip-types tools/volume/build-volume.ts"
   },
   "dependencies": {
-    "@fontsource/caveat": "^5.3.0",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
-    "@fontsource/patrick-hand": "^5.3.0",
-    "@fontsource/plus-jakarta-sans": "^5.3.0",
     "@preact/signals": "^2.11.4",
     "lucide-preact": "^1.78.0",
     "n8ao": "^2.1.0",

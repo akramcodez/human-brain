@@ -260,7 +260,7 @@ export class Fibres {
   }
 
   update(dt: number): void {
-    const k = 1 - Math.pow(2, -dt / 0.15);
+    const k = 1 - Math.pow(2, -dt / (this.targetOpacity ? 0.15 : 0.06));
     this.opacity += (this.targetOpacity - this.opacity) * k;
     if (Math.abs(this.opacity - this.targetOpacity) < 0.002) this.opacity = this.targetOpacity;
     this.root.visible = this.opacity > 0.001;

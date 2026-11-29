@@ -194,7 +194,7 @@ function speech(
   const shown = said.slice(0, Math.floor((t * 14) % (said.length + 30)));
   ctx.textAlign = 'left';
   ctx.fillStyle = c.ink;
-  ctx.font = '20px "Patrick Hand", system-ui, sans-serif';
+  ctx.font = '20px "Inter", system-ui, sans-serif';
   const y = wrap(ctx, `"${shown}"`, 14, 34, w - 28, 26);
   ctx.fillStyle = c.ink2;
   ctx.font = '12px system-ui, sans-serif';
@@ -213,7 +213,7 @@ function memory(
   ctx.fillStyle = c.ink2;
   ctx.fillText('Words to remember:', 12, 20);
   ctx.fillStyle = c.ink;
-  ctx.font = '16px "Patrick Hand", system-ui, sans-serif';
+  ctx.font = '16px "Inter", system-ui, sans-serif';
   ctx.fillText(WORDS.join(', '), 12, 40);
   const colW = (w - 24) / DELAYS.length;
   DELAYS.forEach((m, k) => {
@@ -222,7 +222,7 @@ function memory(
     ctx.fillStyle = c.ink2;
     ctx.font = '11px system-ui, sans-serif';
     ctx.fillText(`after ${m} min`, x, 66);
-    ctx.font = '15px "Patrick Hand", system-ui, sans-serif';
+    ctx.font = '15px "Inter", system-ui, sans-serif';
     WORDS.forEach((word, i) => {
       const kept = i < n;
       ctx.fillStyle = kept ? c.ink : c.ink2;
@@ -251,7 +251,7 @@ function neglect(ctx: CanvasRenderingContext2D, w: number, h: number, c: Ink) {
   ctx.stroke();
   ctx.globalAlpha = 1;
   ctx.fillStyle = c.ink;
-  ctx.font = '15px "Patrick Hand", system-ui, sans-serif';
+  ctx.font = '15px "Inter", system-ui, sans-serif';
   ctx.textAlign = 'center';
   for (let n = 1; n <= 12; n++) {
     const a = -Math.PI / 2 + ((n - 0.5) / 12) * Math.PI;

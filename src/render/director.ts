@@ -34,6 +34,9 @@ function wrapAngle(a: number): number {
   return Math.atan2(Math.sin(a), Math.cos(a));
 }
 
+/** Presets are framed for a landscape stage; narrower stages pull the camera back to keep the brain whole. */
+const FIT_ASPECT = 1.0;
+
 export class Director {
   readonly camera: PerspectiveCamera;
   private current: CameraPose;
@@ -48,6 +51,12 @@ export class Director {
   private readonly cleanup: Array<() => void> = [];
   reducedMotion = false;
   turntable = true;
+  private fit = 1;
+  private shift = { x: 0, y: 0 };
+  private frameGoal = { fit: 1, x: 0, y: 0 };
+  private size = { w: 1, h: 1 };
+  private region = { heightScale: 1, aspect: 1, x: 0, y: 0 };
+  private subject = FIT_ASPECT;
 
   constructor(element: HTMLElement, aspect: number) {
     this.element = element;
@@ -93,8 +102,57 @@ export class Director {
     this.spin = 0;
   }
 
-  setAspect(aspect: number): void {
-    this.camera.aspect = aspect;
+  setAspect(aspect: number, viewAspect = aspect): void {
+    this.setViewport(aspect, 1, { left: 0, right: 0, top: 0, bottom: 0 }, viewAspect);
+  }
+
+  /** Frames the model inside the part of the canvas that panels do not cover (insets in pixels). */
+  setViewport(
+    w: number,
+    h: number,
+    inset: { left: number; right: number; top: number; bottom: number },
+    viewAspect?: number,
+  ): void {
+    const visW = Math.max(1, w - inset.left - inset.right);
+    const visH = Math.max(1, h - inset.top - inset.bottom);
+    this.camera.aspect = w / h;
+    this.size = { w, h };
+    this.region = {
+      heightScale: h / visH,
+      aspect: viewAspect ?? visW / visH,
+      x: (inset.right - inset.left) / 2,
+      y: (inset.bottom - inset.top) / 2,
+    };
+    this.reframe();
+    const first = this.fit === 1 && this.shift.x === 0 && this.shift.y === 0;
+    if (first || this.reducedMotion) this.settleFrame(1);
+    this.applyShift();
+    this.apply();
+  }
+
+  /** Width over height of what is on stage, so wide subjects pull the camera back on narrow screens. */
+  setSubjectAspect(aspect = FIT_ASPECT): void {
+    this.subject = aspect;
+    this.reframe();
+  }
+
+  private reframe(): void {
+    const r = this.region;
+    this.frameGoal = { fit: r.heightScale * Math.max(1, this.subject / r.aspect), x: r.x, y: r.y };
+  }
+
+  private settleFrame(t: number): void {
+    const g = this.frameGoal;
+    this.fit += (g.fit - this.fit) * t;
+    this.shift.x += (g.x - this.shift.x) * t;
+    this.shift.y += (g.y - this.shift.y) * t;
+  }
+
+  private applyShift(): void {
+    const { w, h } = this.size;
+    const { x, y } = this.shift;
+    if (Math.abs(x) < 0.5 && Math.abs(y) < 0.5) this.camera.clearViewOffset();
+    else this.camera.setViewOffset(w, h, x, y, w, h);
     this.camera.updateProjectionMatrix();
   }
 
@@ -114,6 +172,12 @@ export class Director {
     for (let i = 0; i < 3; i++) {
       c.target[i] = this.reducedMotion ? g.target[i]! : damp(c.target[i]!, g.target[i]!, step);
     }
+    const f = this.frameGoal;
+    if (this.fit !== f.fit || this.shift.x !== f.x || this.shift.y !== f.y) {
+      this.settleFrame(this.reducedMotion ? 1 : 1 - Math.pow(2, -dt / 0.1));
+      if (Math.abs(this.fit - f.fit) < 1e-4) this.settleFrame(1);
+      this.applyShift();
+    }
     this.apply();
   }
 
@@ -122,7 +186,8 @@ export class Director {
   }
 
   private apply(): void {
-    const { yaw, pitch, distance, target } = this.current;
+    const { yaw, pitch, target } = this.current;
+    const distance = this.current.distance * this.fit;
     const cp = Math.cos(pitch);
     this.camera.position.set(
       target[0] + distance * Math.sin(yaw) * cp,

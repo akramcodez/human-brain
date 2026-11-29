@@ -1,4 +1,3 @@
-import { List } from 'lucide-preact';
 import { setView, toggleList } from '../../app/actions';
 import {
   HEMISPHERES,
@@ -26,7 +25,7 @@ export function AnatomyControls() {
   const current = view.value;
   return (
     <>
-      <div class="capsule__group" role="group" aria-label="View">
+      <div class="ctl-group" role="group" aria-label="View">
         {VIEWS.map((v) => (
           <button
             key={v}
@@ -40,7 +39,7 @@ export function AnatomyControls() {
         ))}
       </div>
       {current === 'slice' && (
-        <div class="capsule__group" role="group" aria-label="Slice plane">
+        <div class="ctl-group" role="group" aria-label="Slice plane">
           {PLANES.map((p) => (
             <button
               key={p}
@@ -64,9 +63,9 @@ export function AnatomyControls() {
           />
         </div>
       )}
-      <div class="capsule__group">
-        <label class="capsule__hint" for="explode-range">
-          explode
+      <div class="ctl-group">
+        <label class="ctl-label" for="explode-range">
+          Explode
         </label>
         <input
           id="explode-range"
@@ -79,7 +78,7 @@ export function AnatomyControls() {
           onInput={(e) => (explode.value = Number(e.currentTarget.value))}
         />
       </div>
-      <div class="capsule__group" role="group" aria-label="Hemisphere">
+      <div class="ctl-group" role="group" aria-label="Hemisphere">
         {HEMISPHERES.map((h) => (
           <button
             key={h}
@@ -93,17 +92,15 @@ export function AnatomyControls() {
           </button>
         ))}
       </div>
-      <div class="capsule__group">
+      <div class="ctl-group">
         <button
           type="button"
-          class="icon-button"
+          class="text-button"
           aria-pressed={listOpen.value}
           aria-keyshortcuts="/"
-          title="All structures (/)"
           onClick={() => toggleList()}
         >
-          <List aria-hidden="true" />
-          <span class="sr-only">All structures</span>
+          Index of structures <kbd>/</kbd>
         </button>
       </div>
     </>

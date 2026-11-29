@@ -65,6 +65,8 @@ export class Brain {
   private breath = 0;
   private pulse = 0;
   reducedMotion = false;
+  /** The first update jumps straight to the targets so nothing dissolves out on load. */
+  private settled = false;
 
   static async load(url: string): Promise<Brain> {
     const loader = new GLTFLoader();
@@ -136,7 +138,7 @@ export class Brain {
       const u = part.mesh.material.userData.uniforms;
       u.uSulcus.value.set(SULCUS_COLOR[theme]);
       u.uRim.value.set(part.state.glass > 0.01 ? GLASS_COLOR[theme] : RIM_COLOR[theme]);
-      u.uRimStrength.value = theme === 'lab' ? 0.75 : 0.3;
+      u.uRimStrength.value = theme === 'lab' ? 0.4 : 0.25;
       u.uCurvature.value = part.system === 'cortex' || part.system === 'cerebellum' ? 1 : 0.45;
       const cap =
         part.system === 'white_matter'
@@ -159,7 +161,8 @@ export class Brain {
   }
 
   update(dt: number, time: number): void {
-    const k = 1 - Math.pow(2, -dt / (this.reducedMotion ? 0.0001 : 0.12));
+    const k = this.settled ? 1 - Math.pow(2, -dt / (this.reducedMotion ? 0.0001 : 0.12)) : 1;
+    this.settled = true;
     for (const part of this.parts.values()) {
       const s = part.state;
       const t = part.target;

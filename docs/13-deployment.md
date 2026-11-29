@@ -25,7 +25,7 @@ Any static host works. Requirements:
 | Optional cross-origin isolation (`COOP: same-origin`, `COEP: require-corp`) | Enables SharedArrayBuffer for the worker ring buffer; the app works without it |
 | HTTPS and HTTP/2 or HTTP/3 | |
 
-Recommended: **Cloudflare Pages** (free, fast, preview deploys per branch, headers via `_headers`). Alternatives: Netlify, Vercel, GitHub Pages (no custom headers, so no cross-origin isolation), or Wasmer Edge, which hosts the eye site and keeps the series together.
+Recommended: **Cloudflare Pages** (free, fast, preview deploys per branch, headers via `_headers`). Alternatives: Netlify, Vercel, GitHub Pages (no custom headers, so no cross-origin isolation).
 
 Example `_headers`:
 
@@ -81,7 +81,7 @@ The asset pipeline (Blender, Python) does not run in CI on every PR: processed a
 ## 7. Social and SEO
 
 - Open Graph and Twitter card image: a Lab theme render of the "seeing" pathway, 1200 x 630.
-- `<title>`: "How Human Brain Works: an interactive 3D brain".
+- `<title>`: "Neuroscope: a 3D atlas of the human brain".
 - Description, canonical URL, `robots.txt`, a static text version of each structure and pathway for search engines (generated at build time from `content/` into `/learn/*.html` pages). These pages also serve the no-WebGL fallback.
 
 ## 8. Release checklist

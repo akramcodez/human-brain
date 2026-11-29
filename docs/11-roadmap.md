@@ -22,7 +22,7 @@ Total to launch: about 14 to 17 weeks.
 - [x] Vite + TypeScript strict + pnpm project; ESLint, Prettier, Vitest, Playwright set up
 - [x] Folder structure from [Architecture](06-architecture.md#2-folder-structure)
 - [x] Design tokens CSS and fonts (self-hosted, subset)
-- [x] App shell: top bar, mode switcher (non-functional), capsule, paper background with grid
+- [x] App shell: top bar, mode switcher (non-functional), control panel, plain background
 - [x] GitHub Actions: typecheck, lint, unit tests, build, size check
 - [x] Preview deploys per PR and production deploy from `main` (see [Deployment](13-deployment.md))
 - [x] `CREDITS.md` and licence files
@@ -39,12 +39,12 @@ This milestone decides whether the project looks premium. Do not rush it.
 - [x] Tissue material with curvature tint, wrap lighting, clearcoat, fresnel rim
 - [x] Glass material and the dissolve "peel" transition
 - [x] Post: SMAA, bloom, N8AO, vignette, grain
-- [x] Paper and Lab themes
+- [x] Atlas and Night themes
 - [x] Living detail: breathing, turntable, ventricle pulse
 - [x] Camera director with spring glides and presets
 - [x] Look test panel (`?look`): angles, both themes, material toggles. Reference screenshots not committed yet
 - [x] Quality tiers and adaptive quality
-- **Done when:** a 10 s screen recording of the brain turning in both themes is good enough to post. Reviewed side by side with the eye site.
+- **Done when:** a 10 s screen recording of the brain turning in both themes is good enough to post.
 
 ## M2. Anatomy mode
 
@@ -103,13 +103,13 @@ This milestone decides whether the project looks premium. Do not rush it.
 ## M6. Polish and launch
 
 - [ ] Signature moments pass (see [Visual design](05-visual-design.md#12-signature-moments))
-- [ ] Onboarding hints, help overlay, presenter mode, share links
+- [x] Onboarding hints, help overlay, presenter mode, share links
 - [ ] Mobile layout pass on real devices
 - [ ] Accessibility audit (axe, VoiceOver, NVDA, keyboard)
 - [ ] Performance pass on all three device tiers
 - [ ] Science review of every card, number and rule (external reviewer)
-- [ ] Credits panel, Open Graph image, meta tags
-- [ ] Service worker for offline after first load
+- [x] Credits panel, Open Graph image, meta tags (the image is a drawn card from `tools/offline/og.svg`, not a 3D render; `og:image` is relative until the deploy domain is set)
+- [x] Service worker for offline after first load (generated at build by `tools/offline/sw-plugin.ts`, with an update toast)
 - [ ] Launch video (30 s) and screenshots
 - **Done when:** all quality bar items in [Vision](01-vision.md#quality-bar) hold.
 

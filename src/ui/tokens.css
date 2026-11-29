@@ -1,30 +1,54 @@
+@property --rail-w {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --sheet-w {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+:root {
+  --edge: 12px;
+  --rail-w: clamp(184px, var(--rail-user, 248px), 32vw);
+  --sheet-w: clamp(264px, var(--sheet-user, 352px), 42vw);
+  --top-h: 0px;
+  --controls-h: 0px;
+  --stage-cx: calc(var(--rail-w) + (100vw - var(--rail-w) - var(--sheet-w)) / 2);
+  --stage-cy: calc(var(--top-h) + (100vh - var(--top-h) - var(--controls-h)) * 0.46);
+}
+
 :root,
 :root[data-theme='paper'] {
   color-scheme: light;
-  --bg: #f6f3eb;
-  --grid: rgba(29, 83, 148, 0.07);
-  --grid-major: rgba(29, 83, 148, 0.12);
-  --ink: #1f1d1a;
-  --ink-2: #5b574f;
-  --glass: rgba(255, 253, 248, 0.72);
-  --glass-solid: rgba(255, 253, 248, 0.95);
-  --glass-line: rgba(31, 29, 26, 0.08);
-  --accent: #1d5394;
-  --marker: #fde79e;
-  --good: #147a56;
-  --warn: #b46d04;
-  --bad: #bf3928;
-  --shadow: 0 10px 30px rgba(31, 29, 26, 0.1);
-  --page-bg:
-    linear-gradient(var(--grid-major) 1px, transparent 1px) 0 0 / 140px 140px,
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px) 0 0 / 140px 140px,
-    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px, var(--bg);
+  --bg: #f1f0ed;
+  --stage-top: #f5f4f1;
+  --stage-floor: #e3e1dc;
+  --stage-lift: rgba(255, 255, 255, 0.55);
+  --ink: #161616;
+  --ink-2: #5c5c5c;
+  --ink-3: #9a9a9a;
+  --rule: rgba(0, 0, 0, 0.07);
+  --rule-strong: rgba(0, 0, 0, 0.14);
+  --surface: #f6f6f4;
+  --surface-2: rgba(0, 0, 0, 0.045);
+  --glass: rgba(250, 250, 248, 0.62);
+  --glass-solid: #f6f6f4;
+  --glass-line: rgba(0, 0, 0, 0.08);
+  --glass-hi: rgba(255, 255, 255, 0.7);
+  --accent: #2f5bd3;
+  --accent-soft: rgba(47, 91, 211, 0.1);
+  --good: #1f7a55;
+  --warn: #a86a00;
+  --bad: #c0392b;
+  --shadow: none;
+  --page-bg: none;
 
-  --font-hand: 'Caveat', 'Patrick Hand', cursive;
-  --font-note: 'Patrick Hand', 'Caveat', cursive;
-  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-ui);
+  --font-mono: var(--font-ui);
 
   --space-1: 4px;
   --space-2: 8px;
@@ -34,10 +58,10 @@
   --space-6: 32px;
   --space-7: 48px;
 
-  --radius-card: 20px;
-  --radius-pill: 999px;
-  --radius-button: 12px;
-  --radius-chip: 10px;
+  --radius-card: 10px;
+  --radius-pill: 6px;
+  --radius-button: 8px;
+  --radius-chip: 6px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -46,35 +70,55 @@
   --dur-slow: 520ms;
   --dur-scene: 700ms;
 
-  --blur: blur(14px) saturate(1.2);
+  --blur: blur(24px) saturate(1.4);
 }
 
 :root[data-theme='lab'] {
   color-scheme: dark;
-  --bg: #0b1020;
-  --grid: rgba(140, 170, 255, 0.05);
-  --grid-major: rgba(140, 170, 255, 0.08);
-  --ink: #e8ecf6;
-  --ink-2: #a3acc2;
-  --glass: rgba(18, 24, 44, 0.62);
-  --glass-solid: rgba(18, 24, 44, 0.95);
-  --glass-line: rgba(255, 255, 255, 0.08);
-  --accent: #7fb2ff;
-  --marker: #5a4a12;
-  --good: #4fd1a1;
-  --warn: #f2b24a;
-  --bad: #ff7a66;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --page-bg:
-    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
-    radial-gradient(ellipse at center, #141b33 0%, #070a14 100%) fixed;
+  --bg: #111214;
+  --stage-top: #1a1b1f;
+  --stage-floor: #0b0b0d;
+  --stage-lift: rgba(120, 130, 160, 0.07);
+  --ink: #ececec;
+  --ink-2: #a0a0a0;
+  --ink-3: #686868;
+  --rule: rgba(255, 255, 255, 0.07);
+  --rule-strong: rgba(255, 255, 255, 0.16);
+  --surface: #0e0e0f;
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --glass: rgba(24, 24, 26, 0.55);
+  --glass-solid: #141415;
+  --glass-line: rgba(255, 255, 255, 0.09);
+  --glass-hi: rgba(255, 255, 255, 0.05);
+  --accent: #7ea2ff;
+  --accent-soft: rgba(126, 162, 255, 0.14);
+  --good: #5fcf9f;
+  --warn: #e8b04f;
+  --bad: #ff7b6b;
+  --shadow: none;
+  --page-bg: none;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --bg: #0b1020;
-    --ink: #e8ecf6;
+    --bg: #111214;
+    --ink: #ececec;
+  }
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --rail-w: clamp(184px, var(--rail-user, 208px), 28vw);
+    --sheet-w: clamp(264px, var(--sheet-user, 304px), 38vw);
+  }
+}
+
+@media (max-width: 760px), (max-width: 900px) and (min-height: 600px) {
+  :root {
+    --rail-w: 0px;
+    --sheet-w: 0px;
+    --top-h: calc(84px + env(safe-area-inset-top));
+    --controls-h: calc(60px + env(safe-area-inset-bottom));
   }
 }

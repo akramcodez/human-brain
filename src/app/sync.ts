@@ -26,6 +26,7 @@ import {
   pathway,
   pathwaySide,
   selected,
+  presenting,
   showLabels,
   slicePlane,
   slicePos,
@@ -69,6 +70,7 @@ function applyHash(): void {
     msSeverity.value = parsed.sev;
     warm.value = parsed.warm;
     lesions.value = parsed.les;
+    presenting.value = parsed.present;
   });
 }
 
@@ -103,6 +105,7 @@ function currentState(): UrlState {
     sev: msSeverity.value,
     warm: warm.value,
     les: lesions.value,
+    present: presenting.value,
   };
 }
 
@@ -157,7 +160,7 @@ export function installThemeSync(root: HTMLElement = document.documentElement): 
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   const stop = effect(() => {
     root.dataset.theme = theme.value;
-    meta?.setAttribute('content', theme.value === 'lab' ? '#0b1020' : '#f6f3eb');
+    meta?.setAttribute('content', theme.value === 'lab' ? '#111214' : '#f1f0ed');
   });
 
   return () => {

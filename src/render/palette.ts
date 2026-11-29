@@ -52,4 +52,4 @@ export const RIM_COLOR: Pair = { paper: '#cfe3ff', lab: '#8fb0ff' };
 export const GLASS_COLOR: Pair = { paper: '#9fb7d8', lab: '#c9b8e8' };
 export const CAP_GREY: Pair = { paper: '#b49a8c', lab: '#8f86a8' };
 export const CAP_WHITE: Pair = { paper: '#f3efe6', lab: '#dfe5f5' };
-export const ACCENT: Pair = { paper: '#1d5394', lab: '#7fb2ff' };
+export const ACCENT: Pair = { paper: '#2f5bd3', lab: '#7ea2ff' };

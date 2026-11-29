@@ -5,10 +5,12 @@ import { partIds, selected } from '../../app/state';
 import { displayName, matchesQuery, structureFor } from '../../content/structures';
 import './StructureList.css';
 
-export function StructureList() {
+export function StructureList({ autoFocus, closable }: { autoFocus: boolean; closable: boolean }) {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
-  useEffect(() => inputRef.current?.focus(), []);
+  useEffect(() => {
+    if (autoFocus) inputRef.current?.focus();
+  }, [autoFocus]);
   const ids = partIds.value
     .filter((id) => {
       const entry = structureFor(id);
@@ -16,18 +18,20 @@ export function StructureList() {
     })
     .sort((a, b) => displayName(a).localeCompare(displayName(b)));
   return (
-    <aside class="structure-list glass" aria-label="All structures">
+    <section class="structure-list" aria-label="Index of structures">
       <header class="structure-list__head">
-        <h2 class="structure-list__title">Structures</h2>
-        <button
-          type="button"
-          class="icon-button"
-          title="Close (Esc)"
-          onClick={() => toggleList(false)}
-        >
-          <X aria-hidden="true" />
-          <span class="sr-only">Close list</span>
-        </button>
+        <h2 class="structure-list__title">Index of structures</h2>
+        {closable && (
+          <button
+            type="button"
+            class="icon-button"
+            title="Close (Esc)"
+            onClick={() => toggleList(false)}
+          >
+            <X aria-hidden="true" />
+            <span class="sr-only">Close list</span>
+          </button>
+        )}
       </header>
       <input
         ref={inputRef}
@@ -59,6 +63,6 @@ export function StructureList() {
           ))}
         </ul>
       )}
-    </aside>
+    </section>
   );
 }

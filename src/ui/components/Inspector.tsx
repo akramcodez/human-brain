@@ -24,7 +24,7 @@ export function Inspector() {
   const ids = partIds.value;
   const study = studyOpen.value;
   return (
-    <aside class="inspector glass" aria-label={`About ${displayName(id)}`}>
+    <section class="inspector" aria-label={`About ${displayName(id)}`}>
       <header class="inspector__head">
         <div>
           <h2 class="inspector__name">{displayName(id)}</h2>
@@ -103,10 +103,10 @@ export function Inspector() {
             <div class="inspector__body" role="tabpanel">
               {entry.examTrap ? (
                 <p class="inspector__trap">
-                  <strong>Exam trap:</strong> {entry.examTrap}
+                  <strong>Common mistake:</strong> {entry.examTrap}
                 </p>
               ) : (
-                <p>No common exam trap noted for this structure.</p>
+                <p>No common mistake noted for this structure.</p>
               )}
               {entry.pathways && entry.pathways.length > 0 && (
                 <p>Part of: {entry.pathways.map((p) => PATHWAY_NAMES[p] ?? p).join(', ')}</p>
@@ -120,6 +120,6 @@ export function Inspector() {
           )}
         </>
       )}
-    </aside>
+    </section>
   );
 }

@@ -1,13 +1,5 @@
 .inspector {
-  position: absolute;
-  top: 96px;
-  right: var(--space-4);
-  z-index: 11;
-  width: 340px;
-  max-height: calc(100% - 200px);
-  overflow-y: auto;
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-card);
+  display: block;
 }
 
 .inspector__head {
@@ -19,15 +11,15 @@
 
 .inspector__name {
   margin: 0;
-  font-family: var(--font-hand);
-  font-size: 30px;
-  line-height: 1.05;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
 }
 
 .inspector__tag {
   margin: var(--space-1) 0 0;
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .inspector__tabs {
@@ -46,13 +38,13 @@
 }
 
 .inspector__metric strong {
-  font-family: var(--font-mono);
-  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 .inspector__source {
   margin-left: var(--space-1);
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--ink-2);
 }
@@ -63,17 +55,14 @@
 }
 
 .inspector__trap {
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-chip);
-  background: color-mix(in srgb, var(--marker) 45%, transparent);
+  padding: 2px 0 2px var(--space-3);
+  border-left: 1px solid var(--rule-strong);
 }
 
 .inspector__connects h3 {
   margin: 0 0 var(--space-2);
   font-size: 12px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--ink-2);
 }
 
@@ -90,28 +79,18 @@
 .chip {
   padding: 4px 10px;
   border-radius: var(--radius-chip);
-  border: 1px solid var(--glass-line);
-  background: var(--glass-solid);
+  border: 0;
+  background: var(--surface-2);
+  color: var(--ink);
   font-size: 13px;
   cursor: pointer;
 }
 
 .chip:hover:not(:disabled) {
-  border-color: var(--accent);
+  background: var(--rule-strong);
 }
 
 .chip:disabled {
   opacity: 0.5;
   cursor: default;
-}
-
-@media (max-width: 760px) {
-  .inspector {
-    top: auto;
-    left: var(--space-3);
-    right: var(--space-3);
-    bottom: calc(96px + env(safe-area-inset-bottom));
-    width: auto;
-    max-height: 45vh;
-  }
 }

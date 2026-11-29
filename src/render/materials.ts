@@ -1,4 +1,4 @@
-import { Color, DoubleSide, FrontSide, MeshPhysicalMaterial } from 'three';
+import { Color, FrontSide, MeshPhysicalMaterial } from 'three';
 import type { Plane, WebGLProgramParametersWithUniforms } from 'three';
 
 export interface TissueUniforms {
@@ -12,7 +12,6 @@ export interface TissueUniforms {
   uGlow: { value: number };
   uGlowColor: { value: Color };
   uCap: { value: Color };
-  uCapOn: { value: number };
   uGlass: { value: number };
 }
 
@@ -34,8 +33,6 @@ uniform vec3 uDissolveEdge;
 uniform float uDim;
 uniform float uGlow;
 uniform vec3 uGlowColor;
-uniform vec3 uCap;
-uniform float uCapOn;
 uniform float uGlass;
 varying float vCurv;
 varying vec3 vWorldPos;
@@ -71,7 +68,6 @@ export function createTissueMaterial(color: string): TissueMaterial {
     uGlow: { value: 0 },
     uGlowColor: { value: new Color('#7fb2ff') },
     uCap: { value: new Color('#b49a8c') },
-    uCapOn: { value: 0 },
     uGlass: { value: 0 },
   };
 
@@ -126,10 +122,6 @@ export function createTissueMaterial(color: string): TissueMaterial {
         diffuseColor.a = mix(diffuseColor.a, 0.06 + hbFres * 0.5, uGlass);
         outgoingLight = mix(outgoingLight, uRim * (0.4 + hbFres * 1.2), uGlass * 0.85);
       }
-      if (uCapOn > 0.5 && !gl_FrontFacing) {
-        outgoingLight = uCap;
-        diffuseColor.a = 1.0;
-      }
       #include <opaque_fragment>`,
     );
   };
@@ -148,9 +140,6 @@ export function setGlass(material: TissueMaterial, amount: number): void {
 }
 
 export function setClipping(material: TissueMaterial, planes: Plane[] | null): void {
-  const on = !!planes;
   material.clippingPlanes = planes;
-  material.side = on ? DoubleSide : FrontSide;
-  material.userData.uniforms.uCapOn.value = on ? 1 : 0;
   material.needsUpdate = true;
 }

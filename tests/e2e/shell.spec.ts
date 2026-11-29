@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test('shell renders and has no accessibility violations', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'The Human Brain' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Neuroscope' })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Modes' })).toBeVisible();
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);

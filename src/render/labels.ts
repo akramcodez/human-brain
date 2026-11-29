@@ -64,15 +64,19 @@ const LOBES: Array<[string, string]> = [
 
 const MAX_LABELS = 10;
 const OCCLUSION_MS = 150;
+const BLOCKERS = '.plate-mark, .hint, .glass';
 
 interface Item {
   key: string;
   text: string;
   partId: string | null;
   owners: Part[];
-  anchor: () => Vector3;
+  anchor: () => Vector3 | null;
   el?: HTMLButtonElement;
   visible: boolean;
+  w: number;
+  h: number;
+  tx: string;
 }
 
 export function installLabels(engine: Engine, brain: Brain, host: HTMLElement) {
@@ -101,17 +105,21 @@ export function installLabels(engine: Engine, brain: Brain, host: HTMLElement) {
       owners: [part],
       anchor: () => anchorFor(part),
       visible: false,
+      w: 0,
+      h: 0,
+      tx: '',
     };
   };
 
-  const anchorFor = (part: Part): Vector3 => {
+  const anchorFor = (part: Part): Vector3 | null => {
     const off = part.state.offset;
     const clip = engine.clipPlane;
     const a = tmp.copy(part.anchor).add(off);
     if (!clip || clip.distanceToPoint(a) >= 0) return a.clone();
+    const section = engine.caps?.sectionCenter(part);
+    if (section) return section;
     const c = part.centroid.clone().add(off);
-    if (clip.distanceToPoint(c) >= 0) return c;
-    return clip.projectPoint(c, new Vector3());
+    return clip.distanceToPoint(c) >= 0 ? c : null;
   };
 
   let items: Item[] = [];
@@ -142,6 +150,9 @@ export function installLabels(engine: Engine, brain: Brain, host: HTMLElement) {
             owners: entry.owners,
             anchor: () => entry.base.clone().add(entry.owners[0]!.state.offset),
             visible: false,
+            w: 0,
+            h: 0,
+            tx: '',
           });
         }
       }
@@ -171,38 +182,74 @@ export function installLabels(engine: Engine, brain: Brain, host: HTMLElement) {
       host.appendChild(el);
       item.el = el;
     }
+    for (const item of items) {
+      item.w = item.el?.offsetWidth || 80;
+      item.h = item.el?.offsetHeight || 24;
+    }
     lastOcclusion = 0;
   };
 
   let lastOcclusion = 0;
   const occluded = new Set<string>();
+  let blocked: Array<[number, number, number, number]> = [];
+  let hostW = host.clientWidth;
+  let hostH = host.clientHeight;
+  const resizer = new ResizeObserver(() => {
+    hostW = host.clientWidth;
+    hostH = host.clientHeight;
+    lastOcclusion = 0;
+  });
+  resizer.observe(host);
+
+  const measureBlockers = () => {
+    const origin = host.getBoundingClientRect();
+    blocked = [];
+    for (const el of document.querySelectorAll<HTMLElement>(BLOCKERS)) {
+      if (host.contains(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width && r.height) {
+        blocked.push([r.left - origin.left, r.top - origin.top, r.width, r.height]);
+      }
+    }
+  };
 
   const update = () => {
     if (!items.length) return;
     const now = performance.now();
     const camera = engine.director.camera;
-    const w = host.clientWidth;
-    const h = host.clientHeight;
+    const w = hostW;
+    const h = hostH;
     if (now - lastOcclusion > OCCLUSION_MS) {
       lastOcclusion = now;
+      measureBlockers();
       occluded.clear();
       for (const item of items) {
         const visibleOwner = item.owners.some((p) => p.state.visible > 0.5);
-        if (!visibleOwner || !engine.isVisible(item.anchor(), item.owners)) occluded.add(item.key);
+        const a = item.anchor();
+        if (!visibleOwner || !a || !engine.isVisible(a, item.owners)) occluded.add(item.key);
       }
     }
-    const placed: Array<[number, number, number, number]> = [];
+    const placed: Array<[number, number, number, number]> = [...blocked];
+    const shown: Array<[string, number, number]> = [];
     let count = 0;
     for (const item of items) {
       const el = item.el;
       if (!el) continue;
-      const p = item.anchor().project(camera);
+      const p = item.anchor()?.project(camera);
+      if (!p) {
+        if (item.visible) {
+          item.visible = false;
+          el.style.opacity = '0';
+          el.style.pointerEvents = 'none';
+        }
+        continue;
+      }
       const x = (p.x * 0.5 + 0.5) * w;
       const y = (-p.y * 0.5 + 0.5) * h;
       const onScreen = p.z < 1 && x > 8 && x < w - 8 && y > 8 && y < h - 8;
       let show = onScreen && !occluded.has(item.key) && count < MAX_LABELS;
-      const bw = el.offsetWidth || 80;
-      const bh = el.offsetHeight || 24;
+      const bw = item.w;
+      const bh = item.h;
       const rect: [number, number, number, number] = [x - bw / 2, y - bh - 10, bw, bh];
       if (show) {
         show = !placed.some(
@@ -213,11 +260,18 @@ export function installLabels(engine: Engine, brain: Brain, host: HTMLElement) {
             rect[1] + rect[3] + 2 > py,
         );
       }
+      if (show)
+        show = !shown.some(([t, sx, sy]) => t === item.text && Math.hypot(sx - x, sy - y) < 240);
       if (show) {
         placed.push(rect);
+        shown.push([item.text, x, y]);
         count += 1;
       }
-      el.style.transform = `translate(${rect[0].toFixed(1)}px, ${rect[1].toFixed(1)}px)`;
+      const tx = `translate(${rect[0].toFixed(1)}px, ${rect[1].toFixed(1)}px)`;
+      if (tx !== item.tx) {
+        item.tx = tx;
+        el.style.transform = tx;
+      }
       if (show !== item.visible) {
         item.visible = show;
         el.style.opacity = show ? '1' : '0';
@@ -233,6 +287,7 @@ export function installLabels(engine: Engine, brain: Brain, host: HTMLElement) {
     dispose() {
       stop();
       removeLayer();
+      resizer.disconnect();
       for (const item of items) item.el?.remove();
     },
   };

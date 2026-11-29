@@ -23,19 +23,19 @@
 | D2 | 2026-11-23 | Plain three.js plus Preact signals, not React Three Fiber | Custom hot loop, small UI, smaller bundle | Accepted, revisit if UI grows |
 | D3 | 2026-11-23 | BodyParts3D 4.0 as primary geometry | CC BY per the official archive page, FMA-labelled, real subject | Accepted |
 | D4 | 2026-11-23 | HCP1065 atlas as primary fibre source | Real population tractography, named tracts, open licence (CC BY-SA 4.0) | Accepted |
-| D5 | 2026-11-23 | Two themes: Paper (series identity) and Lab (glow) | Paper matches the eye site; pathways read best on dark | Accepted |
+| D5 | 2026-11-23 | Two themes: Atlas (light) and Night (glow) | A plain light field reads like a printed plate; pathways read best on dark | Accepted |
 | D6 | 2026-11-23 | Licences checked: the BodyParts3D archive page shows "CC BY", but the downloaded OBJ headers state CC BY-SA 2.1 Japan, so the brain mesh is treated as CC BY-SA 2.1 JP; HCP1065 is CC BY-SA 4.0 | Follow the stricter file-level licence; share-alike applies to `brain.glb` and `fibres.bin`, code stays MIT | Accepted |
 | D7 | 2026-11-23 | Pathways are scheduled from literature timings, not simulated spiking networks | Honest timing, cheap, scrubbable; neuron-level simulation is shown in Neuron mode | Accepted |
 | D8 | 2026-11-23 | Hodgkin-Huxley (1952) parameters with a 5 mV display shift | Classic, verifiable model; textbook resting value | Accepted |
 | D9 | 2026-11-23 | Code under MIT, assets under their upstream-compatible licences | Keeps code reusable while honouring share-alike on data | Accepted |
-| D10 | 2026-11-23 | Working title "How Human Brain Works" | Series consistency with the eye site | Proposed |
-| D11 | 2026-11-23 | Host on GitHub Pages through Actions, built with a relative base (`./`) | Zero extra accounts, deploys from `main`; the same `dist` works unchanged on Cloudflare Pages or Wasmer Edge if we move | Accepted |
+| D10 | 2026-11-27 | Name: **Neuroscope**, with an anatomical-plate look (serif titles, plate caption, orientation marker, scale bar, docked panels) | A name and look of its own that frames the model cleanly and accurately | Accepted |
+| D11 | 2026-11-23 | Host on GitHub Pages through Actions, built with a relative base (`./`) | Zero extra accounts, deploys from `main`; the same `dist` works unchanged on Cloudflare Pages if we move | Accepted |
 
 ## 3. Open questions
 
-1. **Final name and domain.** Keep the series name or pick a brand ("Neuroscope")? Need a domain or a subdomain next to the eye site.
+1. **Domain.** The name is decided (D10); a domain is still needed.
 2. **Hosting:** decided in M0 (D11). GitHub Pages needs the repo to be public or a paid plan; the deploy job runs only when the repository variable `PAGES_ENABLED` is `true`.
-3. **Exam boards:** which syllabi to tag first (CBSE and NEET, AP Psychology, A level Biology)? Affects exam trap wording.
+3. **Exam boards:** which syllabi to tag first (CBSE and NEET, AP Psychology, A level Biology)? Affects the wording of common mistakes.
 4. **Neuron mesh source:** fully hand-modelled versus a NeuroMorpho reconstruction (more real, needs citation and licence check per cell).
 5. **Science reviewer:** who, and by when (needed before M6).
 6. **Activity mode data:** curated weights versus derived from an open meta-analysis map (licence and accuracy trade-off).

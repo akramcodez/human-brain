@@ -11,6 +11,7 @@ import { currentPathway, schedule } from '../../app/pathway-state';
 import { SIDES, pathway, pathwaySide, playing, simTime, speed } from '../../app/state';
 import { PATHWAYS, PATHWAY_IDS } from '../../content/pathways';
 import './PathwaysControls.css';
+import { Select } from './Select';
 
 export function formatMs(ms: number): string {
   return ms < 10 ? `${ms.toFixed(1)} ms` : `${Math.round(ms)} ms`;
@@ -22,25 +23,17 @@ export function PathwaysControls() {
   const now = Math.min(simTime.value, total);
   return (
     <>
-      <div class="capsule__group">
-        <label class="sr-only" for="pathway-select">
-          Pathway
-        </label>
-        <select
+      <div class="ctl-group" role="group" aria-label="Pathway">
+        <Select
           id="pathway-select"
-          class="select"
+          label="Pathway"
           value={pathway.value}
-          onChange={(e) => setPathway(e.currentTarget.value)}
-        >
-          {PATHWAY_IDS.map((id) => (
-            <option key={id} value={id}>
-              {PATHWAYS[id]!.verb}
-            </option>
-          ))}
-        </select>
+          options={PATHWAY_IDS.map((id) => ({ value: id, label: PATHWAYS[id]!.verb }))}
+          onChange={setPathway}
+        />
       </div>
       {def.sides === 'choice' && def.sideLabels && (
-        <div class="capsule__group" role="group" aria-label="Side">
+        <div class="ctl-group" role="group" aria-label="Side">
           {SIDES.map((s) => (
             <button
               key={s}
@@ -54,7 +47,7 @@ export function PathwaysControls() {
           ))}
         </div>
       )}
-      <div class="capsule__group pw-transport">
+      <div class="ctl-group pw-transport" role="group" aria-label="Playback">
         <button
           type="button"
           class="icon-button"

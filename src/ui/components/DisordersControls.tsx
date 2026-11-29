@@ -20,7 +20,7 @@ export function DisordersControls() {
   const which = disorder.value;
   return (
     <>
-      <div class="capsule__group" role="group" aria-label="Disorder">
+      <div class="ctl-group" role="group" aria-label="Disorder">
         {DISORDERS.map((d) => (
           <button
             key={d}
@@ -34,7 +34,7 @@ export function DisordersControls() {
         ))}
       </div>
       {which === 'stroke' && (
-        <div class="capsule__group">
+        <div class="ctl-group" role="group" aria-label="Clock">
           <button
             type="button"
             class="icon-button"
@@ -53,7 +53,7 @@ export function DisordersControls() {
         </div>
       )}
       {which === 'epilepsy' && (
-        <div class="capsule__group">
+        <div class="ctl-group" role="group" aria-label="Seizure">
           <button
             type="button"
             class="icon-button"
@@ -68,7 +68,7 @@ export function DisordersControls() {
         </div>
       )}
       {which === 'lesion' && (
-        <div class="capsule__group">
+        <div class="ctl-group" role="group" aria-label="Lesions">
           <button
             type="button"
             class="icon-button"

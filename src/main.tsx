@@ -1,18 +1,16 @@
 import { render } from 'preact';
-import '@fontsource/caveat/latin-700.css';
-import '@fontsource/patrick-hand/latin-400.css';
-import '@fontsource/plus-jakarta-sans/latin-400.css';
-import '@fontsource/plus-jakarta-sans/latin-600.css';
-import '@fontsource/plus-jakarta-sans/latin-700.css';
-import '@fontsource/jetbrains-mono/latin-500.css';
+import './ui/fonts.css';
 import './ui/tokens.css';
 import './ui/base.css';
 import { installKeyboard } from './app/keyboard';
+import { restorePanelWidths } from './app/layout';
 import { installDisorderDriver } from './app/disorder-state';
 import { installNeuronDriver } from './app/neuron-state';
+import { registerOffline } from './app/offline';
 import { installThemeSync, installUrlSync } from './app/sync';
 import { App } from './ui/App';
 
+restorePanelWidths();
 installThemeSync();
 installUrlSync();
 installKeyboard();
@@ -21,3 +19,5 @@ installDisorderDriver();
 
 const root = document.getElementById('app');
 if (root) render(<App />, root);
+
+if (import.meta.env.PROD) window.addEventListener('load', () => void registerOffline());

@@ -95,7 +95,7 @@ Low LODs are separate meshes in the same GLB (suffix `__lod1`) or a second file 
 | `nerve_optic_l` | Left optic nerve |
 | `stub_eye_l` | Eye stub for the visual pathway start |
 
-The loader routes materials by prefix (`cortex_` to tissue, `deep_` to deep tissue with the system colour, `csf_` to fluid, `nerve_` to nerve) exactly as the eye site routes by name, and registers each mesh into the structure registry by its full name.
+The loader routes materials by prefix (`cortex_` to tissue, `deep_` to deep tissue with the system colour, `csf_` to fluid, `nerve_` to nerve) and registers each mesh into the structure registry by its full name.
 
 <a id="fibres"></a>
 

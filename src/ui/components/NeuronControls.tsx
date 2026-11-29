@@ -14,7 +14,7 @@ export function NeuronControls() {
   const on = continuous.value;
   return (
     <>
-      <div class="capsule__group" role="group" aria-label="Scale">
+      <div class="ctl-group" role="group" aria-label="Scale">
         {NEURON_SCENES.map((s) => (
           <button
             key={s}
@@ -27,7 +27,7 @@ export function NeuronControls() {
           </button>
         ))}
       </div>
-      <div class="capsule__group">
+      <div class="ctl-group" role="group" aria-label="Stimulus">
         <button
           type="button"
           class="icon-button"
