@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import type { Plugin } from 'vite';
 
-const SKIP = /(\.map$|^sw\.js$|^og\.png$|^robots\.txt$)/;
+const SKIP = /(\.map$|^sw\.js$|^og\.png$|^robots\.txt$|^sitemap\.xml$|^CNAME$|^icon-512\.png$)/;
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
