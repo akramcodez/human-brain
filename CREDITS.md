@@ -9,7 +9,7 @@ Attributions for every asset and dataset in this project. See [docs/07-3d-asset-
 
 ## Fonts and icons
 
-- Inter: SIL Open Font License 1.1.
+- Inter, Fraunces and JetBrains Mono: SIL Open Font License 1.1, self-hosted through Fontsource.
 - Lucide icons: ISC License.
 
 ## Science

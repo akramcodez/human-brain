@@ -1,6 +1,6 @@
-# Planning docs
+# Docs
 
-These documents are the full plan for **Neuroscope**. They are written so that someone new to the project can build the app from them alone.
+How **Human Brain** works: what it shows, where the science comes from, how it looks and how it is built. Someone new to the project should be able to understand and change any part of the site from these pages.
 
 | # | Doc | Read it when |
 | --- | --- | --- |
@@ -13,10 +13,10 @@ These documents are the full plan for **Neuroscope**. They are written so that s
 | 08 | [Simulation models](08-simulation-models.md) | You are working on the neuron, signals or disorders |
 | 09 | [Interaction and UX](09-interaction-ux.md) | You are working on input, camera, panels or onboarding |
 | 10 | [Performance and accessibility](10-performance-accessibility.md) | You are checking budgets or a11y |
-| 11 | [Roadmap](11-roadmap.md) | You want to know what to build next |
+| 11 | [Status](11-roadmap.md) | You want to know what is built, the known gaps and ideas |
 | 12 | [Testing and QA](12-testing-qa.md) | You are verifying anything |
-| 13 | [Deployment](13-deployment.md) | You are shipping |
-| 14 | [Risks and decisions](14-risks-decisions.md) | You want the open questions and the decision log |
+| 13 | [Deployment](13-deployment.md) | You are publishing the site |
+| 14 | [Decisions](14-risks-decisions.md) | You want the technical risks, the decision log and open questions |
 
 ## Ground rules for everything in this repo
 

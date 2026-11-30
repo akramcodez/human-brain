@@ -5,7 +5,7 @@
 | Layer | Choice | Why |
 | --- | --- | --- |
 | Build | Vite 8, TypeScript 6 (strict) | Fast dev server, simple static output |
-| 3D | three.js (pinned, WebGL 2) | Same family as the reference, huge ecosystem, mature glTF support |
+| 3D | three.js (pinned, WebGL 2) | Mature WebGL library, huge ecosystem, solid glTF support |
 | Post-processing | `postprocessing` (pmndrs), `n8ao` | Merged effect passes, good AO |
 | UI | Preact + `@preact/signals` | Tiny (about 4 KB), reactive, no virtual DOM churn on every frame |
 | Styling | Plain CSS with custom properties, CSS modules | Tokens shared with the 3D palette |
@@ -16,9 +16,9 @@
 | Package manager | pnpm | |
 | Hosting | Any static host (GitHub Pages, Cloudflare Pages, Netlify or Vercel) | See [Deployment](13-deployment.md) |
 
-**Why not React Three Fiber?** It is excellent, but the render loop here is custom (time-scaled simulation, signal packets, camera director), and the UI is a thin layer of panels. Plain three.js plus Preact keeps the hot path explicit and the bundle small. Revisit only if the UI grows large (decision log in [Risks and decisions](14-risks-decisions.md)).
+**Why not React Three Fiber?** It is excellent, but the render loop here is custom (time-scaled simulation, signal packets, camera director), and the UI is a thin layer of panels. Plain three.js plus Preact keeps the hot path explicit and the bundle small. Revisit only if the UI grows large (see the [decision log](14-risks-decisions.md)).
 
-**WebGPU:** not in v1. three.js `WebGPURenderer` with TSL is the upgrade path once Safari support is broad; shaders are written so their logic ports to TSL. See [Risks](14-risks-decisions.md).
+**WebGPU:** not used yet. three.js `WebGPURenderer` with TSL is the upgrade path once Safari support is broad; shaders are written so their logic ports to TSL. See [Decisions](14-risks-decisions.md).
 
 ## 2. Folder structure
 

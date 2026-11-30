@@ -16,7 +16,7 @@ GPU tier detection: `detect-gpu` (benchmark table lookup) at startup, plus a run
 | --- | --- |
 | First meaningful frame (lit brain), mid laptop, fast 4G | under 2.5 s |
 | Largest Contentful Paint (app shell) | under 1.2 s |
-| JS on first load (gzip) | app shell under 60 KB; lazy renderer chunk (three.js, postprocessing, N8AO, BVH) keeps total JS under 460 KB (raised from 400 KB in M3: the nine pathway scripts are about 7 KB of gzipped text content, not code; raised from 420 KB in M4: the neuron models, procedural neuron scene and panel add about 14 KB and replace a neuron GLB download; raised from 440 KB in M5: six disorder models, the disorder renderer, panel and point-of-view drawings add about 20 KB, with the atlas and symptom rules in a lazy chunk loaded only in Disorders mode) |
+| JS on first load (gzip) | app shell under 60 KB; lazy renderer chunk (three.js, postprocessing, N8AO, BVH) keeps total JS under 460 KB (raised from 400 KB when Pathways was added: the nine pathway scripts are about 7 KB of gzipped text content, not code; raised from 420 KB for Neuron mode: the neuron models, procedural neuron scene and panel add about 14 KB and replace a neuron GLB download; raised from 440 KB for Disorders mode: six disorder models, the disorder renderer, panel and point-of-view drawings add about 20 KB, with the atlas and symptom rules in a lazy chunk loaded only in Disorders mode) |
 | First-load assets | under 4 MB |
 | Total assets after all modes visited | under 12 MB |
 | Draw calls per frame (Pathways, High) | under 150 |
@@ -88,7 +88,7 @@ Target: WCAG 2.2 AA for all UI. The 3D view is inherently visual, so everything 
 ### 6.5 Colour
 
 - Never colour alone: every colour-coded thing has a label or pattern too. Lesions have a hatched pattern; pathway stages are numbered; status colours come with words (Normal, Mild, Severe).
-- Palette tested for deuteranopia, protanopia and tritanopia (simulated in CI on reference screenshots, checked by eye for each milestone).
+- Palette tested for deuteranopia, protanopia and tritanopia (simulated in CI on reference screenshots, checked by eye after visual changes).
 - Contrast checked for both themes.
 
 ### 6.6 Content
@@ -99,4 +99,4 @@ Target: WCAG 2.2 AA for all UI. The 3D view is inherently visual, so everything 
 ### 6.7 Testing
 
 - Automated: axe-core in Playwright on every mode.
-- Manual: VoiceOver (macOS, iOS) and NVDA (Windows) pass for the main flows each milestone; keyboard-only walkthrough.
+- Manual: VoiceOver (macOS, iOS) and NVDA (Windows) pass for the main flows after larger changes; keyboard-only walkthrough.

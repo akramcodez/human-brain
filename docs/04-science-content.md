@@ -13,7 +13,7 @@ The scientific source of truth. Every user-facing number lives in the [numbers t
 
 ## Structures
 
-Target set for v1. `id` uses snake_case with `_l` or `_r` for paired structures (only the base id is listed). Function text is a seed for the 40 to 80 word card body.
+The structure set. `id` uses snake_case with `_l` or `_r` for paired structures (only the base id is listed). Function text is a seed for the 40 to 80 word card body.
 
 ### Cerebral cortex
 
@@ -276,4 +276,4 @@ Muscle spindle stretch, Ia afferent (fastest sensory fibres, 70 to 120 m/s), one
 | S18 | Schmolesky MT et al. (1998). Signal timing across the macaque visual system. *J Neurophysiol* 79(6): 3272 to 3278. |
 | S19 | Yeh FC et al. (2022). Population-based tract-to-region connectome of the human brain and its hierarchical topology. *Nat Commun* 13: 4933. doi:10.1038/s41467-022-32595-4 |
 
-Before launch, a reviewer with a neuroscience or medical background checks every row of this file. See [Testing](12-testing-qa.md#science-review).
+A review of every row by someone with a neuroscience or medical background is still to come. See [Testing](12-testing-qa.md#science-review).

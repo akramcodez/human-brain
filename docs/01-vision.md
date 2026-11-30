@@ -8,7 +8,7 @@ A gorgeous, scientifically honest, fully interactive 3D brain in the browser tha
 
 Textbook brain diagrams are flat, static and disconnected. Students memorise "Broca's area: speech production" without ever seeing where it is, what it is wired to, or how long a signal takes to get there. Medical and neuroscience apps that do show 3D are either paid, ugly, slow, or locked inside an app store.
 
-Neuroscope takes a different approach: one beautiful, accurate model, a handful of clear modes, live controls that change real physiology, and short explanations with real numbers.
+Human Brain takes a different approach: one beautiful, accurate model, a handful of clear modes, live controls that change real physiology, and short explanations with real numbers.
 
 ## Audience
 
@@ -31,7 +31,7 @@ Neuroscope takes a different approach: one beautiful, accurate model, a handful 
 
 ## Quality bar
 
-The app is "done" for a milestone only when all of these hold:
+A change is done only when all of these still hold:
 
 - A screenshot of any mode at any preset looks like a designed poster: no z-fighting, no aliasing shimmer on edges, no harsh unlit sides, no floating labels that overlap.
 - The first meaningful frame (a lit, rotating brain) appears in under 2.5 seconds on a mid-range laptop over a 4G-class connection.
@@ -47,11 +47,7 @@ The app is "done" for a milestone only when all of these hold:
 
 ## Non-goals
 
-- Not a clinical or diagnostic tool. No patient data, no uploads of scans in v1.
+- Not a clinical or diagnostic tool. No patient data, no uploads of scans.
 - Not a full neuroanatomy atlas with every nucleus. Around 40 to 60 named structures are enough; depth comes from pathways and simulation.
 - Not a research-grade biophysics simulator. Simulations are real models with real parameters but tuned for teaching and speed.
 - No accounts, no backend, no tracking beyond privacy-friendly aggregate analytics.
-
-## Naming
-
-The app is called **Neuroscope**. Alternatives considered: "Inside the Brain", "Brainworks". Decision in [Risks and decisions](14-risks-decisions.md).

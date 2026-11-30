@@ -6,7 +6,7 @@ Every mode, control, panel and acceptance criterion. Science details live in [Sc
 
 ```
 +------------------+-------------------------------------------+---------------+
-| Neuroscope       |                                           | Specimen      |
+| Human Brain      |                                           | Specimen      |
 | a 3D atlas ...   |                                           | sheet         |
 |                  |                                           | (docked,      |
 | 01 Anatomy  -    |              3D VIEWPORT                  |  on select    |
@@ -185,7 +185,7 @@ Changes with view and selection. Example for the hippocampus: a mini diagram of 
 - Every preset changes the 3D view, the symptom list and the POV panel consistently.
 - The lesion tool returns correct structure hits on a test set of 20 coordinates (see [Testing](12-testing-qa.md)).
 
-## 7. Mode: Activity (stretch, milestone 6)
+## 7. Mode: Activity (idea, not built)
 
 - **Tasks:** "read a word", "move your right hand", "listen to music", "solve a sum", "remember yesterday". Regions light up based on a curated mapping from meta-analysis (Neurosynth-style terms), shown as warm glows on the cortex.
 - **Sleep:** stages wake, N1, N2 (spindles, K-complexes), N3 (slow waves), REM. An EEG strip shows the rhythm; the thalamus and cortex pulse at the matching frequency.

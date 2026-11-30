@@ -262,7 +262,7 @@ Living detail (always on, paused with `prefers-reduced-motion`):
 
 ## 12. Signature moments
 
-These are the shots people will screen-record. Each gets polish time in the roadmap.
+These are the shots people will screen-record, so each one deserves extra polish.
 
 1. **The reveal:** on load the brain fades up from the contact shadow while the cortex settles from glass to tissue.
 2. **Peel:** cortex dissolves (noise-threshold dissolve with a glowing edge) to reveal deep structures.
@@ -273,4 +273,4 @@ These are the shots people will screen-record. Each gets polish time in the road
 
 ## 13. Asset look test
 
-Before any feature work, milestone 1 produces a "look test" page: the brain alone, Atlas and Night themes, three camera angles, with each material toggleable. Screenshots of this page are the reference for all later visual regression tests (see [Testing](12-testing-qa.md#visual-regression)).
+A "look test" page (`?look`) shows the brain alone, Atlas and Night themes, three camera angles, with each material toggleable. Screenshots of this page are the reference for all later visual regression tests (see [Testing](12-testing-qa.md#visual-regression)).

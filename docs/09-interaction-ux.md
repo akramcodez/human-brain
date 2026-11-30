@@ -100,7 +100,7 @@ Zoom limits per mode. Rotation has inertia (damping 0.08). Polar angle is limite
 | Asset loading for a mode | The mode's UI appears, the 3D part shows a soft shimmer placeholder, text: "Loading fibres... 62%" |
 | Worker failed | Card text: "The simulation could not start on this device." The rest still works |
 | WebGL 2 missing | Fallback page: video turntable, text content, link to supported browsers |
-| Offline after load | Everything already loaded keeps working (service worker caches assets, see [Deployment](13-deployment.md)) |
+| Offline after load | Everything already loaded keeps working (the service worker caches assets) |
 
 ## 10. Copy and tone
 

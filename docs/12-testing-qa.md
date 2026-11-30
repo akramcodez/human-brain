@@ -70,26 +70,26 @@ Cases 11 to 20 are written with the science reviewer.
 
 - Fixed scenes: Anatomy whole (idle turntable), Pathways "see" playing, Neuron continuous firing, Epilepsy running.
 - Measure average and 95th percentile frame time over 10 s, long tasks, JS heap growth over 60 s (must be flat: no leaks).
-- Run on a known machine in CI nightly; regressions over 15% fail the job. Real-device checks are manual per milestone.
+- Run on a known machine in CI nightly; regressions over 15% fail the job. Real-device checks are manual.
 - Bundle and asset size checks on every PR (`size-limit` and a script for `public/assets`).
 
 ## 5. Accessibility
 
 - axe-core scan for each mode and each open panel: zero serious or critical violations.
 - Keyboard flow test: reach every control and every structure in the list mirror without a pointer.
-- Manual screen reader pass each milestone.
+- Manual screen reader pass after larger changes.
 - Contrast script checks every token pair in both themes.
 
 <a id="science-review"></a>
 
 ## 6. Science review
 
-- Every card, number, pathway stage and symptom rule is reviewed by someone with a neuroscience or medical background before launch.
+- Every card, number, pathway stage and symptom rule should be reviewed by someone with a neuroscience or medical background. This has not happened yet.
 - Review checklist per item: correct, appropriately simplified, simplification flagged, source fits, no harmful framing.
 - Reviewer sign-off is recorded in `content/REVIEW.md` with date and scope.
-- Errors reported after launch get a fast path: a GitHub issue template "Science correction".
+- Reported errors get a fast path: a GitHub issue template "Science correction".
 
-## 7. Manual QA checklist (per milestone)
+## 7. Manual QA checklist (after larger changes)
 
 - [ ] Chrome, Safari, Firefox on macOS; Chrome, Edge on Windows; Safari on iOS; Chrome on Android
 - [ ] Both themes, all modes, all quality tiers
@@ -103,4 +103,4 @@ Cases 11 to 20 are written with the science reviewer.
 
 ## 8. Hallway test
 
-Five people who have not seen the app, each given one minute and no instructions. Success: at least four of five find the hippocampus, play a pathway and fire a neuron. Notes go into an issue; fixes before launch.
+Five people who have not seen the app, each given one minute and no instructions. Success: at least four of five find the hippocampus, play a pathway and fire a neuron. Notes go into an issue.

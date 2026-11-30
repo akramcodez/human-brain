@@ -21,7 +21,7 @@ Where every 3D asset comes from, how it is processed, how it is named, how big i
 | **BodyParts3D 4.0** (DBCLS, Japan) | Whole-body anatomical meshes from a real male subject, with FMA (Foundational Model of Anatomy) ids per part. Brain parts include gyri, deep nuclei, ventricles. OBJ download (`isa_BP3D_4.0_obj_99.zip`) | **CC BY** per the official archive page (older releases were CC BY-SA 2.1 JP) | **Primary geometry.** Permissive, labelled by FMA id, good detail |
 | **Z-Anatomy** | Blender atlas built on BodyParts3D plus additions, very well organised | CC BY-SA 4.0 (some content NC-SA from third parties) | Reference and cross-check only, or use the BY-SA parts with share-alike on that asset. Avoid any NC-SA parts |
 | **HCP1065 tractography atlas** (Yeh et al. 2022) | Population-averaged streamlines of about 80 named tracts, from 1,065 Human Connectome Project subjects, TRK format, ICBM 2009a (MNI) space | CC BY-SA 4.0, with HCP data use acknowledgement | **Primary fibres.** `fibres.bin` is a derivative and ships under CC BY-SA 4.0 with attribution |
-| fsaverage (FreeSurfer) | Smooth cortical surface, inflated and pial | FreeSurfer licence (not plain open source) | Not used in v1; licence review needed |
+| fsaverage (FreeSurfer) | Smooth cortical surface, inflated and pial | FreeSurfer licence (not plain open source) | Not used; licence review needed |
 | Brainder.org | Brain meshes for printing and art | Check per file | Not used |
 | Sketchfab models | Many beautiful brains | Mostly non-commercial or unclear | Not used; licence risk |
 | Allen Human Brain Atlas | Labels, gene expression | Allen Institute terms of use | Optional later for the Activity mode, review terms |
@@ -115,7 +115,7 @@ Scripts in `tools/fibres/` (Python 3.11, `nibabel`, `numpy`, `scipy`, run in a v
 8. **Pack** into `fibres.bin` (uint16 quantised positions, float16 arc length) and `fibres.json` (index, lengths, colours, licence string).
 9. **Validate:** a script renders a top, side and front PNG of all tracts over the brain silhouette for review; checks that every tract id in `pathways.json` exists.
 
-### Tracts to extract (v1)
+### Tracts extracted
 
 Corticospinal (L, R), optic radiation (L, R), arcuate fasciculus (L, R), corpus callosum (forceps major, forceps minor, body), fornix, cingulum (L, R), superior longitudinal fasciculus (L, R), inferior longitudinal fasciculus (L, R), inferior fronto-occipital fasciculus (L, R), uncinate fasciculus (L, R), medial forebrain bundle where available, acoustic radiation (L, R), cerebellar peduncles (superior, middle, inferior), optic tract (L, R).
 
@@ -157,5 +157,5 @@ Rules:
 
 1. A `CREDITS.md` at the repo root and an in-app "Credits" panel list every row above.
 2. Share-alike assets stay as separate files so share-alike does not spread to the code. The code is a separate work that loads them.
-3. Before shipping, re-check the BodyParts3D licence page and the HCP1065 page and record the date checked in [Risks and decisions](14-risks-decisions.md).
+3. When assets change, re-check the BodyParts3D licence page and the HCP1065 page and record the date checked in [Decisions](14-risks-decisions.md).
 4. Never mix in NC (non-commercial) data, so the project stays free to fork and use anywhere.
