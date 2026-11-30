@@ -99,14 +99,6 @@
   --page-bg: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --bg: #111214;
-    --ink: #ececec;
-  }
-}
-
 @media (max-width: 1100px) {
   :root {
     --rail-w: clamp(184px, var(--rail-user, 208px), 28vw);

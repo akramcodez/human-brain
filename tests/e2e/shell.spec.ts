@@ -49,6 +49,8 @@ test('keyboard shortcuts switch mode and theme', async ({ page, isMobile }) => {
 test('lab theme has no accessibility violations', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'paper');
+  await page.keyboard.press('t');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'lab');
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);

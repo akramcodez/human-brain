@@ -30,9 +30,7 @@ import {
   showLabels,
   slicePlane,
   slicePos,
-  systemPrefersDark,
   theme,
-  themeChoice,
   view,
 } from './state';
 import { readStore } from './storage';
@@ -148,14 +146,7 @@ export function installUrlSync(): () => void {
 
 export function installThemeSync(root: HTMLElement = document.documentElement): () => void {
   const stored = readStore(THEME_KEY);
-  if (stored === 'paper' || stored === 'lab') themeChoice.value = stored;
-
-  const media = window.matchMedia('(prefers-color-scheme: dark)');
-  systemPrefersDark.value = media.matches;
-  const onChange = (event: MediaQueryListEvent) => {
-    systemPrefersDark.value = event.matches;
-  };
-  media.addEventListener('change', onChange);
+  if (stored === 'paper' || stored === 'lab') theme.value = stored;
 
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   const stop = effect(() => {
@@ -163,8 +154,5 @@ export function installThemeSync(root: HTMLElement = document.documentElement): 
     meta?.setAttribute('content', theme.value === 'lab' ? '#111214' : '#f1f0ed');
   });
 
-  return () => {
-    stop();
-    media.removeEventListener('change', onChange);
-  };
+  return stop;
 }

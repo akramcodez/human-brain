@@ -11,12 +11,12 @@
     <meta name="theme-color" content="#f1f0ed" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Human Brain: an interactive 3D atlas" />
-    <meta property="og:url" content="https://akramcodez.github.io/human-brain/" />
+    <meta property="og:url" content="https://human-brain.akramcodez.com/" />
     <meta
       property="og:description"
       content="Explore the parts of the brain, watch signals travel along real pathways, fire a neuron and see what disorders change."
     />
-    <meta property="og:image" content="https://akramcodez.github.io/human-brain/og.png" />
+    <meta property="og:image" content="https://human-brain.akramcodez.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -24,13 +24,12 @@
       content="Human Brain, an interactive 3D atlas, with a rendered brain coloured by lobe"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href="https://akramcodez.github.io/human-brain/" />
+    <link rel="canonical" href="https://human-brain.akramcodez.com/" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <script>
       try {
         var t = localStorage.getItem('hb.theme');
-        if (t !== 'paper' && t !== 'lab')
-          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'lab' : 'paper';
+        if (t !== 'lab') t = 'paper';
         document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>

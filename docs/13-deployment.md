@@ -8,6 +8,7 @@ Human Brain is a static site. `corepack pnpm build` writes everything to `dist/`
 
 1. In **Settings, Pages**, set the source to **GitHub Actions**.
 2. In **Settings, Secrets and variables, Actions, Variables**, add `PAGES_ENABLED` set to `true`.
+3. The site is served at [human-brain.akramcodez.com](https://human-brain.akramcodez.com/). `public/CNAME` holds the domain, and DNS needs a `CNAME` record from `human-brain` to `akramcodez.github.io`.
 
 ## Checks
 

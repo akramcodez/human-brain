@@ -2,7 +2,7 @@
 
 An interactive 3D brain that runs in the browser. Explore its anatomy, watch signals travel along real fibre tracts, fire a single neuron and see what happens in common disorders.
 
-**Live:** [akramcodez.github.io/human-brain](https://akramcodez.github.io/human-brain/)
+**Live:** [human-brain.akramcodez.com](https://human-brain.akramcodez.com/)
 
 ## Features
 

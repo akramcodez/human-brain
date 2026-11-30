@@ -1,4 +1,4 @@
-import { signal, computed } from '@preact/signals';
+import { signal } from '@preact/signals';
 import type { Drug } from '../sim/hh';
 import type { Transmitter } from '../sim/synapse';
 import type { Focus } from '../sim/epilepsy';
@@ -15,23 +15,15 @@ export const MODE_LABELS: Record<Mode, string> = {
   disorders: 'Disorders',
 };
 
-export type ThemeChoice = 'auto' | 'paper' | 'lab';
 export type Theme = 'paper' | 'lab';
 export const THEME_NAMES: Record<Theme, string> = { paper: 'Atlas', lab: 'Night' };
 
 export const mode = signal<Mode>('anatomy');
-export const themeChoice = signal<ThemeChoice>('auto');
-export const systemPrefersDark = signal(false);
+export const theme = signal<Theme>('paper');
 export const showLabels = signal(true);
 export const toast = signal<{ id: number; text: string } | null>(null);
 export const announcement = signal('');
 export const stageStatus = signal<'loading' | 'ready' | 'error' | 'unsupported'>('loading');
-
-export const theme = computed<Theme>(() => {
-  const choice = themeChoice.value;
-  if (choice !== 'auto') return choice;
-  return systemPrefersDark.value ? 'lab' : 'paper';
-});
 
 export function isMode(value: unknown): value is Mode {
   return typeof value === 'string' && (MODES as readonly string[]).includes(value);

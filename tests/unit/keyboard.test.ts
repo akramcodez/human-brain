@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { handleKey } from '../../src/app/keyboard';
-import { helpOpen, mode, presenting, showLabels, theme, themeChoice } from '../../src/app/state';
+import { helpOpen, mode, presenting, showLabels, theme } from '../../src/app/state';
 
 function key(k: string, init: KeyboardEventInit = {}, target?: EventTarget) {
   const event = new KeyboardEvent('keydown', { key: k, ...init });
@@ -12,7 +12,7 @@ describe('keyboard shortcuts', () => {
   beforeEach(() => {
     mode.value = 'anatomy';
     showLabels.value = true;
-    themeChoice.value = 'paper';
+    theme.value = 'paper';
     helpOpen.value = false;
     presenting.value = false;
   });

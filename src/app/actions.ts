@@ -33,7 +33,6 @@ import {
   presenting,
   showLabels,
   theme,
-  themeChoice,
   toast,
   type Mode,
 } from './state';
@@ -59,7 +58,7 @@ export function toggleLabels(): void {
 
 export function toggleTheme(): void {
   const next = theme.value === 'paper' ? 'lab' : 'paper';
-  themeChoice.value = next;
+  theme.value = next;
   writeStore(THEME_KEY, next);
   announcement.value = `${THEME_NAMES[next]} theme`;
 }
