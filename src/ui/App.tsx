@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { ChevronDown } from 'lucide-preact';
 import { useEffect, useState } from 'preact/hooks';
 import { MODE_LABELS, announcement, listOpen, mode, selected } from '../app/state';
@@ -87,6 +88,7 @@ export function App() {
       <HelpDialog />
       <Presenter />
       <LiveRegion text={announcement.value} />
+      <Analytics />
     </>
   );
 }
