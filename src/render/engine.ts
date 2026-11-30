@@ -70,6 +70,12 @@ export function detectQuality(): Quality {
   return cores >= 8 ? 'high' : 'medium';
 }
 
+function isSoftwareRenderer(gl: WebGLRenderingContext | WebGL2RenderingContext): boolean {
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? '');
+  return /swiftshader|llvmpipe|softpipe|software/i.test(name);
+}
+
 function shadowTexture(): Texture {
   const size = 256;
   const canvas = document.createElement('canvas');
@@ -130,6 +136,9 @@ export class Engine {
       depth: true,
       premultipliedAlpha: true,
     });
+    if (!this.explicitQuality && isSoftwareRenderer(this.renderer.getContext())) {
+      this.quality = 'low';
+    }
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.toneMapping = NoToneMapping;
     this.renderer.localClippingEnabled = true;
@@ -169,14 +178,14 @@ export class Engine {
       stencilBuffer: true,
     });
     this.composer.addPass(new RenderPass(this.scene, this.director.camera));
-    if (quality !== 'low') {
+    if (this.quality !== 'low') {
       this.aoPass = new N8AOPostPass(this.scene, this.director.camera, w, h);
       this.aoPass.configuration.aoRadius = 0.012;
       this.aoPass.configuration.distanceFalloff = 0.004;
       this.aoPass.configuration.intensity = 2.2;
-      this.aoPass.configuration.halfRes = quality !== 'high';
+      this.aoPass.configuration.halfRes = this.quality !== 'high';
       this.aoPass.configuration.transparencyAware = true;
-      this.aoPass.setQualityMode(quality === 'high' ? 'Medium' : 'Low');
+      this.aoPass.setQualityMode(this.quality === 'high' ? 'Medium' : 'Low');
       this.composer.addPass(this.aoPass);
     }
     this.outline = new OutlineEffect(this.scene, this.director.camera, {
@@ -191,7 +200,9 @@ export class Engine {
     this.noise.blendMode.opacity.value = 0.02;
     const tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
     const effects =
-      quality === 'low' ? [this.outline, tone] : [this.outline, tone, new SMAAEffect(), this.noise];
+      this.quality === 'low'
+        ? [this.outline, tone]
+        : [this.outline, tone, new SMAAEffect(), this.noise];
     this.composer.addPass(new EffectPass(this.director.camera, ...effects));
 
     this.resizeObserver = new ResizeObserver(() => this.resize());
