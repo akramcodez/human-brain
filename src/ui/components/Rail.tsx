@@ -45,9 +45,9 @@ export function Rail({ label, children }: { label: string; children: ComponentCh
     };
   }, []);
   return (
-    <aside ref={railRef} class="rail glass" aria-label="Neuroscope">
+    <aside ref={railRef} class="rail glass" aria-label="Human Brain">
       <div class="rail__scroll">
-        <h1 class="wordmark">Neuroscope</h1>
+        <h1 class="wordmark">Human Brain</h1>
         <ModeSwitcher />
         <section ref={controlsRef} class="rail__controls" aria-label={label}>
           {children}

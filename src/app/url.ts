@@ -186,14 +186,16 @@ export function encodeHash(state: UrlState): string {
     if (state.tx !== URL_DEFAULTS.tx) params.set('tx', state.tx);
   }
   if (state.mode === 'disorders') encodeDisorder(state, params);
-  if (state.view !== URL_DEFAULTS.view) params.set('v', state.view);
-  if (state.view === 'slice') {
-    params.set('plane', state.plane);
-    params.set('pos', round(state.pos));
+  if (state.mode === 'anatomy') {
+    if (state.view !== URL_DEFAULTS.view) params.set('v', state.view);
+    if (state.view === 'slice') {
+      params.set('plane', state.plane);
+      params.set('pos', round(state.pos));
+    }
+    if (state.explode > 0.005) params.set('ex', round(state.explode));
+    if (state.hemi !== 'both') params.set('hemi', state.hemi);
+    if (state.sel) params.set('sel', state.sel);
   }
-  if (state.explode > 0.005) params.set('ex', round(state.explode));
-  if (state.hemi !== 'both') params.set('hemi', state.hemi);
-  if (state.sel) params.set('sel', state.sel);
   if (!state.showLabels) params.set('lb', '0');
   if (state.present) params.set('present', '1');
   return `#${params.toString()}`;

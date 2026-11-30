@@ -61,7 +61,10 @@ export function App() {
         )}
       </Rail>
       <Stage label={`${MODE_LABELS[current]} view`} />
-      <div class={`sheet glass${idle ? ' is-idle' : ''}${collapsed ? ' is-collapsed' : ''}`}>
+      <aside
+        class={`sheet glass${idle ? ' is-idle' : ''}${collapsed ? ' is-collapsed' : ''}`}
+        aria-label="Details"
+      >
         <button
           type="button"
           class="sheet__handle"
@@ -76,7 +79,7 @@ export function App() {
           <SheetContent />
         </div>
         <Resizer side="sheet" />
-      </div>
+      </aside>
       {lookTest && <LookPanel />}
       <Hints />
       <Toast />

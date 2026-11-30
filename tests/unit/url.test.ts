@@ -3,9 +3,8 @@ import { URL_DEFAULTS, decodeHash, encodeHash, type UrlState } from '../../src/a
 
 describe('url hash', () => {
   it('round trips every field', () => {
-    const pathways: UrlState = {
+    const anatomy: UrlState = {
       ...URL_DEFAULTS,
-      mode: 'pathways',
       showLabels: false,
       view: 'slice',
       plane: 'sagittal',
@@ -13,9 +12,9 @@ describe('url hash', () => {
       explode: 0.25,
       hemi: 'l',
       sel: 'hippocampus_l',
-      pw: 'move',
-      side: 'r',
     };
+    expect({ ...URL_DEFAULTS, ...decodeHash(encodeHash(anatomy)) }).toEqual(anatomy);
+    const pathways: UrlState = { ...URL_DEFAULTS, mode: 'pathways', pw: 'move', side: 'r' };
     expect({ ...URL_DEFAULTS, ...decodeHash(encodeHash(pathways)) }).toEqual(pathways);
     const neuron: UrlState = {
       ...URL_DEFAULTS,
@@ -36,6 +35,26 @@ describe('url hash', () => {
   it('only writes slice fields in slice view', () => {
     expect(encodeHash({ ...URL_DEFAULTS, view: 'deep', plane: 'axial', pos: 0.2 })).toBe(
       '#m=anatomy&v=deep',
+    );
+  });
+
+  it('writes anatomy fields only in anatomy mode', () => {
+    const anatomy = {
+      view: 'slice',
+      plane: 'coronal',
+      pos: 0.5,
+      explode: 0.4,
+      hemi: 'r',
+      sel: 'thalamus_l',
+    } as const;
+    expect(encodeHash({ ...URL_DEFAULTS, ...anatomy, mode: 'neuron', ns: 'synapse' })).toBe(
+      '#m=neuron&ns=synapse',
+    );
+    expect(encodeHash({ ...URL_DEFAULTS, ...anatomy, mode: 'disorders' })).toBe(
+      '#m=disorders&d=stroke&terr=lmca&time=60',
+    );
+    expect(encodeHash({ ...URL_DEFAULTS, ...anatomy, mode: 'pathways', pw: 'hear' })).toBe(
+      '#m=pathways&pw=hear&side=l',
     );
   });
 
